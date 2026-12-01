@@ -8,7 +8,7 @@ import { SERVICE_TREE } from "@/components/ServiceDetailView";
 
 export default function ServicesPage() {
   const [quoteOpen, setQuoteOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState("STRUCTURAL STEEL");
+  const [selectedService, setSelectedService] = useState(SERVICE_TREE[0].title);
   const [submitted, setSubmitted] = useState(false);
 
   const handleOpenQuote = (service?: string) => {
@@ -21,6 +21,26 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-concrete text-carbon selection:bg-acid selection:text-carbon flex flex-col">
       <Header onOpenQuote={handleOpenQuote} />
 
+      <div className="border-b border-carbon bg-concrete/90">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap gap-2 font-mono text-xs uppercase">
+          <Link
+            href="/services"
+            className="px-3 py-2 border border-carbon bg-acid font-bold"
+          >
+            ALL SERVICES
+          </Link>
+          {SERVICE_TREE.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="px-3 py-2 border border-carbon bg-white hover:bg-acid transition-colors"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </div>
+      </div>
+
       <main className="flex-1">
         <section className="border-b border-carbon bg-concrete">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
@@ -31,13 +51,13 @@ export default function ServicesPage() {
               ALL WELDING SERVICES
             </h1>
             <p className="font-mono text-xs sm:text-sm uppercase text-carbon/85 max-w-2xl leading-relaxed">
-              FULL-SERVICE ON-SITE WELDING, STRUCTURAL STEEL, FABRICATION, AND SAME-DAY EMERGENCY DISPATCH BY TAMPA MOBILE WELDING LLC.
+              SELECT ANY SERVICE BELOW FOR FULL SPECIFICATIONS, EXECUTION WORKFLOW, AND INSTANT ESTIMATE REQUESTS.
             </p>
           </div>
         </section>
 
         <section className="border-b border-carbon bg-concrete">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICE_TREE.map((srv) => (
               <div
                 key={srv.code}
@@ -68,12 +88,12 @@ export default function ServicesPage() {
                   </ul>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-2.5">
                   <Link
                     href={srv.href}
                     className="py-3.5 px-4 bg-concrete hover:bg-acid text-carbon border border-carbon font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between transition-colors"
                   >
-                    <span>OPEN SERVICE</span>
+                    <span>OPEN {srv.title}</span>
                     <span>→</span>
                   </Link>
                   <button

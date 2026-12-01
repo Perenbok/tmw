@@ -8,10 +8,11 @@ interface ProjectsAndServicesProps {
 }
 
 const SERVICES = [
-  { title: "STRUCTURAL STEEL", href: "/services/structural-erection" },
-  { title: "FABRICATION", href: "/services/misc-metal-fabrication-installation" },
-  
-  
+  { title: "STRUCTURAL STEEL", href: "/services/structural-steel" },
+  { title: "FABRICATION", href: "/services/fabrication" },
+  { title: "STRUCTURAL ERECTION", href: "/services/structural-erection" },
+  { title: "MISC METAL FABRICATION & INSTALLATION", href: "/services/misc-metal-fabrication-installation" },
+  { title: "ONSITE WELDING", href: "/services/onsite-welding" },
 ];
 
 const PROJECTS = [

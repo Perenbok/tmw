@@ -26,11 +26,81 @@ export interface ServiceTreeItem {
 export const SERVICE_TREE: ServiceTreeItem[] = [
   {
     code: "SRV-01",
+    slug: "structural-steel",
+    href: "/services/structural-steel",
+    tabLabel: "01 / STRUCTURAL STEEL",
+    title: "STRUCTURAL STEEL",
+    subtitle: "COMMERCIAL & INDUSTRIAL",
+    badge: "AWS CODE-COMPLIANT FIELD WELDING",
+    desc: "On-site structural steel welding, wide-flange I-beam erection, load-bearing column reinforcement, base plates, and structural retrofits across Tampa Bay commercial and industrial jobsites.",
+    image: "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+    imageCaption: "W-BEAM & STRUCTURAL CONNECTION FIELD WELDING • TAMPA BAY",
+    items: [
+      "Wide-Flange I-Beam & Steel Column Field Welding",
+      "Load-Bearing Reinforcement & Structural Retrofits",
+      "Embed Plates, Shear Tabs, Gussets & Moment Connections",
+      "Heavy Stick (SMAW) & Flux-Core (FCAW) Structural Processes",
+    ],
+    specs: [
+      { label: "PROCESSES", value: "SMAW (STICK) / FCAW / MIG" },
+      { label: "MATERIALS", value: "A36, A992, HSS TUBING & PLATE" },
+      { label: "POWER SOURCE", value: "SELF-CONTAINED ENGINE WELDER" },
+      { label: "SERVICE AREA", value: "HILLSBOROUGH, PINELLAS & PASCO" },
+    ],
+    applications: [
+      "Commercial Warehouses & Retail Build-Outs",
+      "Mezzanines, Catwalks & Rooftop Mechanical Frames",
+      "Damaged Structural Column & Beam Restoration",
+      "General Contractor & Steel Erector Field Support",
+    ],
+    workflow: [
+      "BLUEPRINT & FIELD VERIFICATION — Review structural drawings, joint prep, and plumb/level alignment on site.",
+      "SURFACE PREP & FIT-UP — Beveling, mill-scale removal, clamping, and tack verification prior to root pass.",
+      "MULTI-PASS STRUCTURAL WELDING — Code-compliant root, fill, and cap passes with slag and spatter cleanup.",
+    ],
+  },
+  {
+    code: "SRV-02",
+    slug: "fabrication",
+    href: "/services/fabrication",
+    tabLabel: "02 / FABRICATION",
+    title: "FABRICATION",
+    subtitle: "CUSTOM METALWORK & FIT-UP",
+    badge: "BLUEPRINT TO ON-SITE DELIVERY",
+    desc: "Precision metal fabrication built to exact specifications: custom steel frames, brackets, gates, railings, stairs, skids, and industrial metalwork.",
+    image: "/tmw/images/01_Welder_working_on_steel.jpg",
+    imageCaption: "PRECISION METAL FABRICATION & FIT-UP • TAMPA BAY",
+    items: [
+      "Custom Steel, Aluminum & Stainless Assemblies",
+      "Heavy Frames, Skids, Brackets & Mounting Plates",
+      "Gates, Railings, Stairs & Architectural Metal",
+      "Cut, Miter, Jig Alignment & Clean Weld Prep",
+    ],
+    specs: [
+      { label: "ALLOYS", value: "CARBON STEEL, ALUMINUM, STAINLESS" },
+      { label: "WELDING", value: "PRECISION MIG, TIG & STICK" },
+      { label: "DELIVERY", value: "FABRICATE, FIT-UP & INSTALL" },
+      { label: "FINISH PREP", value: "DRESSED SEAMS FOR COATINGS" },
+    ],
+    applications: [
+      "Commercial & Residential Metal Components",
+      "Equipment Skids, Frames & Support Structures",
+      "Custom Gates, Railings & Stair Stringers",
+      "Jobsite & Shop Metal Fabrication",
+    ],
+    workflow: [
+      "SPEC & FIELD MEASUREMENT — Confirm exact dimensions, tolerances, and mounting points.",
+      "CUTTING & JIG FIT-UP — Square, clamp, and tack components for clean geometry and minimal warp.",
+      "WELDING & FINISH PREP — Complete welds, dress seams, and verify fit before delivery or install.",
+    ],
+  },
+  {
+    code: "SRV-03",
     slug: "structural-erection",
     href: "/services/structural-erection",
-    tabLabel: "01 / STRUCTURAL ERECTION",
+    tabLabel: "03 / STRUCTURAL ERECTION",
     title: "STRUCTURAL ERECTION",
-    subtitle: "COMMERCIAL & INDUSTRIAL STEEL",
+    subtitle: "BEAMS • COLUMNS • BRACING",
     badge: "ON-SITE STEEL ERECTION & CONNECTIONS",
     desc: "Structural steel erection, wide-flange beam and column setting, bracing, moment connections, and load-bearing field welding across Tampa Bay jobsites.",
     image: "/tmw/images/02_Welder_working_on_steel_structure.jpg",
@@ -49,7 +119,7 @@ export const SERVICE_TREE: ServiceTreeItem[] = [
     ],
     applications: [
       "Commercial Warehouses, Shops & Build-Outs",
-      "Mezzanines, Catwalks & Equipment Supports",
+      "Mezzanines, Catwalks & Rooftop Mechanical Frames",
       "Structural Additions & Steel Retrofits",
       "General Contractor & Jobsite Steel Support",
     ],
@@ -60,10 +130,10 @@ export const SERVICE_TREE: ServiceTreeItem[] = [
     ],
   },
   {
-    code: "SRV-02",
+    code: "SRV-04",
     slug: "misc-metal-fabrication-installation",
     href: "/services/misc-metal-fabrication-installation",
-    tabLabel: "02 / MISC METAL FABRICATION & INSTALLATION",
+    tabLabel: "04 / MISC METAL FABRICATION & INSTALLATION",
     title: "MISC METAL FABRICATION & INSTALLATION",
     subtitle: "GATES • RAILINGS • STAIRS • CUSTOM METAL",
     badge: "FABRICATION & ON-SITE INSTALLATION",
@@ -95,10 +165,10 @@ export const SERVICE_TREE: ServiceTreeItem[] = [
     ],
   },
   {
-    code: "SRV-03",
+    code: "SRV-05",
     slug: "onsite-welding",
     href: "/services/onsite-welding",
-    tabLabel: "03 / ONSITE WELDING",
+    tabLabel: "05 / ONSITE WELDING",
     title: "ONSITE WELDING",
     subtitle: "MOBILE RIG • REPAIRS & MODIFICATIONS",
     badge: "MOBILE WELDING DIRECT TO YOUR SITE",
@@ -155,6 +225,31 @@ export default function ServiceDetailView({ slug }: ServiceDetailViewProps) {
   return (
     <div className="min-h-screen bg-concrete text-carbon selection:bg-acid selection:text-carbon flex flex-col">
       <Header onOpenQuote={handleOpenQuote} />
+
+      <div className="border-b border-carbon bg-concrete/90">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap gap-2 font-mono text-xs uppercase">
+          <Link
+            href="/services"
+            className="px-3 py-2 border border-carbon bg-white hover:bg-acid transition-colors"
+          >
+            ALL SERVICES
+          </Link>
+          {SERVICE_TREE.map((item) => {
+            const active = item.slug === currentService.slug;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-3 py-2 border border-carbon transition-colors ${
+                  active ? "bg-acid font-bold" : "bg-white hover:bg-acid"
+                }`}
+              >
+                {item.title}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
 
       <main className="flex-1">
         <section className="border-b border-carbon bg-concrete">

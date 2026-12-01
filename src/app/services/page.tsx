@@ -31,7 +31,7 @@ export default function ServicesPage() {
               ALL WELDING SERVICES
             </h1>
             <p className="font-mono text-xs sm:text-sm uppercase text-carbon/85 max-w-2xl leading-relaxed">
-              FULL-SERVICE ON-SITE WELDING, STRUCTURAL STEEL, CUSTOM FABRICATION, AND SAME-DAY EMERGENCY DISPATCH BY TAMPA MOBILE WELDING LLC.
+              FULL-SERVICE ON-SITE WELDING, STRUCTURAL STEEL, FABRICATION, AND SAME-DAY EMERGENCY DISPATCH BY TAMPA MOBILE WELDING LLC.
             </p>
           </div>
         </section>

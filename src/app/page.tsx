@@ -150,7 +150,7 @@ export default function Home() {
                     className="w-full border border-carbon bg-white p-3 uppercase"
                   >
                     <option value="STRUCTURAL STEEL">STRUCTURAL STEEL</option>
-                    <option value="CUSTOM FABRICATION">CUSTOM FABRICATION</option>
+                    <option value="FABRICATION">FABRICATION</option>
                     <option value=""></option>
                     
                   </select>

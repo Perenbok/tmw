@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const SERVICES = [
   { title: "STRUCTURAL STEEL", href: "/services/structural-steel" },
-  { title: "CUSTOM FABRICATION", href: "/services/custom-fabrication" },
+  { title: "FABRICATION", href: "/services/fabrication" },
   { title: "", href: "/services" },
   
 ];

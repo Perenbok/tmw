@@ -4,7 +4,7 @@ interface FooterProps {
   onOpenQuote: (service?: string) => void;
 }
 
-const LOCATION_URL = "https://share.google/6ezev2ohbbukjVlex";
+const LOCATION_URL = "https://maps.app.goo.gl/3By5nGUq4sBdErDp8";
 const MAP_EMBED_URL =
   "https://maps.google.com/maps?q=9430+Lazy+Lane,+Tampa,+FL+33614&t=&z=14&ie=UTF8&iwloc=&output=embed";
 

@@ -50,14 +50,14 @@ const SLIDES: SlideItem[] = [
     num: "03",
     lines: ["CUT.", "REPAIR.", "RESTORE."],
     subcopy:
-      "PRECISE PLASMA CUTTING UP TO 1 INCH THICKNESS & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
+      "PRECISE THICKNESS & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
     video: "/tmw/videos/03_cut.mp4",
     image: "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
-    spec1: 'UP TO 1" PLASMA',
+    spec1: 'UP TO 1" ',
     spec2: "SAME-DAY SERVICE",
     spec3: "(813) 755-7411",
-    phase: "PLASMA & EMERGENCY",
-    pillars: ["DISPATCH", "PLASMA CUT", "REINFORCE", "CERTIFY"],
+    phase: " & EMERGENCY",
+    pillars: ["DISPATCH", " CUT", "REINFORCE", "CERTIFY"],
   },
 ];
 

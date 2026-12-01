@@ -10,7 +10,7 @@ interface ProjectsAndServicesProps {
 const SERVICES = [
   { title: "STRUCTURAL STEEL", href: "/services/structural-steel" },
   { title: "CUSTOM FABRICATION", href: "/services/custom-fabrication" },
-  { title: "PLASMA CUTTING", href: "/services/plasma-cutting" },
+  { title: "", href: "/services/-cutting" },
   { title: "EMERGENCY 24/7", href: "/services/emergency-24-7" },
 ];
 
@@ -33,10 +33,10 @@ const PROJECTS = [
   },
   {
     id: "PRJ-03",
-    category: "PLASMA & REPAIR",
+    category: " & REPAIR",
     title: "HEAVY EQUIPMENT & TRAILER FRAME OVERHAUL",
     location: "BRANDON / TAMPA BAY",
-    spec: "1\" PLATE PLASMA CUT • MIG",
+    spec: "1\" PLATE  CUT • MIG",
     image: "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
   },
 ];
@@ -91,7 +91,7 @@ export default function ProjectsAndServices({ onOpenQuote }: ProjectsAndServices
             </div>
 
             <div className="flex flex-wrap gap-2 font-mono text-xs">
-              {["ALL", "STRUCTURAL", "FABRICATION", "PLASMA"].map((tab) => (
+              {["ALL", "STRUCTURAL", "FABRICATION", ""].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveFilter(tab)}

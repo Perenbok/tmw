@@ -25,7 +25,7 @@ const REVIEWS = [
   {
     name: "BRITTANY MAWBY",
     role: "VERIFIED GOOGLE REVIEW",
-    text: "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement.",
+    text: "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site  and structural reinforcement.",
   },
 ];
 
@@ -151,7 +151,7 @@ export default function Home() {
                   >
                     <option value="STRUCTURAL STEEL">STRUCTURAL STEEL</option>
                     <option value="CUSTOM FABRICATION">CUSTOM FABRICATION</option>
-                    <option value="PLASMA CUTTING">PLASMA CUTTING</option>
+                    <option value=""></option>
                     <option value="EMERGENCY 24/7">EMERGENCY 24/7</option>
                   </select>
                 </div>

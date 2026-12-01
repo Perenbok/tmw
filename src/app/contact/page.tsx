@@ -33,7 +33,7 @@ export default function ContactPage() {
               CONTACT & LOCATION
             </h1>
             <p className="font-mono text-xs sm:text-sm uppercase text-carbon/85 max-w-2xl leading-relaxed">
-              CALL OR TEXT FOR ON-SITE ESTIMATES, STRUCTURAL STEEL JOBS, CUSTOM FABRICATION, PLASMA CUTTING, OR SAME-DAY EMERGENCY DISPATCH.
+              CALL OR TEXT FOR ON-SITE ESTIMATES, STRUCTURAL STEEL JOBS, CUSTOM FABRICATION, , OR SAME-DAY EMERGENCY DISPATCH.
             </p>
           </div>
         </section>
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     >
                       <option value="STRUCTURAL STEEL">STRUCTURAL STEEL</option>
                       <option value="CUSTOM FABRICATION">CUSTOM FABRICATION</option>
-                      <option value="PLASMA CUTTING">PLASMA CUTTING</option>
+                      <option value=""></option>
                       <option value="EMERGENCY 24/7">EMERGENCY 24/7</option>
                     </select>
                   </div>

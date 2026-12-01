@@ -23,10 +23,10 @@ const PROJECTS = [
   },
   {
     id: "PRJ-03",
-    category: "PLASMA",
+    category: "",
     title: "HEAVY EQUIPMENT & TRAILER FRAME OVERHAUL",
     location: "BRANDON / TAMPA BAY",
-    spec: "1\" PLATE PLASMA CUT • MIG",
+    spec: "1\" PLATE  CUT • MIG",
     image: "/tmw/images/emergency-work.webp",
   },
 ];
@@ -54,7 +54,7 @@ export default function OurWorkPage() {
             </div>
 
             <div className="flex flex-wrap gap-2 font-mono text-xs">
-              {["ALL", "STRUCTURAL", "FABRICATION", "PLASMA"].map((tab) => (
+              {["ALL", "STRUCTURAL", "FABRICATION", ""].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setFilter(tab)}

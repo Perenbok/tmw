@@ -10,10 +10,11 @@ interface HeaderProps {
 
 const SERVICE_DROPDOWN = [
   { label: "ALL SERVICES", href: "/services" },
-  { label: "01 / STRUCTURAL STEEL", href: "/services/structural-erection" },
-  { label: "02 / FABRICATION", href: "/services/misc-metal-fabrication-installation" },
-  
-  
+  { label: "01 / STRUCTURAL STEEL", href: "/services/structural-steel" },
+  { label: "02 / FABRICATION", href: "/services/fabrication" },
+  { label: "03 / STRUCTURAL ERECTION", href: "/services/structural-erection" },
+  { label: "04 / MISC METAL FABRICATION & INSTALLATION", href: "/services/misc-metal-fabrication-installation" },
+  { label: "05 / ONSITE WELDING", href: "/services/onsite-welding" },
 ];
 
 const NAV_ITEMS = [
@@ -50,7 +51,8 @@ export default function Header({ onOpenQuote }: HeaderProps) {
               TAMPA MOBILE WELDING
             </div>
             <div className="font-mono text-[8px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-carbon/80 mt-0.5 leading-tight truncate">
-              STRUCTURAL • FABRICATION</div>
+              STRUCTURAL • FABRICATION • ONSITE WELDING
+            </div>
           </div>
         </Link>
 
@@ -79,7 +81,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
               <span className="text-[10px]">▾</span>
             </Link>
 
-            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-64 z-50">
+            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-80 z-50">
               <div className="bg-concrete border-2 border-carbon shadow-[4px_4px_0px_#141414] divide-y divide-carbon/20">
                 {SERVICE_DROPDOWN.map((srv) => {
                   const activeSrv = pathname === srv.href;
@@ -87,14 +89,14 @@ export default function Header({ onOpenQuote }: HeaderProps) {
                     <Link
                       key={srv.href}
                       href={srv.href}
-                      className={`block px-4 py-3 text-xs flex items-center justify-between transition-colors ${
+                      className={`block px-4 py-3 text-xs flex items-center justify-between gap-3 transition-colors ${
                         activeSrv
                           ? "bg-acid text-carbon font-bold"
                           : "text-carbon hover:bg-acid"
                       }`}
                     >
                       <span>{srv.label}</span>
-                      <span>→</span>
+                      <span className="shrink-0">→</span>
                     </Link>
                   );
                 })}
@@ -197,14 +199,14 @@ export default function Header({ onOpenQuote }: HeaderProps) {
                       key={srv.href}
                       href={srv.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`pl-8 pr-4 py-3 flex items-center justify-between text-[11px] ${
+                      className={`pl-8 pr-4 py-3 flex items-center justify-between gap-2 text-[11px] ${
                         pathname === srv.href
                           ? "bg-acid/70 font-bold"
                           : "hover:bg-acid/40"
                       }`}
                     >
                       <span>{srv.label}</span>
-                      <span>→</span>
+                      <span className="shrink-0">→</span>
                     </Link>
                   ))}
                 </div>

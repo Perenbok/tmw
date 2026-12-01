@@ -139,7 +139,7 @@ export default function ContactPage() {
                       <option value="STRUCTURAL STEEL">STRUCTURAL STEEL</option>
                       <option value="CUSTOM FABRICATION">CUSTOM FABRICATION</option>
                       <option value=""></option>
-                      <option value="EMERGENCY 24/7">EMERGENCY 24/7</option>
+                      
                     </select>
                   </div>
                   <div>

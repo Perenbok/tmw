@@ -13,7 +13,7 @@ const SERVICE_DROPDOWN = [
   { label: "01 / STRUCTURAL STEEL", href: "/services/structural-steel" },
   { label: "02 / CUSTOM FABRICATION", href: "/services/custom-fabrication" },
   { label: "03 / ", href: "/services/-cutting" },
-  { label: "04 / EMERGENCY 24/7", href: "/services/emergency-24-7" },
+  
 ];
 
 const NAV_ITEMS = [

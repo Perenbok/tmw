@@ -6,7 +6,7 @@ const SERVICES = [
   { title: "STRUCTURAL STEEL", href: "/services/structural-steel" },
   { title: "CUSTOM FABRICATION", href: "/services/custom-fabrication" },
   { title: "", href: "/services/-cutting" },
-  { title: "EMERGENCY 24/7", href: "/services/emergency-24-7" },
+  
 ];
 
 export default function ServicesGrid() {

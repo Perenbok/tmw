@@ -8,9 +8,9 @@ interface ProjectsAndServicesProps {
 }
 
 const SERVICES = [
-  { title: "STRUCTURAL STEEL", href: "/services/structural-steel" },
-  { title: "FABRICATION", href: "/services/fabrication" },
-  { title: "", href: "/services" },
+  { title: "STRUCTURAL STEEL", href: "/services/structural-erection" },
+  { title: "FABRICATION", href: "/services/misc-metal-fabrication-installation" },
+  
   
 ];
 

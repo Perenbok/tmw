@@ -10,8 +10,8 @@ interface HeaderProps {
 
 const SERVICE_DROPDOWN = [
   { label: "ALL SERVICES", href: "/services" },
-  { label: "01 / STRUCTURAL STEEL", href: "/services/structural-steel" },
-  { label: "02 / FABRICATION", href: "/services/fabrication" },
+  { label: "01 / STRUCTURAL STEEL", href: "/services/structural-erection" },
+  { label: "02 / FABRICATION", href: "/services/misc-metal-fabrication-installation" },
   { label: "03 / ", href: "/services" },
   
 ];

@@ -25,7 +25,7 @@ const SLIDES: SlideItem[] = [
     lines: ["WELD.", "FABRICATE.", "DELIVER."],
     subcopy:
       "THE MOST RELIABLE MOBILE WELDING AND FABRICATION SERVICE IN TAMPA BAY. UPFRONT PRICING & NO HIDDEN FEES.",
-    video: "/tmw/videos/01_welding.mp4",
+    video: "undefined",
     image: "/tmw/images/01_Welder_working_on_steel.jpg",
     spec1: "20+ YEARS EXP",
     spec2: "MIG / TIG / STICK",

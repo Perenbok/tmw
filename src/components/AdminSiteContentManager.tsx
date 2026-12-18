@@ -142,7 +142,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="flex-1">
             <label className="block font-bold uppercase mb-1">
-              GitHub Token (для сохранения текстов, меню, категорий и фото)
+              {lang === "en" ? "GitHub Token (for saving texts, menu, categories & photos)" : "GitHub Token (для сохранения текстов, меню, категорий и фото)"}
             </label>
             <input
               type="password"
@@ -158,7 +158,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               onClick={handleDownloadJson}
               className="border border-carbon bg-concrete hover:bg-acid px-4 py-2.5 font-bold uppercase cursor-pointer"
             >
-              Скачать JSON
+              {lang === "en" ? "Download JSON" : "Скачать JSON"}
             </button>
             <button
               type="button"
@@ -166,7 +166,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               onClick={handleSaveToGitHub}
               className="border border-carbon bg-acid hover:bg-carbon hover:text-acid px-5 py-2.5 font-bold uppercase cursor-pointer disabled:opacity-50"
             >
-              {saving ? "Сохранение..." : "Сохранить в GitHub →"}
+              {saving ? (lang === "en" ? "Saving..." : "Сохранение...") : (lang === "en" ? "Save to GitHub →" : "Сохранить в GitHub →")}
             </button>
           </div>
         </div>
@@ -179,11 +179,11 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       <div className="flex flex-wrap gap-2">
         {(
           [
-            ["menu", "Меню сайта"],
-            ["brand", "Бренд / Лого / Контакты"],
-            ["hero", "Hero / Слайды и фото"],
-            ["services", "Услуги / Категории"],
-            ["reviews", "Отзывы"],
+            ["menu", lang === "en" ? "Site Menu" : "Меню сайта"],
+            ["brand", lang === "en" ? "Brand / Logo / Contacts" : "Бренд / Лого / Контакты"],
+            ["hero", lang === "en" ? "Hero / Slides & Photos" : "Hero / Слайды и фото"],
+            ["services", lang === "en" ? "Services / Categories" : "Услуги / Категории"],
+            ["reviews", lang === "en" ? "Reviews" : "Отзывы"],
           ] as [SectionTab, string][]
         ).map(([id, label]) => (
           <button
@@ -203,7 +203,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       {section === "menu" && (
         <div className="border-2 border-carbon bg-white p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-carbon pb-3">
-            <h3 className="font-display text-2xl uppercase">Меню сайта (CRUD)</h3>
+            <h3 className="font-display text-2xl uppercase">{lang === "en" ? "Site Menu (CRUD)" : "Меню сайта (CRUD)"}</h3>
             <button
               type="button"
               onClick={() =>
@@ -217,7 +217,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               }
               className="bg-acid border border-carbon px-3 py-1.5 font-bold uppercase cursor-pointer"
             >
-              + Добавить пункт
+              {lang === "en" ? "+ Add Item" : "+ Добавить пункт"}
             </button>
           </div>
           {data.menu.map((item: any, idx: number) => (
@@ -229,7 +229,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                   next[idx] = { ...item, label: e.target.value };
                   setData({ ...data, menu: next });
                 }}
-                placeholder="Название"
+                placeholder={lang === "en" ? "Title" : "Название"}
                 className="md:col-span-5 border border-carbon px-3 py-2"
               />
               <input
@@ -252,7 +252,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                 }
                 className="md:col-span-2 border border-carbon bg-white hover:bg-red-600 hover:text-white px-3 py-2 font-bold uppercase cursor-pointer"
               >
-                Удалить ✕
+                {lang === "en" ? "Delete ✕" : "Удалить ✕"}
               </button>
             </div>
           ))}
@@ -263,7 +263,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       {section === "brand" && (
         <div className="border-2 border-carbon bg-white p-5 space-y-4">
           <h3 className="font-display text-2xl uppercase border-b border-carbon pb-3">
-            Бренд, логотип, тексты и контакты
+            {lang === "en" ? "Brand, Logo, Texts & Contacts" : "Бренд, логотип, тексты и контакты"}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {Object.entries(data.brand).map(([key, val]) => (
@@ -304,7 +304,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       {section === "hero" && (
         <div className="border-2 border-carbon bg-white p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-carbon pb-3">
-            <h3 className="font-display text-2xl uppercase">Слайды и фото Hero</h3>
+            <h3 className="font-display text-2xl uppercase">{lang === "en" ? "Hero Slides & Photos" : "Слайды и фото Hero"}</h3>
             <button
               type="button"
               onClick={() =>
@@ -328,7 +328,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               }
               className="bg-acid border border-carbon px-3 py-1.5 font-bold uppercase cursor-pointer"
             >
-              + Добавить слайд
+              {lang === "en" ? "+ Add Slide" : "+ Добавить слайд"}
             </button>
           </div>
           {data.heroSlides.map((slide: any, idx: number) => (
@@ -347,7 +347,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                   }
                   className="border border-carbon bg-white hover:bg-red-600 hover:text-white px-2.5 py-1 font-bold uppercase cursor-pointer"
                 >
-                  Удалить ✕
+                  {lang === "en" ? "Delete ✕" : "Удалить ✕"}
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -358,7 +358,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                     next[idx] = { ...slide, phase: e.target.value };
                     setData({ ...data, heroSlides: next });
                   }}
-                  placeholder="Фаза / Заголовок"
+                  placeholder={lang === "en" ? "Phase / Heading" : "Фаза / Заголовок"}
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
@@ -368,7 +368,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                     next[idx] = { ...slide, loc: e.target.value };
                     setData({ ...data, heroSlides: next });
                   }}
-                  placeholder="Локация"
+                  placeholder={lang === "en" ? "Location" : "Локация"}
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
@@ -381,7 +381,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                     };
                     setData({ ...data, heroSlides: next });
                   }}
-                  placeholder="Строки H1 через /"
+                  placeholder={lang === "en" ? "H1 lines separated by /" : "Строки H1 через /"}
                   className="md:col-span-2 border border-carbon px-3 py-2 bg-white"
                 />
                 <textarea
@@ -460,7 +460,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       {section === "services" && (
         <div className="border-2 border-carbon bg-white p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-carbon pb-3">
-            <h3 className="font-display text-2xl uppercase">Услуги и категории (CRUD)</h3>
+            <h3 className="font-display text-2xl uppercase">{lang === "en" ? "Services & Categories (CRUD)" : "Услуги и категории (CRUD)"}</h3>
             <button
               type="button"
               onClick={() =>
@@ -482,7 +482,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               }
               className="bg-acid border border-carbon px-3 py-1.5 font-bold uppercase cursor-pointer"
             >
-              + Добавить услугу
+              {lang === "en" ? "+ Add Service" : "+ Добавить услугу"}
             </button>
           </div>
           {data.services.map((srv: any, idx: number) => (
@@ -499,7 +499,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                   }
                   className="border border-carbon bg-white hover:bg-red-600 hover:text-white px-2.5 py-1 font-bold uppercase cursor-pointer"
                 >
-                  Удалить ✕
+                  {lang === "en" ? "Delete ✕" : "Удалить ✕"}
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -510,7 +510,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                     next[idx] = { ...srv, title: e.target.value };
                     setData({ ...data, services: next });
                   }}
-                  placeholder="Название услуги"
+                  placeholder={lang === "en" ? "Service Title" : "Название услуги"}
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
@@ -520,7 +520,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                     next[idx] = { ...srv, subtitle: e.target.value };
                     setData({ ...data, services: next });
                   }}
-                  placeholder="Подзаголовок"
+                  placeholder={lang === "en" ? "Subtitle" : "Подзаголовок"}
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <textarea
@@ -564,7 +564,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
       {section === "reviews" && (
         <div className="border-2 border-carbon bg-white p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-carbon pb-3">
-            <h3 className="font-display text-2xl uppercase">Отзывы (CRUD)</h3>
+            <h3 className="font-display text-2xl uppercase">{lang === "en" ? "Reviews (CRUD)" : "Отзывы (CRUD)"}</h3>
             <button
               type="button"
               onClick={() =>
@@ -584,7 +584,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
               }
               className="bg-acid border border-carbon px-3 py-1.5 font-bold uppercase cursor-pointer"
             >
-              + Добавить отзыв
+              {lang === "en" ? "+ Add Review" : "+ Добавить отзыв"}
             </button>
           </div>
           {data.reviews.map((rev: any, idx: number) => (
@@ -618,7 +618,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                   }
                   className="border border-carbon bg-white hover:bg-red-600 hover:text-white px-3 py-2 font-bold uppercase cursor-pointer"
                 >
-                  Удалить ✕
+                  {lang === "en" ? "Delete ✕" : "Удалить ✕"}
                 </button>
               </div>
               <textarea

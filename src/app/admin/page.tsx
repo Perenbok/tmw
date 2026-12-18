@@ -1,5 +1,7 @@
 "use client";
 
+import { ADMIN_DICT, getGroupLabel, getNavLabel, type AdminLang } from "@/lib/admin-i18n";
+
 import AdminUsersManager from "@/components/AdminUsersManager";
 
 import AdminOurWorkManager from "@/components/AdminOurWorkManager";
@@ -132,6 +134,16 @@ export default function AdminPage() {
   // Shell UI
   const [confirmSaveOpen, setConfirmSaveOpen] = useState(false);
   const [confirmSaveChecked, setConfirmSaveChecked] = useState(false);
+  const [lang, setLang] = useState<AdminLang>("ru");
+  const t = ADMIN_DICT[lang];
+  useEffect(() => {
+    const saved = localStorage.getItem("tmw_admin_lang");
+    if (saved === "ru" || saved === "en") setLang(saved);
+  }, []);
+  const changeLang = (l: AdminLang) => {
+    setLang(l);
+    localStorage.setItem("tmw_admin_lang", l);
+  };
   const [tab, setTab] = useState<AdminTab>("dashboard");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -466,13 +478,13 @@ export default function AdminPage() {
           <div className="font-mono text-[11px] uppercase bg-acid inline-block px-2 py-0.5 border border-carbon font-bold mb-3">
             TMW ADMIN PORTAL
           </div>
-          <h1 className="font-display text-4xl uppercase mb-6">ВХОД В CMS</h1>
+          <h1 className="font-display text-4xl uppercase mb-6">{t.loginTitle}</h1>
           {authError && <div className="mb-4 border border-red-600 bg-red-50 text-red-700 font-mono text-xs p-3">{authError}</div>}
           <form onSubmit={handleLogin} className="space-y-4 font-mono text-xs">
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="EMAIL" className="w-full border border-carbon bg-concrete/30 p-3" />
             <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="PASSWORD" className="w-full border border-carbon bg-concrete/30 p-3" />
             <button type="submit" className="w-full bg-acid hover:bg-carbon hover:text-acid text-carbon border border-carbon font-bold uppercase py-3.5 cursor-pointer">
-              ВОЙТИ →
+              {t.loginBtn}
             </button>
           </form>
         </div>
@@ -509,10 +521,10 @@ export default function AdminPage() {
 
         <nav className="flex-1 overflow-y-auto p-2 space-y-5 font-mono text-xs">
           {ADMIN_NAV_GROUPS.map((group) => (
-            <div key={group.title}>
+            <div key={getGroupLabel(group.title, lang)}>
               {!sidebarCollapsed && (
                 <div className="px-2.5 mb-1.5 text-[10px] uppercase tracking-wider text-white/40">
-                  {group.title}
+                  {getGroupLabel(group.title, lang)}
                 </div>
               )}
               <div className="space-y-0.5">
@@ -529,7 +541,7 @@ export default function AdminPage() {
                       }`}
                     >
                       <Icon className="w-4 h-4 shrink-0" />
-                      {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
+                      {!sidebarCollapsed && <span className="truncate">{getNavLabel(item.id, lang, item.label)}</span>}
                     </button>
                   );
                 })}
@@ -544,7 +556,7 @@ export default function AdminPage() {
             className="w-full flex items-center gap-2.5 px-2.5 py-2 text-white/70 hover:text-acid hover:bg-white/10 cursor-pointer"
           >
             <LogOut className="w-4 h-4 shrink-0" />
-            {!sidebarCollapsed && <span>Выйти</span>}
+            {!sidebarCollapsed && <span>{t.logout}</span>}
           </button>
         </div>
       </aside>
@@ -560,9 +572,9 @@ export default function AdminPage() {
             <div className="flex items-center gap-2 truncate">
               <span className="opacity-50">Admin</span>
               <span className="opacity-50">/</span>
-              <span className="opacity-70 hidden sm:inline">{activeNav.group}</span>
+              <span className="opacity-70 hidden sm:inline">{getGroupLabel(activeNav.group, lang)}</span>
               <span className="opacity-50 hidden sm:inline">/</span>
-              <span className="font-bold uppercase">{activeNav.label}</span>
+              <span className="font-bold uppercase">{getNavLabel(activeNav.id, lang, activeNav.label)}</span>
             </div>
           </div>
 
@@ -572,9 +584,25 @@ export default function AdminPage() {
               className="hidden sm:flex items-center gap-2 border border-current/30 px-3 py-1.5 hover:bg-acid hover:text-carbon cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
-              <span>Поиск</span>
+              <span>{t.search}</span>
               <kbd className="text-[10px] opacity-60">⌘K</kbd>
             </button>
+            <div className="flex border border-current/30 font-mono text-[10px] font-bold">
+              <button
+                type="button"
+                onClick={() => changeLang("ru")}
+                className={`px-2 py-1.5 cursor-pointer ${lang === "ru" ? "bg-acid text-carbon" : "hover:bg-white/10"}`}
+              >
+                RU
+              </button>
+              <button
+                type="button"
+                onClick={() => changeLang("en")}
+                className={`px-2 py-1.5 cursor-pointer border-l border-current/30 ${lang === "en" ? "bg-acid text-carbon" : "hover:bg-white/10"}`}
+              >
+                EN
+              </button>
+            </div>
             <button
               onClick={() => setDarkMode((v) => !v)}
               className="p-2 border border-current/30 hover:bg-acid hover:text-carbon cursor-pointer"
@@ -583,25 +611,25 @@ export default function AdminPage() {
               {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
             <Link href="/" className="hidden md:flex items-center gap-1 border border-current/30 px-3 py-1.5 hover:bg-acid hover:text-carbon">
-              <span>Сайт</span>
+              <span>{t.site}</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
           </div>
         </header>
 
         <main className="p-4 sm:p-6 max-w-[1400px] w-full mx-auto space-y-6">
-          {loading && <div className="font-mono text-xs opacity-60">Синхронизация с Supabase...</div>}
+          {loading && <div className="font-mono text-xs opacity-60">{t.syncing}</div>}
 
           {/* DASHBOARD */}
           {tab === "dashboard" && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
                 <div className={`border p-6 ${surface}`}>
-                  <div className="text-xs opacity-60 uppercase">Новые заявки</div>
+                  <div className="text-xs opacity-60 uppercase">{t.newLeads}</div>
                   <div className="font-display text-5xl mt-2">{newLeadsCount}</div>
                 </div>
                 <div className={`border p-6 ${surface}`}>
-                  <div className="text-xs opacity-60 uppercase">Срочные (Emergency)</div>
+                  <div className="text-xs opacity-60 uppercase">{t.urgentLeads}</div>
                   <div className="font-display text-5xl mt-2 text-red-600">{emergencyCount}</div>
                 </div>
                 <div className="border border-carbon bg-carbon text-white p-6 flex flex-col justify-between">
@@ -615,7 +643,7 @@ export default function AdminPage() {
                 </div>
               </div>
               <div className={`border p-6 ${surface}`}>
-                <h2 className="font-display text-2xl uppercase mb-4">Последние заявки</h2>
+                <h2 className="font-display text-2xl uppercase mb-4">{t.recentLeads}</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full font-mono text-xs text-left">
                     <thead>
@@ -744,7 +772,7 @@ export default function AdminPage() {
         <div className="fixed inset-0 z-50 bg-carbon/70 flex items-center justify-center p-4">
           <div className="bg-white border-2 border-carbon max-w-md w-full p-6 shadow-[8px_8px_0px_#141414] font-mono space-y-5">
             <h3 className="font-display text-2xl uppercase">
-              Подтверждение сохранения
+              {t.confirmTitle}
             </h3>
             <label className="flex items-start gap-3 text-xs cursor-pointer select-none">
               <input
@@ -754,7 +782,7 @@ export default function AdminPage() {
                 className="mt-0.5 w-4 h-4 accent-[#FF6A00]"
               />
               <span className="font-bold uppercase">
-                Вы точно хотите внести новые изменения?
+                {t.confirmQuestion}
               </span>
             </label>
             <div className="flex gap-3 pt-2">
@@ -767,9 +795,7 @@ export default function AdminPage() {
                   setConfirmSaveChecked(false);
                 }}
                 className="flex-1 bg-acid hover:bg-carbon hover:text-acid text-carbon border border-carbon py-2.5 text-xs font-bold uppercase cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                Да
-              </button>
+              >{t.yes}</button>
               <button
                 type="button"
                 onClick={() => {
@@ -777,9 +803,7 @@ export default function AdminPage() {
                   setConfirmSaveChecked(false);
                 }}
                 className="flex-1 bg-white hover:bg-carbon hover:text-acid text-carbon border border-carbon py-2.5 text-xs font-bold uppercase cursor-pointer"
-              >
-                Нет
-              </button>
+              >{t.no}</button>
             </div>
           </div>
         </div>

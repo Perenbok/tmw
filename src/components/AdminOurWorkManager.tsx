@@ -304,7 +304,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="flex-1">
             <label className="block text-xs font-bold uppercase mb-1.5">
-              GitHub Token (для прямой загрузки фото и коммита)
+              {lang === "en" ? "GitHub Token (for direct upload & commit)" : "GitHub Token (для прямой загрузки фото и коммита)"}
             </label>
             <input
               type="password"
@@ -320,7 +320,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
               onClick={handleDownloadJson}
               className="border border-carbon bg-concrete hover:bg-acid px-4 py-2.5 text-xs font-bold uppercase cursor-pointer"
             >
-              Скачать JSON
+              {lang === "en" ? "Download JSON" : "Скачать JSON"}
             </button>
             <button
               type="button"
@@ -345,7 +345,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
         className="border border-carbon bg-white p-5 shadow-[4px_4px_0px_#141414] space-y-4"
       >
         <h2 className="font-display text-2xl uppercase">
-          + Создать новую категорию Our Work
+          + {lang === "en" ? "Create New Category" : "Создать новую категорию"} Our Work
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <input
@@ -375,7 +375,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
           type="submit"
           className="bg-carbon text-acid hover:bg-acid hover:text-carbon border border-carbon px-5 py-2.5 text-xs font-bold uppercase cursor-pointer"
         >
-          Создать категорию
+          {lang === "en" ? "Create Category" : "Создать категорию"}
         </button>
       </form>
 
@@ -395,7 +395,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
                   <span className="bg-carbon text-acid px-2 py-0.5 font-bold">
                     {cat.code}
                   </span>
-                  <span className="font-bold">{cat.photos.length} ФОТО</span>
+                  <span className="font-bold">{cat.photos.length} {lang === "en" ? "photos" : "фото"}</span>
                 </div>
                 <img
                   src={cat.coverImage}
@@ -415,7 +415,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
                   onClick={() => setSelectedSlug(cat.slug)}
                   className="flex-1 bg-acid hover:bg-carbon hover:text-acid border border-carbon px-3 py-2 text-xs font-bold uppercase cursor-pointer"
                 >
-                  Управление галереей
+                  {lang === "en" ? "Manage Gallery" : "Управление галереей"}
                 </button>
                 <Link
                   href={cat.href}

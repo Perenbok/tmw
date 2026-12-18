@@ -1,5 +1,7 @@
 "use client";
 
+import AdminDashboard from "@/components/admin/AdminDashboard";
+
 import { ADMIN_DICT, getGroupLabel, getNavLabel, type AdminLang } from "@/lib/admin-i18n";
 
 import AdminUsersManager from "@/components/AdminUsersManager";
@@ -621,54 +623,7 @@ export default function AdminPage() {
           {loading && <div className="font-mono text-xs opacity-60">{t.syncing}</div>}
 
           {/* DASHBOARD */}
-          {tab === "dashboard" && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
-                <div className={`border p-6 ${surface}`}>
-                  <div className="text-xs opacity-60 uppercase">{t.newLeads}</div>
-                  <div className="font-display text-5xl mt-2">{newLeadsCount}</div>
-                </div>
-                <div className={`border p-6 ${surface}`}>
-                  <div className="text-xs opacity-60 uppercase">{t.urgentLeads}</div>
-                  <div className="font-display text-5xl mt-2 text-red-600">{emergencyCount}</div>
-                </div>
-                <div className="border border-carbon bg-carbon text-white p-6 flex flex-col justify-between">
-                  <div className="text-xs text-acid uppercase">Emergency Dispatch</div>
-                  <div className="flex items-center justify-between mt-3">
-                    <span className="font-display text-3xl">{settings.emergency_dispatch ? "ON" : "OFF"}</span>
-                    <button onClick={toggleEmergency} className={`px-4 py-2 text-xs font-bold uppercase border cursor-pointer ${settings.emergency_dispatch ? "bg-acid text-carbon border-acid" : "border-white"}`}>
-                      TOGGLE
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className={`border p-6 ${surface}`}>
-                <h2 className="font-display text-2xl uppercase mb-4">{t.recentLeads}</h2>
-                <div className="overflow-x-auto">
-                  <table className="w-full font-mono text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-current/20 uppercase opacity-70">
-                        <th className="py-2 pr-4">Клиент</th>
-                        <th className="py-2 pr-4">Телефон</th>
-                        <th className="py-2 pr-4">Услуга</th>
-                        <th className="py-2 pr-4">Статус</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-current/10">
-                      {leads.slice(0, 6).map((l) => (
-                        <tr key={l.id}>
-                          <td className="py-2.5 pr-4 font-bold">{l.name}</td>
-                          <td className="py-2.5 pr-4">{l.phone}</td>
-                          <td className="py-2.5 pr-4">{l.service}</td>
-                          <td className="py-2.5 pr-4 uppercase">{l.status.replace("_", " ")}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          )}
+          {tab === "dashboard" && <AdminDashboard leads={leads} onOpenLeads={() => setTab("leads")} />}
 
           {/* LEADS */}
           {tab === "leads" && (

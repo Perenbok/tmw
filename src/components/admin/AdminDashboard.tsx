@@ -52,21 +52,93 @@ const STATUS_COLORS: Record<string, string> = {
   archived: "#6B7280",
 };
 
-const STATUS_LABELS: Record<string, string> = {
-  new: "New",
-  estimate_sent: "Estimate",
-  scheduled: "Scheduled",
-  completed: "Completed",
-  archived: "Archived",
+const COPY = {
+  ru: {
+    title: "Мой дашборд",
+    subtitle: "Трафик и заказы в реальном времени",
+    totalOrders: "Всего заказов",
+    newOrders: "Новые заказы",
+    totalTraffic: "Общий трафик",
+    adTraffic: "Трафик с рекламы",
+    totalRevenue: "Сумма смет ($)",
+    trafficChartTitle: "Трафик: Общий vs Реклама (7 дней)",
+    totalTrafficName: "Общий трафик",
+    adTrafficName: "С рекламы",
+    adShareTitle: "Доля рекламного трафика",
+    adsLabel: "Реклама",
+    organicLabel: "Органика / Прямые",
+    weeklyOrdersTitle: "Заказы по дням недели",
+    ordersCountName: "Заказов",
+    orderStatusesTitle: "Статусы заказов",
+    trafficTrendTitle: "Тренд трафика",
+    trendTotal: "Общий",
+    trendAds: "Реклама",
+    recentOrdersTitle: "Последние заказы",
+    allOrders: "Все заказы →",
+    colName: "Имя",
+    colPhone: "Телефон",
+    colCityService: "Город / Услуга",
+    colStatus: "Статус",
+    colEstimate: "Смета",
+    locale: "ru-RU",
+    days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    statuses: {
+      new: "Новый",
+      estimate_sent: "Смета",
+      scheduled: "В графике",
+      completed: "Выполнен",
+      archived: "Архив",
+    } as Record<string, string>,
+  },
+  en: {
+    title: "My Dashboard",
+    subtitle: "Real-time traffic & orders",
+    totalOrders: "Total Orders",
+    newOrders: "New Orders",
+    totalTraffic: "Total Traffic",
+    adTraffic: "Ad Traffic",
+    totalRevenue: "Estimates Total ($)",
+    trafficChartTitle: "Traffic: Total vs Ads (7 days)",
+    totalTrafficName: "Total Traffic",
+    adTrafficName: "From Ads",
+    adShareTitle: "Ad Traffic Share",
+    adsLabel: "Ads",
+    organicLabel: "Organic / Direct",
+    weeklyOrdersTitle: "Orders by Day of Week",
+    ordersCountName: "Orders",
+    orderStatusesTitle: "Order Statuses",
+    trafficTrendTitle: "Traffic Trend",
+    trendTotal: "Total",
+    trendAds: "Ads",
+    recentOrdersTitle: "Recent Orders",
+    allOrders: "All orders →",
+    colName: "Name",
+    colPhone: "Phone",
+    colCityService: "City / Service",
+    colStatus: "Status",
+    colEstimate: "Estimate",
+    locale: "en-US",
+    days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    statuses: {
+      new: "New",
+      estimate_sent: "Estimate",
+      scheduled: "Scheduled",
+      completed: "Completed",
+      archived: "Archived",
+    } as Record<string, string>,
+  },
 };
 
 export default function AdminDashboard({
   leads,
+  lang = "ru",
   onOpenLeads,
 }: {
   leads: Lead[];
+  lang?: "ru" | "en";
   onOpenLeads?: () => void;
 }) {
+  const t = COPY[lang];
   const [visits, setVisits] = useState<Visit[]>([]);
 
   useEffect(() => {
@@ -98,7 +170,7 @@ export default function AdminDashboard({
       const d = new Date();
       d.setDate(d.getDate() - i);
       const key = d.toISOString().slice(0, 10);
-      const label = d.toLocaleDateString("ru-RU", { day: "2-digit", month: "short" });
+      const label = d.toLocaleDateString(t.locale, { day: "2-digit", month: "short" });
       days.push({ dateKey: key, label, total: 0, ads: 0 });
     }
     for (const v of visits) {
@@ -110,20 +182,19 @@ export default function AdminDashboard({
       }
     }
     return days;
-  }, [visits]);
+  }, [visits, t.locale]);
 
   const weeklyOrdersData = useMemo(() => {
-    const names = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
     const counts = [0, 0, 0, 0, 0, 0, 0];
     for (const l of leads) {
       const day = new Date(l.created_at).getDay();
       counts[day] += 1;
     }
     return [1, 2, 3, 4, 5, 6, 0].map((idx) => ({
-      day: names[idx],
+      day: t.days[idx],
       orders: counts[idx],
     }));
-  }, [leads]);
+  }, [leads, t.days]);
 
   const statusPieData = useMemo(() => {
     const map: Record<string, number> = {};
@@ -131,36 +202,36 @@ export default function AdminDashboard({
       map[l.status] = (map[l.status] || 0) + 1;
     }
     return Object.entries(map).map(([status, value]) => ({
-      name: STATUS_LABELS[status] || status,
+      name: t.statuses[status] || status,
       value,
       color: STATUS_COLORS[status] || "#F5B041",
     }));
-  }, [leads]);
+  }, [leads, t.statuses]);
 
   const sourcesPieData = useMemo(() => {
     const ads = visits.filter((v) => v.is_ad).length;
     const organic = visits.length - ads;
     return [
-      { name: "Реклама", value: ads, color: "#F5B041" },
-      { name: "Органика / Прямые", value: organic, color: "#4B5563" },
+      { name: t.adsLabel, value: ads, color: "#F5B041" },
+      { name: t.organicLabel, value: organic, color: "#4B5563" },
     ];
-  }, [visits]);
+  }, [visits, t.adsLabel, t.organicLabel]);
 
   return (
     <div className="bg-[#1F2227] text-gray-100 p-4 sm:p-6 rounded-sm space-y-5 font-sans">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight text-white">
-          My Dashboard
+          {t.title}
         </h1>
         <div className="text-xs font-mono text-gray-400">
-          Трафик и заказы в реальном времени
+          {t.subtitle}
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-[#292D34] p-4 border border-white/5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] text-gray-400">Всего заказов</div>
+            <div className="text-[11px] text-gray-400">{t.totalOrders}</div>
             <div className="text-2xl font-bold mt-1">{stats.totalOrders}</div>
           </div>
           <ShoppingCart className="w-6 h-6 text-[#F5B041]" />
@@ -168,7 +239,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-4 border border-white/5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] text-gray-400">Новые заказы</div>
+            <div className="text-[11px] text-gray-400">{t.newOrders}</div>
             <div className="text-2xl font-bold mt-1">{stats.newOrders}</div>
           </div>
           <Plus className="w-6 h-6 text-[#F5B041]" />
@@ -176,7 +247,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-4 border border-white/5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] text-gray-400">Общий трафик</div>
+            <div className="text-[11px] text-gray-400">{t.totalTraffic}</div>
             <div className="text-2xl font-bold mt-1">{stats.totalTraffic}</div>
           </div>
           <Users className="w-6 h-6 text-[#F5B041]" />
@@ -184,7 +255,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-4 border border-white/5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] text-gray-400">Трафик с рекламы</div>
+            <div className="text-[11px] text-gray-400">{t.adTraffic}</div>
             <div className="text-2xl font-bold mt-1 text-[#F5B041]">
               {stats.adTraffic}
             </div>
@@ -194,7 +265,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-4 border border-white/5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] text-gray-400">Сумма смет ($)</div>
+            <div className="text-[11px] text-gray-400">{t.totalRevenue}</div>
             <div className="text-2xl font-bold mt-1">
               ${stats.totalRevenue.toLocaleString()}
             </div>
@@ -206,7 +277,7 @@ export default function AdminDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-8 bg-[#292D34] p-5 border border-white/5">
           <div className="text-xs uppercase tracking-wider text-gray-400 mb-4">
-            Трафик: Общий vs Реклама (7 дней)
+            {t.trafficChartTitle}
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -234,7 +305,7 @@ export default function AdminDashboard({
                 <Area
                   type="monotone"
                   dataKey="total"
-                  name="Общий трафик"
+                  name={t.totalTrafficName}
                   stroke="#D1D5DB"
                   fill="url(#colorTotal)"
                   strokeWidth={2}
@@ -242,7 +313,7 @@ export default function AdminDashboard({
                 <Area
                   type="monotone"
                   dataKey="ads"
-                  name="С рекламы"
+                  name={t.adTrafficName}
                   stroke="#F5B041"
                   fill="url(#colorAds)"
                   strokeWidth={2}
@@ -254,7 +325,7 @@ export default function AdminDashboard({
 
         <div className="lg:col-span-4 bg-[#292D34] p-5 border border-white/5 flex flex-col">
           <div className="text-xs uppercase tracking-wider text-gray-400 mb-4">
-            Доля рекламного трафика
+            {t.adShareTitle}
           </div>
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
@@ -297,7 +368,7 @@ export default function AdminDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-[#292D34] p-5 border border-white/5">
           <div className="text-xs uppercase tracking-wider text-gray-400 mb-4">
-            Заказы по дням недели
+            {t.weeklyOrdersTitle}
           </div>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -311,7 +382,7 @@ export default function AdminDashboard({
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="orders" name="Заказов" fill="#4B5563" radius={[2, 2, 0, 0]} />
+                <Bar dataKey="orders" name={t.ordersCountName} fill="#4B5563" radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -319,7 +390,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-5 border border-white/5">
           <div className="text-xs uppercase tracking-wider text-gray-400 mb-4">
-            Статусы заказов
+            {t.orderStatusesTitle}
           </div>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -362,7 +433,7 @@ export default function AdminDashboard({
 
         <div className="bg-[#292D34] p-5 border border-white/5">
           <div className="text-xs uppercase tracking-wider text-gray-400 mb-4">
-            Тренд трафика
+            {t.trafficTrendTitle}
           </div>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -376,8 +447,8 @@ export default function AdminDashboard({
                     fontSize: "12px",
                   }}
                 />
-                <Line type="monotone" dataKey="total" name="Общий" stroke="#F5B041" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="ads" name="Реклама" stroke="#10B981" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="total" name={t.trendTotal} stroke="#F5B041" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="ads" name={t.trendAds} stroke="#10B981" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -387,14 +458,14 @@ export default function AdminDashboard({
       <div className="bg-[#292D34] p-5 border border-white/5">
         <div className="flex items-center justify-between mb-4">
           <div className="text-xs uppercase tracking-wider text-gray-400">
-            Последние заказы
+            {t.recentOrdersTitle}
           </div>
           {onOpenLeads && (
             <button
               onClick={onOpenLeads}
               className="text-xs text-[#F5B041] hover:underline cursor-pointer"
             >
-              Все заказы →
+              {t.allOrders}
             </button>
           )}
         </div>
@@ -402,11 +473,11 @@ export default function AdminDashboard({
           <table className="w-full text-xs text-left border-collapse">
             <thead>
               <tr className="text-gray-400 border-b border-white/10 uppercase">
-                <th className="py-2.5 pr-4">Имя</th>
-                <th className="py-2.5 pr-4">Телефон</th>
-                <th className="py-2.5 pr-4">Город / Услуга</th>
-                <th className="py-2.5 pr-4">Статус</th>
-                <th className="py-2.5 text-right">Смета</th>
+                <th className="py-2.5 pr-4">{t.colName}</th>
+                <th className="py-2.5 pr-4">{t.colPhone}</th>
+                <th className="py-2.5 pr-4">{t.colCityService}</th>
+                <th className="py-2.5 pr-4">{t.colStatus}</th>
+                <th className="py-2.5 text-right">{t.colEstimate}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -422,7 +493,7 @@ export default function AdminDashboard({
                       className="px-2 py-0.5 text-[10px] font-bold uppercase text-black rounded-sm"
                       style={{ backgroundColor: STATUS_COLORS[l.status] || "#F5B041" }}
                     >
-                      {STATUS_LABELS[l.status] || l.status}
+                      {t.statuses[l.status] || l.status}
                     </span>
                   </td>
                   <td className="py-2.5 text-right text-gray-200">

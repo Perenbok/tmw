@@ -623,7 +623,7 @@ export default function AdminPage() {
           {loading && <div className="font-mono text-xs opacity-60">{t.syncing}</div>}
 
           {/* DASHBOARD */}
-          {tab === "dashboard" && <AdminDashboard leads={leads} onOpenLeads={() => setTab("leads")} />}
+          {tab === "dashboard" && <AdminDashboard leads={leads} lang={lang} onOpenLeads={() => setTab("leads")} />}
 
           {/* LEADS */}
           {tab === "leads" && (

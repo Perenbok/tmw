@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import LocalSeoSchema from "@/components/LocalSeoSchema";
+import MobileStickyCta from "@/components/MobileStickyCta";
 
 const anton = Anton({
   weight: "400",
@@ -49,6 +50,7 @@ export default function RootLayout({
       >
         <LocalSeoSchema />
         {children}
+        <MobileStickyCta />
       </body>
     </html>
   );

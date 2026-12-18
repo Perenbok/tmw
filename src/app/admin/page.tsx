@@ -715,7 +715,7 @@ export default function AdminPage() {
           {tab === "services" && <AdminSiteContentManager />}
 
           {/* PROJECTS WITH DRAG-AND-DROP */}
-          {tab === "our-work" && <AdminOurWorkManager />}
+          {tab === "our-work" && <AdminOurWorkManager lang={lang} />}
 
           {/* REVIEWS */}
           {tab === "reviews" && <AdminSiteContentManager />}

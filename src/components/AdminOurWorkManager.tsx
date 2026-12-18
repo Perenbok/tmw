@@ -31,7 +31,7 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
-export default function AdminOurWorkManager() {
+export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en" }) {
   const [categories, setCategories] = useState<WorkCategory[]>(
     initialCategories as WorkCategory[]
   );
@@ -310,7 +310,7 @@ export default function AdminOurWorkManager() {
               type="password"
               value={ghToken}
               onChange={(e) => setGhToken(e.target.value)}
-              placeholder="ghp_... (необязательно для локального предпросмотра)"
+              placeholder={lang === "en" ? "ghp_... (optional for local preview)" : "ghp_... (необязательно для локального предпросмотра)"}
               className="w-full border border-carbon px-3 py-2.5 text-xs bg-concrete/40"
             />
           </div>
@@ -328,7 +328,7 @@ export default function AdminOurWorkManager() {
               onClick={handleSaveToGitHub}
               className="border border-carbon bg-acid hover:bg-carbon hover:text-acid px-5 py-2.5 text-xs font-bold uppercase cursor-pointer disabled:opacity-50"
             >
-              {saving ? "Сохранение..." : "Сохранить JSON в GitHub →"}
+              {saving ? (lang === "en" ? "Saving..." : "Сохранение...") : (lang === "en" ? "Save JSON to GitHub →" : "Сохранить JSON в GitHub →")}
             </button>
           </div>
         </div>
@@ -353,21 +353,21 @@ export default function AdminOurWorkManager() {
             type="text"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            placeholder="НАЗВАНИЕ (НАПР. ALUMINUM WELDING)"
+            placeholder={lang === "en" ? "TITLE (E.G. ALUMINUM WELDING)" : "НАЗВАНИЕ (НАПР. ALUMINUM WELDING)"}
             className="border border-carbon px-3 py-2.5"
           />
           <input
             type="text"
             value={newSubtitle}
             onChange={(e) => setNewSubtitle(e.target.value)}
-            placeholder="ПОДЗАГОЛОВОК"
+            placeholder={lang === "en" ? "SUBTITLE" : "ПОДЗАГОЛОВОК"}
             className="border border-carbon px-3 py-2.5"
           />
           <input
             type="text"
             value={newCover}
             onChange={(e) => setNewCover(e.target.value)}
-            placeholder="ОБЛОЖКА (/tmw/images/...)"
+            placeholder={lang === "en" ? "COVER (/tmw/images/...)" : "ОБЛОЖКА (/tmw/images/...)"}
             className="border border-carbon px-3 py-2.5"
           />
         </div>
@@ -476,14 +476,14 @@ export default function AdminOurWorkManager() {
               type="text"
               value={editSubtitle}
               onChange={(e) => setEditSubtitle(e.target.value)}
-              placeholder="ПОДЗАГОЛОВОК"
+              placeholder={lang === "en" ? "SUBTITLE" : "ПОДЗАГОЛОВОК"}
               className="border border-carbon bg-white px-3 py-2.5"
             />
             <input
               type="text"
               value={editCover}
               onChange={(e) => setEditCover(e.target.value)}
-              placeholder="ОБЛОЖКА (/tmw/images/...)"
+              placeholder={lang === "en" ? "COVER (/tmw/images/...)" : "ОБЛОЖКА (/tmw/images/...)"}
               className="border border-carbon bg-white px-3 py-2.5"
             />
           </div>
@@ -533,27 +533,27 @@ export default function AdminOurWorkManager() {
             onSubmit={handleAddPhoto}
             className="border border-carbon bg-concrete/40 p-4 space-y-3 text-xs"
           >
-            <div className="font-bold uppercase">+ Загрузить фото в галерею</div>
+            <div className="font-bold uppercase">{lang === "en" ? "+ Upload Photo to Gallery" : "+ Загрузить фото в галерею"}</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <input
                 type="text"
                 value={photoTitle}
                 onChange={(e) => setPhotoTitle(e.target.value)}
-                placeholder="НАЗВАНИЕ ПРОЕКТА"
+                placeholder={lang === "en" ? "PROJECT TITLE" : "НАЗВАНИЕ ПРОЕКТА"}
                 className="border border-carbon bg-white px-3 py-2"
               />
               <input
                 type="text"
                 value={photoLocation}
                 onChange={(e) => setPhotoLocation(e.target.value)}
-                placeholder="ЛОКАЦИЯ (TAMPA, FL)"
+                placeholder={lang === "en" ? "LOCATION (TAMPA, FL)" : "ЛОКАЦИЯ (TAMPA, FL)"}
                 className="border border-carbon bg-white px-3 py-2"
               />
               <input
                 type="text"
                 value={photoSpec}
                 onChange={(e) => setPhotoSpec(e.target.value)}
-                placeholder="СПЕЦИФИКАЦИЯ (STICK / MIG)"
+                placeholder={lang === "en" ? "SPEC (STICK / MIG)" : "СПЕЦИФИКАЦИЯ (STICK / MIG)"}
                 className="border border-carbon bg-white px-3 py-2"
               />
             </div>

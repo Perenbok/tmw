@@ -50,10 +50,9 @@ export const ADMIN_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: "Страницы и медиа",
+    title: "Страницы сайта",
     items: [
-      { id: "pages", label: "Блоки главной (Hero)", icon: PanelsTopLeft, group: "Страницы и медиа" },
-      { id: "media", label: "Медиатека (media)", icon: ImageIcon, group: "Страницы и медиа" },
+      { id: "pages", label: "Блоки главной (Hero)", icon: PanelsTopLeft, group: "Страницы сайта" },
     ],
   },
   {

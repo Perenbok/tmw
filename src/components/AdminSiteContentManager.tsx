@@ -22,9 +22,10 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
-export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" | "en" }) {
+export default function AdminSiteContentManager({ lang = "ru", initialTab = "menu" }: { lang?: "ru" | "en"; initialTab?: "menu" | "brand" | "hero" | "services" | "reviews" }) {
   const [data, setData] = useState<any>(initialContent);
-  const [section, setSection] = useState<SectionTab>("menu");
+  const [section, setSection] = useState<"menu" | "brand" | "hero" | "services" | "reviews">(initialTab);
+  useEffect(() => { setSection(initialTab); }, [initialTab]);
   const [ghToken, setGhToken] = useState("");
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);

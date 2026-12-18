@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { submitLead } from "@/lib/submitLead";
 import { SERVICE_TREE } from "@/components/ServiceDetailView";
 
 export default function ServicesPage() {
@@ -147,9 +148,17 @@ export default function ServicesPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSubmitted(true);
+                  const fd = new FormData(e.currentTarget);
+                  const res = await submitLead({
+                    service: selectedService,
+                    name: String(fd.get("name") || ""),
+                    phone: String(fd.get("phone") || ""),
+                    details: String(fd.get("details") || ""),
+                    source: "services_page",
+                  });
+                  if (res.ok) setSubmitted(true);
                 }}
                 className="space-y-4 font-mono text-xs"
               >
@@ -172,7 +181,7 @@ export default function ServicesPage() {
                   <input
                     required
                     type="text"
-                    placeholder="E.G. JOHN DOE"
+                    name="name" placeholder="E.G. JOHN DOE"
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>
@@ -181,7 +190,7 @@ export default function ServicesPage() {
                   <input
                     required
                     type="tel"
-                    placeholder="(813) 000-0000"
+                    name="phone" placeholder="(813) 000-0000"
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>
@@ -190,7 +199,7 @@ export default function ServicesPage() {
                   <textarea
                     required
                     rows={3}
-                    placeholder="DESCRIBE METAL TYPE, THICKNESS, OR REPAIR NEEDED..."
+                    name="details" placeholder="DESCRIBE METAL TYPE, THICKNESS, OR REPAIR NEEDED..."
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>

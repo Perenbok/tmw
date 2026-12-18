@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { submitLead } from "@/lib/submitLead";
 
 const LOCATION_URL = "https://maps.app.goo.gl/3By5nGUq4sBdErDp8";
 const MAP_EMBED_URL =
@@ -12,6 +13,8 @@ export default function ContactPage() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("STRUCTURAL STEEL");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleOpenQuote = (service?: string) => {
     if (service) setSelectedService(service);
@@ -123,10 +126,25 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setSending(true);
+                  setErrorMsg("");
+                  const fd = new FormData(e.currentTarget);
+                  const res = await submitLead({
+                    service: String(fd.get("service") || ""),
+                    name: String(fd.get("name") || ""),
+                    phone: String(fd.get("phone") || ""),
+                    details: String(fd.get("details") || ""),
+                    source: "contact_page",
+                  });
+                  setSending(false);
+                  if (res.ok) {
                     setSubmitted(true);
-                  }}
+                  } else {
+                    setErrorMsg(res.error || "Ошибка отправки. Позвоните (813) 755-7411.");
+                  }
+                }}
                   className="space-y-4 font-mono text-xs"
                 >
                   <div>
@@ -147,7 +165,7 @@ export default function ContactPage() {
                     <input
                       required
                       type="text"
-                      placeholder="E.G. JOHN DOE"
+                      name="name" placeholder="E.G. JOHN DOE"
                       className="w-full border border-carbon bg-concrete p-3"
                     />
                   </div>
@@ -156,7 +174,7 @@ export default function ContactPage() {
                     <input
                       required
                       type="tel"
-                      placeholder="(813) 000-0000"
+                      name="phone" placeholder="(813) 000-0000"
                       className="w-full border border-carbon bg-concrete p-3"
                     />
                   </div>
@@ -173,7 +191,7 @@ export default function ContactPage() {
                     type="submit"
                     className="w-full bg-acid hover:bg-carbon hover:text-acid text-carbon border border-carbon font-bold uppercase py-4 transition-colors cursor-pointer"
                   >
-                    SEND ESTIMATE REQUEST →
+                    {sending ? "SENDING..." : "SEND ESTIMATE REQUEST →"}
                   </button>
                 </form>
               )}

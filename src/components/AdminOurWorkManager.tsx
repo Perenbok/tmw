@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { WorkCategory, WorkPhoto } from "@/data/workCategories";
 import initialCategories from "@/data/workCategories.json";
+import { normalizeGoogleDriveUrl } from "@/lib/googleDrive";
 
 const GITHUB_OWNER = "Perenbok";
 const GITHUB_REPO = "tmw";
@@ -44,11 +45,19 @@ export default function AdminOurWorkManager() {
   const [newSubtitle, setNewSubtitle] = useState("");
   const [newCover, setNewCover] = useState("/tmw/images/01_Welder_working_on_steel.jpg");
 
+  // Edit category state
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editSubtitle, setEditSubtitle] = useState("");
+  const [editCover, setEditCover] = useState("");
+  const [editCoverFile, setEditCoverFile] = useState<File | null>(null);
+
   // New photo form
   const [photoTitle, setPhotoTitle] = useState("");
   const [photoLocation, setPhotoLocation] = useState("TAMPA, FL");
   const [photoSpec, setPhotoSpec] = useState("FIELD WELDING & FABRICATION");
   const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoDriveUrl, setPhotoDriveUrl] = useState("");
 
   const selectedCategory = categories.find((c) => c.slug === selectedSlug) || null;
 
@@ -113,14 +122,16 @@ export default function AdminOurWorkManager() {
 
   const handleAddPhoto = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedCategory || !photoFile) {
-      setStatus("Выберите категорию и файл изображения.");
+    if (!selectedCategory || (!photoFile && !photoDriveUrl.trim())) {
+      setStatus("Выберите категорию и файл или вставьте ссылку Google Drive.");
       return;
     }
     try {
       setSaving(true);
-      setStatus("Загрузка изображения...");
-      const src = await uploadImageToGitHub(photoFile);
+      setStatus(photoDriveUrl.trim() ? "Подключение фото с Google Drive..." : "Загрузка изображения...");
+      const src = photoDriveUrl.trim()
+        ? normalizeGoogleDriveUrl(photoDriveUrl)
+        : await uploadImageToGitHub(photoFile!);
       const prefix = selectedCategory.slug.slice(0, 2).toUpperCase();
       const newPhoto: WorkPhoto = {
         id: `${prefix}-${String(selectedCategory.photos.length + 1).padStart(2, "0")}`,
@@ -143,6 +154,7 @@ export default function AdminOurWorkManager() {
       );
       setPhotoTitle("");
       setPhotoFile(null);
+      setPhotoDriveUrl("");
       setStatus(
         ghToken.trim()
           ? "Фото загружено в GitHub! Нажмите «Сохранить JSON в GitHub», чтобы применить на сайте."
@@ -155,6 +167,61 @@ export default function AdminOurWorkManager() {
     }
   };
 
+  const startEditCategory = (cat: WorkCategory) => {
+    setEditingSlug(cat.slug);
+    setEditTitle(cat.title);
+    setEditSubtitle(cat.subtitle);
+    setEditCover(cat.coverImage);
+    setEditCoverFile(null);
+  };
+
+  const handleSaveEditCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingSlug) return;
+    const title = editTitle.trim().toUpperCase();
+    if (!title) return;
+
+    try {
+      setSaving(true);
+      let finalCover = editCover.trim();
+      if (editCoverFile) {
+        setStatus("Загрузка новой обложки...");
+        finalCover = await uploadImageToGitHub(editCoverFile);
+      }
+
+      setCategories((prev) =>
+        prev.map((cat) =>
+          cat.slug === editingSlug
+            ? {
+                ...cat,
+                title,
+                subtitle: editSubtitle.trim().toUpperCase() || cat.subtitle,
+                coverImage: finalCover || cat.coverImage,
+              }
+            : cat
+        )
+      );
+      setEditingSlug(null);
+      setEditCoverFile(null);
+      setStatus(`Категория "${title}" обновлена. Не забудьте нажать «Сохранить JSON в GitHub →».`);
+    } catch (err) {
+      setStatus(err instanceof Error ? err.message : "Ошибка сохранения категории");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteCategory = (catSlug: string, catTitle: string) => {
+    if (!window.confirm(`Удалить категорию "${catTitle}" и все её фото?`)) return;
+    setCategories((prev) =>
+      prev
+        .filter((cat) => cat.slug !== catSlug)
+        .map((cat, idx) => ({ ...cat, code: String(idx + 1).padStart(2, "0") }))
+    );
+    if (selectedSlug === catSlug) setSelectedSlug(null);
+    setStatus(`Категория "${catTitle}" удалена. Не забудьте нажать «Сохранить JSON в GitHub →».`);
+  };
+
   const handleDeletePhoto = (catSlug: string, photoId: string) => {
     setCategories((prev) =>
       prev.map((cat) =>
@@ -164,6 +231,15 @@ export default function AdminOurWorkManager() {
       )
     );
   };
+
+
+  useEffect(() => {
+    const onGlobalSave = () => {
+      handleSaveToGitHub();
+    };
+    window.addEventListener("tmw-admin-save", onGlobalSave);
+    return () => window.removeEventListener("tmw-admin-save", onGlobalSave);
+  });
 
   const handleSaveToGitHub = async () => {
     if (!ghToken.trim()) {
@@ -347,11 +423,90 @@ export default function AdminOurWorkManager() {
                 >
                   ↗
                 </Link>
+                                              <button
+                  type="button"
+                  onClick={() => startEditCategory(cat)}
+                  title="Редактировать категорию"
+                  className="border border-carbon bg-white hover:bg-acid px-3 py-2 text-xs font-bold uppercase cursor-pointer"
+                >
+                  ✎
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteCategory(cat.slug, cat.title)}
+                  title="Удалить категорию"
+                  className="border border-carbon bg-white hover:bg-red-600 hover:text-white px-3 py-2 text-xs font-bold uppercase cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
             </div>
           );
         })}
       </div>
+
+      {/* Редактирование выбранной категории */}
+      {editingSlug && (
+        <form
+          onSubmit={handleSaveEditCategory}
+          className="border-2 border-carbon bg-acid/15 p-5 shadow-[4px_4px_0px_#141414] space-y-4 text-xs"
+        >
+          <div className="flex items-center justify-between border-b border-carbon pb-2">
+            <h3 className="font-display text-2xl uppercase">
+              ✎ Редактировать категорию
+            </h3>
+            <button
+              type="button"
+              onClick={() => setEditingSlug(null)}
+              className="border border-carbon bg-white px-3 py-1 font-bold uppercase cursor-pointer hover:bg-carbon hover:text-acid"
+            >
+              Отмена ✕
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input
+              required
+              type="text"
+              value={editTitle}
+              onChange={(e) => setEditTitle(e.target.value)}
+              placeholder="НАЗВАНИЕ КАТЕГОРИИ"
+              className="border border-carbon bg-white px-3 py-2.5"
+            />
+            <input
+              type="text"
+              value={editSubtitle}
+              onChange={(e) => setEditSubtitle(e.target.value)}
+              placeholder="ПОДЗАГОЛОВОК"
+              className="border border-carbon bg-white px-3 py-2.5"
+            />
+            <input
+              type="text"
+              value={editCover}
+              onChange={(e) => setEditCover(e.target.value)}
+              placeholder="ОБЛОЖКА (/tmw/images/...)"
+              className="border border-carbon bg-white px-3 py-2.5"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label className="flex items-center gap-2 font-bold uppercase">
+              <span>Или загрузить новую обложку:</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => setEditCoverFile(e.target.files?.[0] || null)}
+                className="text-xs font-normal"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={saving}
+              className="bg-carbon text-acid hover:bg-acid hover:text-carbon border border-carbon px-5 py-2.5 font-bold uppercase cursor-pointer disabled:opacity-50"
+            >
+              {saving ? "Сохранение..." : "Сохранить изменения категории"}
+            </button>
+          </div>
+        </form>
+      )}
 
       {/* Редактор выбранной галереи */}
       {selectedCategory && (
@@ -404,11 +559,17 @@ export default function AdminOurWorkManager() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <input
-                required
                 type="file"
                 accept="image/*"
                 onChange={(e) => setPhotoFile(e.target.files?.[0] || null)}
                 className="text-xs"
+              />
+              <input
+                type="url"
+                value={photoDriveUrl}
+                onChange={(e) => setPhotoDriveUrl(e.target.value)}
+                placeholder="ИЛИ ССЫЛКА GOOGLE DRIVE (https://drive.google.com/file/d/...)"
+                className="flex-1 min-w-[260px] border border-carbon bg-white px-3 py-2 text-xs"
               />
               <button
                 type="submit"

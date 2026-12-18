@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { submitLead } from "@/lib/submitLead";
 
 const REVIEWS = [
   {
@@ -89,15 +90,23 @@ export default function ReviewsPage() {
               </button>
             </div>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
+                const fd = new FormData(e.currentTarget);
+                await submitLead({
+                  service: "QUOTE REQUEST",
+                  name: String(fd.get("name") || ""),
+                  phone: String(fd.get("phone") || ""),
+                  details: String(fd.get("details") || ""),
+                  source: "src/app/reviews/page.tsx",
+                });
                 setQuoteOpen(false);
               }}
               className="space-y-4 font-mono text-xs"
             >
-              <input required type="text" placeholder="YOUR NAME / COMPANY" className="w-full border border-carbon bg-white p-3" />
-              <input required type="tel" placeholder="(813) 000-0000" className="w-full border border-carbon bg-white p-3" />
-              <textarea required rows={3} placeholder="PROJECT DETAILS & ZIP CODE..." className="w-full border border-carbon bg-white p-3" />
+              <input required type="text" name="name" placeholder="YOUR NAME / COMPANY" className="w-full border border-carbon bg-white p-3" />
+              <input required type="tel" name="phone" placeholder="(813) 000-0000" className="w-full border border-carbon bg-white p-3" />
+              <textarea required rows={3} name="details" placeholder="PROJECT DETAILS & ZIP CODE..." className="w-full border border-carbon bg-white p-3" />
               <button type="submit" className="w-full bg-acid hover:bg-carbon hover:text-acid text-carbon border border-carbon font-bold uppercase py-4 cursor-pointer">
                 SEND ESTIMATE REQUEST →
               </button>

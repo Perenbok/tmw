@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import initialContent from "@/data/siteContent.json";
+import { normalizeGoogleDriveUrl } from "@/lib/googleDrive";
 
 const GITHUB_OWNER = "Perenbok";
 const GITHUB_REPO = "tmw";
@@ -53,6 +54,15 @@ export default function AdminSiteContentManager() {
     if (!res.ok) throw new Error(await res.text());
     return publicSrc;
   };
+
+
+  useEffect(() => {
+    const onGlobalSave = () => {
+      handleSaveToGitHub();
+    };
+    window.addEventListener("tmw-admin-save", onGlobalSave);
+    return () => window.removeEventListener("tmw-admin-save", onGlobalSave);
+  });
 
   const handleSaveToGitHub = async () => {
     if (!ghToken.trim()) {
@@ -388,10 +398,10 @@ export default function AdminSiteContentManager() {
                   value={slide.image}
                   onChange={(e) => {
                     const next = [...data.heroSlides];
-                    next[idx] = { ...slide, image: e.target.value };
+                    next[idx] = { ...slide, image: normalizeGoogleDriveUrl(e.target.value) };
                     setData({ ...data, heroSlides: next });
                   }}
-                  placeholder="URL изображения"
+                  placeholder="URL изображения или ссылка Google Drive"
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
@@ -405,6 +415,41 @@ export default function AdminSiteContentManager() {
                     })
                   }
                 />
+                {slide.image && (
+                  <div className="md:col-span-2 mt-2 border border-carbon bg-white p-3 space-y-3">
+                    <div className="text-[10px] font-bold uppercase text-carbon/70">
+                      Предпросмотр кадра (как на сайте: object-cover + ч/б контраст)
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                      {/* Десктоп */}
+                      <div className="md:col-span-8 space-y-1">
+                        <div className="text-[10px] font-bold uppercase">
+                          Desktop (правая колонка Hero)
+                        </div>
+                        <div className="relative aspect-[16/10] w-full overflow-hidden border border-carbon bg-carbon">
+                          <img
+                            src={slide.image}
+                            alt={`Desktop preview ${slide.num}`}
+                            className="w-full h-full object-cover grayscale contrast-125 brightness-90"
+                          />
+                        </div>
+                      </div>
+                      {/* Мобильная версия */}
+                      <div className="md:col-span-4 space-y-1">
+                        <div className="text-[10px] font-bold uppercase">
+                          Mobile (55dvh / портрет)
+                        </div>
+                        <div className="relative aspect-[9/12] w-full max-w-[200px] overflow-hidden border border-carbon bg-carbon">
+                          <img
+                            src={slide.image}
+                            alt={`Mobile preview ${slide.num}`}
+                            className="w-full h-full object-cover grayscale contrast-125 brightness-90"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           ))}
@@ -492,10 +537,10 @@ export default function AdminSiteContentManager() {
                   value={srv.image}
                   onChange={(e) => {
                     const next = [...data.services];
-                    next[idx] = { ...srv, image: e.target.value };
+                    next[idx] = { ...srv, image: normalizeGoogleDriveUrl(e.target.value) };
                     setData({ ...data, services: next });
                   }}
-                  placeholder="URL фото"
+                  placeholder="URL фото или ссылка Google Drive"
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input

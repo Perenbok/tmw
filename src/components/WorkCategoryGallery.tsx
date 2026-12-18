@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { submitLead } from "@/lib/submitLead";
 import { WORK_CATEGORIES, WorkPhoto } from "@/data/workCategories";
 
 interface WorkCategoryGalleryProps {
@@ -150,8 +151,16 @@ export default function WorkCategoryGallery({ slug }: WorkCategoryGalleryProps) 
               </a>
             </p>
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
+                const fd = new FormData(e.currentTarget);
+                await submitLead({
+                  service: "QUOTE REQUEST",
+                  name: String(fd.get("name") || ""),
+                  phone: String(fd.get("phone") || ""),
+                  details: String(fd.get("details") || ""),
+                  source: "src/components/WorkCategoryGallery.tsx",
+                });
                 setQuoteOpen(false);
               }}
               className="space-y-4 font-mono text-xs"
@@ -159,19 +168,19 @@ export default function WorkCategoryGallery({ slug }: WorkCategoryGalleryProps) 
               <input
                 required
                 type="text"
-                placeholder="YOUR NAME / COMPANY"
+                name="name" placeholder="YOUR NAME / COMPANY"
                 className="w-full border border-carbon bg-white p-3"
               />
               <input
                 required
                 type="tel"
-                placeholder="(813) 000-0000"
+                name="phone" placeholder="(813) 000-0000"
                 className="w-full border border-carbon bg-white p-3"
               />
               <textarea
                 required
                 rows={3}
-                placeholder="PROJECT DETAILS & ZIP CODE..."
+                name="details" placeholder="PROJECT DETAILS & ZIP CODE..."
                 className="w-full border border-carbon bg-white p-3"
               />
               <button

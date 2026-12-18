@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import DynamicHero from "@/components/DynamicHero";
 import ProjectsAndServices from "@/components/ProjectsAndServices";
 import Footer from "@/components/Footer";
+import { submitLead } from "@/lib/submitLead";
 
 const REVIEWS = [
   {
@@ -136,15 +137,23 @@ export default function Home() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSubmitted(true);
+                  const fd = new FormData(e.currentTarget);
+                  const res = await submitLead({
+                    service: String(fd.get("service") || (typeof selectedService !== "undefined" ? selectedService : "HOME QUOTE")),
+                    name: String(fd.get("name") || ""),
+                    phone: String(fd.get("phone") || ""),
+                    details: String(fd.get("details") || ""),
+                    source: "home_header_quote",
+                  });
+                  if (res.ok) setSubmitted(true);
                 }}
                 className="space-y-4 font-mono text-xs"
               >
                 <div>
                   <label className="block font-bold uppercase mb-1">SERVICE TYPE</label>
-                  <select
+                  <select name="service"
                     value={selectedService}
                     onChange={(e) => setSelectedService(e.target.value)}
                     className="w-full border border-carbon bg-white p-3 uppercase"
@@ -160,7 +169,7 @@ export default function Home() {
                   <input
                     required
                     type="text"
-                    placeholder="E.G. JOHN DOE"
+                    name="name" placeholder="E.G. JOHN DOE"
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>
@@ -169,7 +178,7 @@ export default function Home() {
                   <input
                     required
                     type="tel"
-                    placeholder="(813) 000-0000"
+                    name="phone" placeholder="(813) 000-0000"
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>
@@ -178,7 +187,7 @@ export default function Home() {
                   <textarea
                     required
                     rows={3}
-                    placeholder="DESCRIBE METAL TYPE, THICKNESS, OR REPAIR NEEDED..."
+                    name="details" placeholder="DESCRIBE METAL TYPE, THICKNESS, OR REPAIR NEEDED..."
                     className="w-full border border-carbon bg-white p-3"
                   />
                 </div>

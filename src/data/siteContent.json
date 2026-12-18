@@ -1,11 +1,12 @@
 {
   "brand": {
     "name": "TAMPA MOBILE WELDING",
-    "tagline": "STRUCTURAL • FABRICATION • PLASMA CUTTING",
-    "logo": "/tmw/images/tmw-logo.jpg",
+    "tagline": "STRUCTURAL • FABRICATION • PLASMA",
+    "logo": "/tmw/images/tmw-logo.jpeg",
     "phone": "(813) 755-7411",
     "phoneHref": "tel:+18137557411",
     "address": "9430 LAZY LANE • TAMPA, FL 33614",
+    "hours": "MON – SAT: 7:00 AM – 7:00 PM • SUN: CLOSED",
     "ctaLabel": "GET A QUOTE",
     "footerText": "DO IT RIGHT THE FIRST TIME • INDUSTRIAL • COMMERCIAL • TAMPA BAY, FL"
   },
@@ -24,7 +25,7 @@
       "lines": ["WELD.", "FABRICATE.", "DELIVER."],
       "subcopy": "THE MOST RELIABLE MOBILE WELDING AND FABRICATION SERVICE IN TAMPA BAY. UPFRONT PRICING & NO HIDDEN FEES.",
       "image": "/tmw/images/01_Welder_working_on_steel.jpg",
-      "video": "/tmw/videos/01_welding.mp4",
+      "video": "/tmw/videos/011_welding.mp4",
       "phase": "MOBILE WELDING"
     },
     {
@@ -56,7 +57,7 @@
       "code": "SRV-01",
       "slug": "structural-steel",
       "title": "STRUCTURAL STEEL",
-      "subtitle": "COMMERCIAL & INDUSTRIAL",
+      "subtitle": "COMMERCIAL & INDUSTRIAL BEAMS • COLUMNS • FRAMES",
       "desc": "On-site structural steel welding, wide-flange I-beam erection, load-bearing column reinforcement, base plates, and structural retrofits across Tampa Bay.",
       "image": "/tmw/images/02_Welder_working_on_steel_structure.jpg"
     },
@@ -65,18 +66,66 @@
       "code": "SRV-02",
       "slug": "fabrication",
       "title": "FABRICATION",
-      "subtitle": "GATES • RAILINGS • STAIRS",
+      "subtitle": "CUSTOM METALWORK • FRAMES • ARCHITECTURAL STEEL",
       "desc": "Custom architectural and heavy-duty metal fabrication built to exact field measurements across Tampa Bay.",
       "image": "/tmw/images/01_Welder_working_on_steel.jpg"
+    },
+    {
+      "id": "srv-03",
+      "code": "SRV-03",
+      "slug": "structural-erection",
+      "title": "STRUCTURAL ERECTION",
+      "subtitle": "FIELD ERECTION • BOLTED & WELDED CONNECTIONS",
+      "desc": "Column, girder, mezzanine, and industrial frame installation with plumbing, alignment, and moment welding on commercial jobsites.",
+      "image": "/tmw/images/02_Welder_working_on_steel_structure.jpg"
+    },
+    {
+      "id": "srv-04",
+      "code": "SRV-04",
+      "slug": "misc-metal-fabrication-installation",
+      "title": "MISC METAL FABRICATION & INSTALLATION",
+      "subtitle": "GATES • RAILINGS • STAIRS • BOLLARDS",
+      "desc": "Custom steel stairs, handrails, guardrails, commercial security gates, bollards, platforms, and brackets — fabricated and installed.",
+      "image": "/tmw/images/welder-working.webp"
+    },
+    {
+      "id": "srv-05",
+      "code": "SRV-05",
+      "slug": "onsite-welding",
+      "title": "ONSITE WELDING",
+      "subtitle": "MOBILE RIG • FIELD REPAIRS & MODIFICATIONS",
+      "desc": "Self-contained mobile welding rig dispatch for equipment, trailer, frame repairs, cutting, and structural modifications on site.",
+      "image": "/tmw/images/mobile-welding-trailer.webp"
     }
   ],
   "reviews": [
     {
       "id": "rev-1",
-      "author": "Tampa Commercial Client",
-      "role": "General Contractor",
+      "author": "CHUCK ABEL",
+      "role": "WHARTON-SMITH, INC.",
       "rating": "5",
-      "text": "Fast on-site dispatch, clean structural welds, and upfront pricing with zero hidden fees."
+      "text": "Kostyantyn showed up on time with a fully equipped mobile rig and handled our structural steel modifications cleanly and to spec. Solid communication and fair pricing."
+    },
+    {
+      "id": "rev-2",
+      "author": "MARIAN JAKUBIK",
+      "role": "COMMERCIAL CLIENT • TAMPA",
+      "rating": "5",
+      "text": "Top-notch welding and fabrication quality. Over 20 years of real hands-on experience shows in every bead and fit-up. Will definitely call Tampa Mobile Welding again."
+    },
+    {
+      "id": "rev-3",
+      "author": "VIRGINIA CZUBA",
+      "role": "PROPERTY OWNER • TAMPA BAY",
+      "rating": "5",
+      "text": "Fast same-day service to repair our heavy steel gate. Upfront estimate, zero surprises, and the weld is stronger than the original factory build."
+    },
+    {
+      "id": "rev-4",
+      "author": "BRITTANY MAWBY",
+      "role": "VERIFIED GOOGLE REVIEW",
+      "rating": "5",
+      "text": "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement."
     }
   ]
 }

@@ -34,6 +34,7 @@ import {
   type AdminTab,
 } from "@/components/admin/nav-config";
 import { CommandPalette } from "@/components/admin/CommandPalette";
+import LeadDetailDrawer, { type CrmLead } from "@/components/admin/LeadDetailDrawer";
 
 type Service = {
   id: string;
@@ -184,6 +185,7 @@ export default function AdminPage() {
   const [filterStatus, setFilterStatus] = useState("all");
   const [filterEmergency, setFilterEmergency] = useState(false);
   const [filterCity, setFilterCity] = useState("");
+  const [selectedLead, setSelectedLead] = useState<CrmLead | null>(null);
 
   // Service form
   const [editSrvId, setEditSrvId] = useState<string | null>(null);
@@ -647,14 +649,31 @@ export default function AdminPage() {
               </div>
               <div className="space-y-3 font-mono text-xs">
                 {filteredLeads.map((l) => (
-                  <div key={l.id} className="border border-current/20 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <div
+                    key={l.id}
+                    onClick={() => setSelectedLead(l as unknown as CrmLead)}
+                    className={`border p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 cursor-pointer transition-colors hover:border-carbon hover:bg-acid/10 ${
+                      l.status === "new" && Date.now() - new Date(l.created_at).getTime() > 15 * 60 * 1000
+                        ? "border-l-4 border-l-red-600 border-red-300 bg-red-50/40"
+                        : "border-current/20"
+                    }`}
+                  >
                     <div className="lg:col-span-5 space-y-1">
-                      <div className="font-bold text-sm">{l.name} {l.is_emergency && <span className="bg-red-600 text-white px-1 text-[10px]">URGENT</span>}</div>
+                      <div className="font-bold text-sm flex flex-wrap items-center gap-1.5">
+                        <span>{l.name}</span>
+                        {l.is_emergency && <span className="bg-red-600 text-white px-1 text-[10px]">URGENT</span>}
+                        {l.status === "new" && Date.now() - new Date(l.created_at).getTime() > 15 * 60 * 1000 && (
+                          <span className="bg-red-600 text-white px-1.5 py-0.5 text-[10px]">SLA &gt; 15м</span>
+                        )}
+                        {leads.filter((x) => x.id !== l.id && (l.phone || "").replace(/\D/g, "").length >= 7 && (x.phone || "").replace(/\D/g, "") === (l.phone || "").replace(/\D/g, "")).length > 0 && (
+                          <span className="bg-amber-400 text-carbon px-1.5 py-0.5 text-[10px] font-bold">ДУБЛЬ</span>
+                        )}
+                      </div>
                       <div>{l.phone} • {l.city || "Tampa Bay"}</div>
                       <div className="opacity-70">{l.service}</div>
                     </div>
                     <div className="lg:col-span-4 opacity-80">{l.details}</div>
-                    <div className="lg:col-span-3 flex flex-col gap-2">
+                    <div className="lg:col-span-3 flex flex-col gap-2" onClick={(e) => e.stopPropagation()}>
                       <select value={l.status} onChange={(e) => updateLead(l.id, { status: e.target.value as Lead["status"] })} className="border border-current/30 bg-transparent p-2 uppercase">
                         {LEAD_STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
                       </select>
@@ -712,6 +731,21 @@ export default function AdminPage() {
           {tab === "settings" && <AdminSiteContentManager lang={lang} initialTab="brand" />}
         </main>
       </div>
+
+      {/* CRM Lead Detail Drawer (3 Columns) */}
+      {selectedLead && (
+        <LeadDetailDrawer
+          lead={selectedLead}
+          allLeads={leads as unknown as CrmLead[]}
+          onClose={() => setSelectedLead(null)}
+          onUpdated={(updated) => {
+            setLeads((prev) =>
+              prev.map((item) => (item.id === updated.id ? ({ ...item, ...updated } as Lead) : item))
+            );
+            setSelectedLead(updated);
+          }}
+        />
+      )}
 
       {/* Command Palette Cmd+K */}
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} onSelect={(id) => setTab(id)} />

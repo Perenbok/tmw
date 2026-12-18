@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import DynamicHero from "@/components/DynamicHero";
 import ProjectsAndServices from "@/components/ProjectsAndServices";
 import Footer from "@/components/Footer";
+import GeoFaqSection from "@/components/GeoFaqSection";
 import { submitLead } from "@/lib/submitLead";
 
 const REVIEWS = [
@@ -100,6 +101,7 @@ export default function Home() {
         </section>
       </main>
 
+      <GeoFaqSection />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

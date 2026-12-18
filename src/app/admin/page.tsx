@@ -1,5 +1,7 @@
 "use client";
 
+import AdminUsersManager from "@/components/AdminUsersManager";
+
 import AdminOurWorkManager from "@/components/AdminOurWorkManager";
 import AdminSiteContentManager from "@/components/AdminSiteContentManager";
 
@@ -720,6 +722,8 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+
+          {tab === "users" && <AdminUsersManager />}
 
           {/* SETTINGS */}
           {tab === "settings" && <AdminSiteContentManager />}

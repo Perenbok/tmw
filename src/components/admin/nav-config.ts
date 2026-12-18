@@ -7,6 +7,7 @@ import {
   PanelsTopLeft,
   Image as ImageIcon,
   Settings,
+  Users,
 } from "lucide-react";
 
 export type AdminTab =
@@ -17,7 +18,8 @@ export type AdminTab =
   | "reviews"
   | "pages"
   | "media"
-  | "settings";
+  | "settings"
+  | "users";
 
 export interface NavItem {
   id: AdminTab;
@@ -58,6 +60,7 @@ export const ADMIN_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: "Настройки",
     items: [
       { id: "settings", label: "Контакты и SEO / GEO", icon: Settings, group: "Настройки" },
+      { id: "users", label: "Пользователи", icon: Users, group: "Настройки" },
     ],
   },
 ];

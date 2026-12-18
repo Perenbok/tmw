@@ -514,7 +514,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-carbon pb-4">
             <div>
               <div className="text-xs text-carbon/60 uppercase">
-                ГАЛЕРЕЯ КАТЕГОРИИ • {selectedCategory.href}
+                {lang === "en" ? "CATEGORY GALLERY" : "ГАЛЕРЕЯ КАТЕГОРИИ"} • {selectedCategory.href}
               </div>
               <h3 className="font-display text-4xl uppercase">
                 {selectedCategory.title}
@@ -524,7 +524,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
               href={selectedCategory.href}
               className="border border-carbon bg-concrete hover:bg-acid px-4 py-2 text-xs font-bold uppercase"
             >
-              Открыть на сайте →
+              {lang === "en" ? "OPEN ON SITE →" : "ОТКРЫТЬ НА САЙТЕ →"}
             </Link>
           </div>
 
@@ -568,7 +568,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
                 type="url"
                 value={photoDriveUrl}
                 onChange={(e) => setPhotoDriveUrl(e.target.value)}
-                placeholder="ИЛИ ССЫЛКА GOOGLE DRIVE (https://drive.google.com/file/d/...)"
+                placeholder={lang === "en" ? "OR GOOGLE DRIVE LINK (https://drive.google.com/file/d/...)" : "ИЛИ ССЫЛКА GOOGLE DRIVE (https://drive.google.com/file/d/...)"}
                 className="flex-1 min-w-[260px] border border-carbon bg-white px-3 py-2 text-xs"
               />
               <button
@@ -605,7 +605,7 @@ export default function AdminOurWorkManager({ lang = "ru" }: { lang?: "ru" | "en
                   onClick={() => handleDeletePhoto(selectedCategory.slug, photo.id)}
                   className="mt-3 w-full border border-carbon bg-white hover:bg-carbon hover:text-acid py-1.5 text-[11px] font-bold uppercase cursor-pointer"
                 >
-                  Удалить фото
+                  {lang === "en" ? "DELETE PHOTO" : "УДАЛИТЬ ФОТО"}
                 </button>
               </div>
             ))}

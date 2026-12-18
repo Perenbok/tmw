@@ -22,7 +22,7 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
-export default function AdminSiteContentManager() {
+export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" | "en" }) {
   const [data, setData] = useState<any>(initialContent);
   const [section, setSection] = useState<SectionTab>("menu");
   const [ghToken, setGhToken] = useState("");

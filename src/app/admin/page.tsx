@@ -712,16 +712,16 @@ export default function AdminPage() {
           )}
 
           {/* SERVICES */}
-          {tab === "services" && <AdminSiteContentManager />}
+          {tab === "services" && <AdminSiteContentManager lang={lang} />}
 
           {/* PROJECTS WITH DRAG-AND-DROP */}
           {tab === "our-work" && <AdminOurWorkManager lang={lang} />}
 
           {/* REVIEWS */}
-          {tab === "reviews" && <AdminSiteContentManager />}
+          {tab === "reviews" && <AdminSiteContentManager lang={lang} />}
 
           {/* PAGES / HERO */}
-          {tab === "pages" && <AdminSiteContentManager />}
+          {tab === "pages" && <AdminSiteContentManager lang={lang} />}
 
           {/* MEDIA LIBRARY */}
           {tab === "media" && (
@@ -751,10 +751,10 @@ export default function AdminPage() {
             </div>
           )}
 
-          {tab === "users" && <AdminUsersManager />}
+          {tab === "users" && <AdminUsersManager lang={lang} />}
 
           {/* SETTINGS */}
-          {tab === "settings" && <AdminSiteContentManager />}
+          {tab === "settings" && <AdminSiteContentManager lang={lang} />}
         </main>
       </div>
 

@@ -10,7 +10,7 @@ type AdminUser = {
   created_at: string;
 };
 
-export default function AdminUsersManager() {
+export default function AdminUsersManager({ lang = "ru" }: { lang?: "ru" | "en" }) {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [currentUserId, setCurrentUserId] = useState<string>("");
   const [loading, setLoading] = useState(true);

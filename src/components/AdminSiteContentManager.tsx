@@ -335,7 +335,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
             <div key={slide.id} className="border border-carbon p-4 space-y-3 bg-concrete/20">
               <div className="flex items-center justify-between">
                 <span className="font-bold bg-carbon text-acid px-2 py-0.5">
-                  СЛАЙД {slide.num}
+                  {lang === "en" ? "SLIDE" : "СЛАЙД"} {slide.num}
                 </span>
                 <button
                   type="button"
@@ -418,13 +418,13 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                 {slide.image && (
                   <div className="md:col-span-2 mt-2 border border-carbon bg-white p-3 space-y-3">
                     <div className="text-[10px] font-bold uppercase text-carbon/70">
-                      Предпросмотр кадра (как на сайте: object-cover + ч/б контраст)
+                      {lang === "en" ? "Frame preview (as on site: object-cover + B&W contrast)" : "Предпросмотр кадра (как на сайте: object-cover + ч/б контраст)"}
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                       {/* Десктоп */}
                       <div className="md:col-span-8 space-y-1">
                         <div className="text-[10px] font-bold uppercase">
-                          Desktop (правая колонка Hero)
+                          {lang === "en" ? "Desktop (Hero right column)" : "Desktop (правая колонка Hero)"}
                         </div>
                         <div className="relative aspect-[16/10] w-full overflow-hidden border border-carbon bg-carbon">
                           <img
@@ -437,7 +437,7 @@ export default function AdminSiteContentManager({ lang = "ru" }: { lang?: "ru" |
                       {/* Мобильная версия */}
                       <div className="md:col-span-4 space-y-1">
                         <div className="text-[10px] font-bold uppercase">
-                          Mobile (55dvh / портрет)
+                          {lang === "en" ? "Mobile (55dvh / portrait)" : "Mobile (55dvh / портрет)"}
                         </div>
                         <div className="relative aspect-[9/12] w-full max-w-[200px] overflow-hidden border border-carbon bg-carbon">
                           <img

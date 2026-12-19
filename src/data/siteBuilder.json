@@ -1,0 +1,82 @@
+{
+  "home": [
+    {
+      "id": "home-hero",
+      "type": "hero",
+      "label": "Hero / Первый экран",
+      "title": "STEEL. STRENGTH. PRECISION.",
+      "content": "COMMERCIAL & INDUSTRIAL STRUCTURAL STEEL, CUSTOM GATES, RAILINGS, STAIRS & ARCHITECTURAL METAL.",
+      "imageUrl": "/images/structural-beam.jpg",
+      "buttonText": "GET A QUOTE →",
+      "buttonLink": "/contact"
+    },
+    {
+      "id": "home-badges",
+      "type": "text",
+      "label": "Преимущества",
+      "title": "AWS CERTIFIED • 20+ YEARS EXP",
+      "content": "<ul><li>20+ Years Experience</li><li>Upfront Pricing</li><li>Self-Powered Rig</li><li>Same-Day Emergency: (813) 755-7411</li></ul>",
+      "imageUrl": "",
+      "buttonText": "",
+      "buttonLink": ""
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-01",
+      "type": "service",
+      "label": "01 / Structural Steel",
+      "title": "STRUCTURAL STEEL",
+      "content": "Commercial & industrial structural steel reinforcement, I-beams, columns, and welded connections.",
+      "imageUrl": "/images/structural-beam.jpg",
+      "buttonText": "Request Estimate",
+      "buttonLink": "/contact"
+    },
+    {
+      "id": "srv-02",
+      "type": "service",
+      "label": "02 / Fabrication",
+      "title": "CUSTOM FABRICATION",
+      "content": "Custom gates, railings, stairs, brackets, and architectural metal built to spec.",
+      "imageUrl": "",
+      "buttonText": "Request Estimate",
+      "buttonLink": "/contact"
+    }
+  ],
+  "our-work": [
+    {
+      "id": "work-intro",
+      "type": "gallery",
+      "label": "Our Work / Галерея",
+      "title": "FEATURED FIELD LOG",
+      "content": "Commercial structural beam reinforcement, custom fabrication, and emergency onsite repairs across Tampa Bay.",
+      "imageUrl": "/images/structural-beam.jpg",
+      "buttonText": "Open Gallery →",
+      "buttonLink": "/our-work"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-01",
+      "type": "review",
+      "label": "Отзыв клиента",
+      "title": "5.0 ★ — VERIFIED GOOGLE REVIEW",
+      "content": "Fast response, clean structural welds, and upfront pricing. Highly recommended for commercial jobs in Tampa.",
+      "imageUrl": "",
+      "buttonText": "",
+      "buttonLink": ""
+    }
+  ],
+  "contact": [
+    {
+      "id": "cnt-main",
+      "type": "contact",
+      "label": "Контакты и база",
+      "title": "GET A QUOTE",
+      "content": "<p><strong>Phone:</strong> (813) 755-7411</p><p><strong>Address:</strong> 9430 Lazy Lane, Tampa, FL 33614</p><p><strong>Hours:</strong> Mon – Sat: 7:00 AM – 7:00 PM</p>",
+      "imageUrl": "",
+      "buttonText": "CALL NOW",
+      "buttonLink": "tel:8137557411"
+    }
+  ]
+}

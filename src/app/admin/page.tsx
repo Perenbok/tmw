@@ -1,5 +1,7 @@
 "use client";
 
+import PageBuilder from "@/components/admin/PageBuilder";
+
 import AdminDashboard from "@/components/admin/AdminDashboard";
 
 import { ADMIN_DICT, getGroupLabel, getNavLabel, type AdminLang } from "@/lib/admin-i18n";

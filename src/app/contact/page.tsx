@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteBuilderBlocks from "@/components/SiteBuilderBlocks";
 import { submitLead } from "@/lib/submitLead";
 
 const LOCATION_URL = "https://maps.app.goo.gl/3By5nGUq4sBdErDp8";
@@ -200,6 +201,7 @@ export default function ContactPage() {
         </section>
       </main>
 
+      <SiteBuilderBlocks page="contact" mode="custom" />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

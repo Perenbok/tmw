@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteBuilderBlocks from "@/components/SiteBuilderBlocks";
 import { submitLead } from "@/lib/submitLead";
 
 const REVIEWS = [
@@ -75,6 +76,7 @@ export default function ReviewsPage() {
         </section>
       </main>
 
+      <SiteBuilderBlocks page="reviews" mode="custom" />
       <Footer onOpenQuote={() => setQuoteOpen(true)} />
 
       {quoteOpen && (

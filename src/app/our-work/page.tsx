@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteBuilderBlocks from "@/components/SiteBuilderBlocks";
 import { submitLead } from "@/lib/submitLead";
 import { WORK_CATEGORIES } from "@/data/workCategories";
 
@@ -70,6 +71,7 @@ export default function OurWorkPage() {
         </section>
       </main>
 
+      <SiteBuilderBlocks page="our-work" mode="custom" />
       <Footer onOpenQuote={() => setQuoteOpen(true)} />
 
       {quoteOpen && (

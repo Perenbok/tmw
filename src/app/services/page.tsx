@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteBuilderBlocks from "@/components/SiteBuilderBlocks";
 import { submitLead } from "@/lib/submitLead";
 import { SERVICE_TREE } from "@/components/ServiceDetailView";
 
@@ -111,6 +112,7 @@ export default function ServicesPage() {
         </section>
       </main>
 
+      <SiteBuilderBlocks page="services" mode="custom" />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

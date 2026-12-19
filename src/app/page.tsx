@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import DynamicHero from "@/components/DynamicHero";
 import ProjectsAndServices from "@/components/ProjectsAndServices";
 import Footer from "@/components/Footer";
+import SiteBuilderBlocks from "@/components/SiteBuilderBlocks";
 import GeoFaqSection from "@/components/GeoFaqSection";
 import { submitLead } from "@/lib/submitLead";
 
@@ -102,6 +103,7 @@ export default function Home() {
       </main>
 
       <GeoFaqSection />
+      <SiteBuilderBlocks page="home" mode="custom" excludeTypes={["faq"]} />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

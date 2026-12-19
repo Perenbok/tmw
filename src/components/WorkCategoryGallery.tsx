@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { submitLead } from "@/lib/submitLead";
 import { WORK_CATEGORIES, WorkPhoto } from "@/data/workCategories";
+import WorkCategoryBuilderItems from "@/components/WorkCategoryBuilderItems";
 
 interface WorkCategoryGalleryProps {
   slug?: string;
@@ -94,6 +95,8 @@ export default function WorkCategoryGallery({ slug }: WorkCategoryGalleryProps) 
               </button>
             ))}
           </div>
+        
+          <WorkCategoryBuilderItems />
         </section>
       </main>
 

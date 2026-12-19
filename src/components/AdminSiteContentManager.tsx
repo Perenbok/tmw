@@ -22,6 +22,11 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
+function isVideoMediaUrl(url?: string): boolean {
+  if (!url) return false;
+  return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url.trim());
+}
+
 export default function AdminSiteContentManager({ lang = "ru", initialTab = "menu" }: { lang?: "ru" | "en"; initialTab?: "menu" | "brand" | "hero" | "services" | "reviews" }) {
   const [data, setData] = useState<any>(initialContent);
   const [section, setSection] = useState<"menu" | "brand" | "hero" | "services" | "reviews">(initialTab);
@@ -279,14 +284,14 @@ export default function AdminSiteContentManager({ lang = "ru", initialTab = "men
                 />
                 {key === "logo" && (
                   <div className="mt-2 flex items-center gap-3">
-                    <img
-                      src={String(val)}
-                      alt="Logo"
-                      className="w-12 h-12 object-contain border border-carbon bg-concrete"
-                    />
+                    {isVideoMediaUrl(String(val)) ? (
+    <video src={String(val)} autoPlay loop muted playsInline className="w-12 h-12 object-contain border border-carbon bg-concrete" />
+  ) : (
+    <img src={String(val)} alt="Logo" className="w-12 h-12 object-contain border border-carbon bg-concrete" />
+  )}
                     <input
                       type="file"
-                      accept="image/*"
+                      accept="image/*,video/*"
                       onChange={(e) =>
                         handleFileUploadForField(e.target.files?.[0], (url) =>
                           setData({ ...data, brand: { ...data.brand, logo: url } })
@@ -402,12 +407,12 @@ export default function AdminSiteContentManager({ lang = "ru", initialTab = "men
                     next[idx] = { ...slide, image: normalizeGoogleDriveUrl(e.target.value) };
                     setData({ ...data, heroSlides: next });
                   }}
-                  placeholder="URL изображения или ссылка Google Drive"
+                  placeholder="URL изображения/видео (.mp4) или ссылка Google Drive"
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/*,video/*"
                   onChange={(e) =>
                     handleFileUploadForField(e.target.files?.[0], (url) => {
                       const next = [...data.heroSlides];
@@ -541,12 +546,12 @@ export default function AdminSiteContentManager({ lang = "ru", initialTab = "men
                     next[idx] = { ...srv, image: normalizeGoogleDriveUrl(e.target.value) };
                     setData({ ...data, services: next });
                   }}
-                  placeholder="URL фото или ссылка Google Drive"
+                  placeholder="URL фото/видео (.mp4) или ссылка Google Drive"
                   className="border border-carbon px-3 py-2 bg-white"
                 />
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/*,video/*"
                   onChange={(e) =>
                     handleFileUploadForField(e.target.files?.[0], (url) => {
                       const next = [...data.services];

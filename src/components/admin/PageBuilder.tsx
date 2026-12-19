@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Eye,
   EyeOff,
@@ -87,19 +86,6 @@ const PAGE_TABS: { id: PageKey; label: string }[] = [
   { id: "global", label: "MENU & FOOTER" },
 ];
 
-const BLOCK_TYPE_OPTIONS: { id: BlockType; label: string }[] = [
-  { id: "hero", label: "Hero / Слайды" },
-  { id: "features", label: "Преимущества / Сетка" },
-  { id: "categories", label: "Категории и ссылки" },
-  { id: "gallery", label: "Галерея (фото/видео)" },
-  { id: "reviews", label: "Отзывы клиентов" },
-  { id: "faq", label: "FAQ (вопрос/ответ)" },
-  { id: "menu", label: "Меню / Навигация" },
-  { id: "contact", label: "Контакты" },
-  { id: "cta", label: "CTA / Призыв" },
-  { id: "text", label: "Текстовый блок" },
-];
-
 const SITE_VIDEOS = [
   { label: "011 Welding", url: "/tmw/videos/011_welding.mp4" },
   { label: "02 Steel", url: "/tmw/videos/02_steel.mp4" },
@@ -125,6 +111,297 @@ const LINK_PRESETS = [
   { label: "Call (813) 755-7411", href: "tel:+18137557411" },
 ];
 
+const SUB_LABEL_EN: Record<string, string> = {
+  "Hero / Слайды": "Hero / Slides",
+  "Преимущества": "Advantages",
+  "Категории и ссылки": "Categories & Links",
+  "Отзывы": "Reviews",
+  "Зоны / CTA": "Areas / CTA",
+  "Обзор / FAQ": "Overview / FAQ",
+  "Обзор / Ссылки": "Overview / Links",
+  "Заголовок / Рейтинг": "Header / Rating",
+  "Список отзывов": "Reviews List",
+  "CTA / Оставить отзыв": "CTA / Leave Review",
+  "Контакты и график": "Contacts & Hours",
+  "Форма заявки": "Quote Form",
+  "Зоны выезда (GEO)": "Service Areas (GEO)",
+  "FAQ контакты": "Contact FAQ",
+  "Шапка и меню": "Header & Menu",
+  "Подвал и ссылки": "Footer & Links",
+};
+
+const BLOCK_LABEL_EN: Record<string, string> = {
+  "Hero / Первый экран и слайды (01–03)": "Hero / Slides (01–03)",
+  "Преимущества (4 буллета)": "Advantages (4 Bullets)",
+  "Ссылки на категории услуг (01–05)": "Service Category Links (01–05)",
+  "Our Work — ссылки на категории галерей": "Our Work — Gallery Category Links",
+  "Отзывы клиентов (Featured)": "Client Reviews (Featured)",
+  "FAQ — Частые вопросы": "FAQ — Frequently Asked Questions",
+  "Зоны обслуживания (GEO) и финальный CTA": "Service Areas (GEO) & Final CTA",
+  "Навигация по всем категориям услуг (01–05)": "All Service Categories Nav (01–05)",
+  "01 / Structural Steel — детальный блок": "01 / Structural Steel — Detail Block",
+  "02 / Fabrication — детальный блок": "02 / Fabrication — Detail Block",
+  "03 / Structural Erection — детальный блок": "03 / Structural Erection — Detail Block",
+  "05 / Onsite Welding — детальный блок": "05 / Onsite Welding — Detail Block",
+  "FAQ по услугам": "Services FAQ",
+  "Ссылки на категории галереи (01–05)": "Gallery Category Links (01–05)",
+  "01 / Structural Steel — Галерея (3 фото)": "01 / Structural Steel — Gallery (3 Photos)",
+  "02 / Fabrication — Галерея (3 фото)": "02 / Fabrication — Gallery (3 Photos)",
+  "03 / Structural Erection — Галерея (3 фото)": "03 / Structural Erection — Gallery (3 Photos)",
+  "04 / Misc Metal — Галерея (3 фото)": "04 / Misc Metal — Gallery (3 Photos)",
+  "05 / Onsite Welding — Галерея (3 фото)": "05 / Onsite Welding — Gallery (3 Photos)",
+  "Заголовок страницы отзывов": "Reviews Page Header",
+  "Все отзывы клиентов (4)": "All Client Reviews (4)",
+  "CTA после отзывов": "Post-Reviews CTA",
+  "Контакты, адрес базы и график работы": "Contacts, Shop Address & Hours",
+  "Блок формы Get a Quote / Free Estimate": "Get a Quote / Free Estimate Form Block",
+  "Города и районы обслуживания (GEO)": "Service Areas & Cities (GEO)",
+  "FAQ перед заказом": "Dispatch FAQ",
+  "Верхнее меню сайта и ссылки категорий": "Top Header Menu & Category Links",
+  "Подвал (Footer) — контакты и ссылки": "Footer — Contacts & Links",
+};
+
+const COPY = {
+  ru: {
+    preview: "↗ Превью",
+    importBtn: "Импорт",
+    resetTitle: "Сбросить к базовым блокам",
+    ghTokenLabel: "GitHub Token",
+    saveGh: "Сохранить в GitHub →",
+    savingGh: "Сохранение...",
+    subcategories: "Подкатегории:",
+    all: "Все",
+    addSub: "Подкатегория",
+    hiddenToggle: "Скрытые",
+    addBlock: "Блок",
+    newSubNamePlaceholder: "Название подкатегории (напр. 06 Plasma Cutting)",
+    newSubHrefPlaceholder: (page: string) => `Ссылка (напр. /${page}/plasma-cutting)`,
+    createBtn: "Создать",
+    emptyBlocks: "В этой подкатегории пока нет блоков. Выберите тип блока сверху и нажмите «+ Блок».",
+    hiddenBadge: "СКРЫТО",
+    subHiddenBadge: "ПОДКАТ. СКРЫТА",
+    showSubTitle: "Показать подкатегорию",
+    hideSubTitle: "Скрыть подкатегорию",
+    deleteSubTitle: "Удалить подкатегорию",
+    showBlockTitle: "Показать блок",
+    hideBlockTitle: "Скрыть блок",
+    moveUpTitle: "Вверх",
+    moveDownTitle: "Вниз",
+    deleteTitle: "Удалить",
+    blockItems: "Элементы блока",
+    selectBlockHint:
+      "Кликните на любой блок слева, чтобы редактировать его текст, ссылки, фото/видео, подкатегорию, видимость и все вложенные элементы (FAQ, категории, слайды, отзывы, фото).",
+    inspectorTitle: "Редактор блока",
+    stateHidden: "Скрыт",
+    stateVisible: "Видим",
+    fieldSubcategory: "Подкатегория",
+    fieldBlockType: "Тип блока",
+    fieldBlockLabel: "Название блока (в админке)",
+    fieldBadge: "Верхний бейдж / код",
+    badgePlaceholder: "Напр. SRV-01 или FAQ",
+    fieldHeading: "Заголовок",
+    fieldText: "Текст (простой редактор)",
+    fieldMedia: "Фото или Видео (URL / .mp4 / файл)",
+    mediaPlaceholder: "/tmw/videos/011_welding.mp4 или /tmw/images/...",
+    clearBtn: "Очистить",
+    fieldBtnText: "Текст кнопки",
+    fieldBtnLink: "Ссылка кнопки",
+    subItemsHeader: "Элементы / подпункты",
+    noSubItems:
+      "Нет вложенных элементов. Нажмите кнопку выше, чтобы добавить вопрос FAQ, ссылку категории, фото или отзыв.",
+    itemFallback: "Элемент",
+    hiddenSuffix: " (СКРЫТО)",
+    showItemTitle: "Показать",
+    hideItemTitle: "Скрыть",
+    faqQPlaceholder: "Вопрос FAQ",
+    itemLabelPlaceholder: "Название / Заголовок",
+    itemSubtitlePlaceholder: "Подзаголовок / Код / Роль",
+    itemHrefPlaceholder: "Ссылка (/services/...)",
+    faqAPlaceholder: "Ответ на вопрос",
+    itemContentPlaceholder: "Описание / Текст / Спецификация",
+    itemMediaPlaceholder: "URL фото/видео (необязательно)",
+    msgSubExists: "Подкатегория с таким ID уже существует",
+    msgSubAdded: (label: string) => `Подкатегория «${label}» добавлена`,
+    msgSubVis: "Видимость подкатегории обновлена",
+    msgSubDeleted: (label: string) => `Подкатегория «${label}» удалена`,
+    confirmDeleteSub: (label: string) =>
+      `Удалить подкатегорию «${label}»? Её блоки переместятся в первую оставшуюся подкатегорию.`,
+    msgBlockAdded: "Блок добавлен",
+    msgBlockDeleted: "Блок удалён",
+    msgBlockShown: "Блок показан",
+    msgBlockHidden: "Блок скрыт",
+    confirmDeleteBlock: "Удалить этот блок вместе со всеми его элементами?",
+    msgItemAdded: "Элемент добавлен",
+    msgItemDeleted: "Элемент удалён",
+    confirmDeleteItem: "Удалить этот элемент?",
+    msgVideoLoaded: "Видео загружено",
+    msgImageLoaded: "Изображение загружено",
+    msgItemVideoLoaded: "Видео элемента обновлено",
+    msgItemImageLoaded: "Фото элемента обновлено",
+    msgJsonDownloaded: "siteBuilder.json скачан",
+    msgJsonInvalid: "Неверный формат JSON",
+    msgJsonImported: "JSON успешно импортирован",
+    msgJsonError: "Ошибка чтения JSON файла",
+    confirmReset: "Сбросить все правки в конструкторе к базовому siteBuilder.json из репозитория?",
+    msgReset: "Конструктор сброшен к базовым блокам",
+    msgNeedToken: "Укажите GitHub Token",
+    msgGhSaved: "Сохранено в GitHub! Сайт пересоберётся за ~1 мин.",
+    msgGhError: (err: string) => `Ошибка GitHub: ${err}`,
+    msgGhFallback: "не удалось сохранить",
+    newBlockPrefix: "Новый блок",
+    newHeading: "НОВЫЙ ЗАГОЛОВОК",
+    newTextHtml: "<p>Введите текст блока...</p>",
+    newFaqQ: "Новый вопрос?",
+    newFaqA: "Введите ответ на вопрос.",
+    newCatLabel: "НОВАЯ КАТЕГОРИЯ",
+    newCatDesc: "Описание категории.",
+    newMenuLabel: "НОВЫЙ ПУНКТ",
+    newReviewAuthor: "ИМЯ КЛИЕНТА",
+    newReviewText: "Текст отзыва.",
+    newItemLabel: "Новый элемент",
+    blockTypes: {
+      hero: "Hero / Слайды",
+      features: "Преимущества / Сетка",
+      categories: "Категории и ссылки",
+      gallery: "Галерея (фото/видео)",
+      reviews: "Отзывы клиентов",
+      faq: "FAQ (вопрос/ответ)",
+      menu: "Меню / Навигация",
+      contact: "Контакты",
+      cta: "CTA / Призыв",
+      text: "Текстовый блок",
+    } as Record<BlockType, string>,
+    subItemBtns: {
+      faq: "+ Добавить вопрос FAQ",
+      categories: "+ Добавить категорию / ссылку",
+      gallery: "+ Добавить фото / видео",
+      reviews: "+ Добавить отзыв",
+      hero: "+ Добавить слайд",
+      menu: "+ Добавить пункт меню",
+      default: "+ Добавить элемент",
+    },
+  },
+  en: {
+    preview: "↗ Preview",
+    importBtn: "Import",
+    resetTitle: "Reset to default blocks",
+    ghTokenLabel: "GitHub Token",
+    saveGh: "Save to GitHub →",
+    savingGh: "Saving...",
+    subcategories: "Subcategories:",
+    all: "All",
+    addSub: "Subcategory",
+    hiddenToggle: "Hidden",
+    addBlock: "Block",
+    newSubNamePlaceholder: "Subcategory name (e.g. 06 Plasma Cutting)",
+    newSubHrefPlaceholder: (page: string) => `Link (e.g. /${page}/plasma-cutting)`,
+    createBtn: "Create",
+    emptyBlocks: "No blocks in this subcategory yet. Pick a block type above and click “+ Block”.",
+    hiddenBadge: "HIDDEN",
+    subHiddenBadge: "SUBCAT. HIDDEN",
+    showSubTitle: "Show subcategory",
+    hideSubTitle: "Hide subcategory",
+    deleteSubTitle: "Delete subcategory",
+    showBlockTitle: "Show block",
+    hideBlockTitle: "Hide block",
+    moveUpTitle: "Move up",
+    moveDownTitle: "Move down",
+    deleteTitle: "Delete",
+    blockItems: "Block Items",
+    selectBlockHint:
+      "Click any block on the left to edit its text, links, photo/video, subcategory, visibility, and all nested items (FAQ, categories, slides, reviews, photos).",
+    inspectorTitle: "Block Editor",
+    stateHidden: "Hidden",
+    stateVisible: "Visible",
+    fieldSubcategory: "Subcategory",
+    fieldBlockType: "Block Type",
+    fieldBlockLabel: "Block Label (in admin)",
+    fieldBadge: "Top Badge / Code",
+    badgePlaceholder: "E.g. SRV-01 or FAQ",
+    fieldHeading: "Heading",
+    fieldText: "Text (simple editor)",
+    fieldMedia: "Photo or Video (URL / .mp4 / file)",
+    mediaPlaceholder: "/tmw/videos/011_welding.mp4 or /tmw/images/...",
+    clearBtn: "Clear",
+    fieldBtnText: "Button Text",
+    fieldBtnLink: "Button Link",
+    subItemsHeader: "Items / Sub-items",
+    noSubItems:
+      "No nested items yet. Click the button above to add an FAQ item, category link, photo, or review.",
+    itemFallback: "Item",
+    hiddenSuffix: " (HIDDEN)",
+    showItemTitle: "Show",
+    hideItemTitle: "Hide",
+    faqQPlaceholder: "FAQ question",
+    itemLabelPlaceholder: "Title / Heading",
+    itemSubtitlePlaceholder: "Subtitle / Code / Role",
+    itemHrefPlaceholder: "Link (/services/...)",
+    faqAPlaceholder: "Answer",
+    itemContentPlaceholder: "Description / Text / Spec",
+    itemMediaPlaceholder: "Photo/video URL (optional)",
+    msgSubExists: "A subcategory with this ID already exists",
+    msgSubAdded: (label: string) => `Subcategory “${label}” added`,
+    msgSubVis: "Subcategory visibility updated",
+    msgSubDeleted: (label: string) => `Subcategory “${label}” deleted`,
+    confirmDeleteSub: (label: string) =>
+      `Delete subcategory “${label}”? Its blocks will move to the first remaining subcategory.`,
+    msgBlockAdded: "Block added",
+    msgBlockDeleted: "Block deleted",
+    msgBlockShown: "Block shown",
+    msgBlockHidden: "Block hidden",
+    confirmDeleteBlock: "Delete this block along with all its items?",
+    msgItemAdded: "Item added",
+    msgItemDeleted: "Item deleted",
+    confirmDeleteItem: "Delete this item?",
+    msgVideoLoaded: "Video uploaded",
+    msgImageLoaded: "Image uploaded",
+    msgItemVideoLoaded: "Item video updated",
+    msgItemImageLoaded: "Item photo updated",
+    msgJsonDownloaded: "siteBuilder.json downloaded",
+    msgJsonInvalid: "Invalid JSON format",
+    msgJsonImported: "JSON imported successfully",
+    msgJsonError: "Failed to read JSON file",
+    confirmReset: "Reset all builder edits back to the default siteBuilder.json from the repo?",
+    msgReset: "Builder reset to default blocks",
+    msgNeedToken: "Enter your GitHub Token",
+    msgGhSaved: "Saved to GitHub! Site will rebuild in ~1 min.",
+    msgGhError: (err: string) => `GitHub error: ${err}`,
+    msgGhFallback: "failed to save",
+    newBlockPrefix: "New block",
+    newHeading: "NEW HEADING",
+    newTextHtml: "<p>Enter block text...</p>",
+    newFaqQ: "New question?",
+    newFaqA: "Enter the answer here.",
+    newCatLabel: "NEW CATEGORY",
+    newCatDesc: "Category description.",
+    newMenuLabel: "NEW MENU ITEM",
+    newReviewAuthor: "CLIENT NAME",
+    newReviewText: "Review text.",
+    newItemLabel: "New item",
+    blockTypes: {
+      hero: "Hero / Slides",
+      features: "Advantages / Grid",
+      categories: "Categories & Links",
+      gallery: "Gallery (photo/video)",
+      reviews: "Client Reviews",
+      faq: "FAQ (Q&A)",
+      menu: "Menu / Navigation",
+      contact: "Contacts",
+      cta: "CTA / Callout",
+      text: "Text Block",
+    } as Record<BlockType, string>,
+    subItemBtns: {
+      faq: "+ Add FAQ Item",
+      categories: "+ Add Category / Link",
+      gallery: "+ Add Photo / Video",
+      reviews: "+ Add Review",
+      hero: "+ Add Slide",
+      menu: "+ Add Menu Item",
+      default: "+ Add Item",
+    },
+  },
+};
+
 function isVideoUrl(url?: string): boolean {
   if (!url) return false;
   return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url.trim()) || url.startsWith("data:video/");
@@ -147,30 +424,22 @@ function toBase64Utf8(str: string): string {
   return btoa(binary);
 }
 
-function getSubItemBtnLabel(type: BlockType): string {
-  switch (type) {
-    case "faq":
-      return "+ Добавить вопрос FAQ";
-    case "categories":
-      return "+ Добавить категорию / ссылку";
-    case "gallery":
-      return "+ Добавить фото / видео";
-    case "reviews":
-      return "+ Добавить отзыв";
-    case "hero":
-      return "+ Добавить слайд";
-    case "menu":
-      return "+ Добавить пункт меню";
-    default:
-      return "+ Добавить элемент";
-  }
+function displaySubLabel(label: string, lang: "ru" | "en"): string {
+  return lang === "en" ? SUB_LABEL_EN[label] || label : label;
+}
+
+function displayBlockLabel(label: string, lang: "ru" | "en"): string {
+  return lang === "en" ? BLOCK_LABEL_EN[label] || label : label;
 }
 
 export default function PageBuilder({
   initialPage = "home",
+  lang = "ru",
 }: {
   initialPage?: PageKey;
+  lang?: "ru" | "en";
 }) {
+  const t = COPY[lang];
   const [data, setData] = useState<SiteBuilderData>(
     initialData as unknown as SiteBuilderData
   );
@@ -184,7 +453,6 @@ export default function PageBuilder({
   const [showHidden, setShowHidden] = useState(true);
   const [statusMsg, setStatusMsg] = useState("");
 
-  // Optional GitHub save
   const [showGithub, setShowGithub] = useState(false);
   const [ghToken, setGhToken] = useState("");
   const [savingGh, setSavingGh] = useState(false);
@@ -255,21 +523,20 @@ export default function PageBuilder({
     persist(next, msg);
   }
 
-  // --- Subcategories CRUD ---
   function addSubCategory(e: React.FormEvent) {
     e.preventDefault();
     const label = newSubName.trim();
     if (!label) return;
     const id = makeSlug(label) || `sub-${Date.now()}`;
     if (visibleSubCats.some((s) => s.id === id)) {
-      notify("Подкатегория с таким ID уже существует");
+      notify(t.msgSubExists);
       return;
     }
     const nextSubs = [
       ...visibleSubCats,
       { id, label, href: newSubHref.trim() || `/${activePage}/${id}`, isHidden: false },
     ];
-    updateSection({ subcategories: nextSubs }, `Подкатегория «${label}» добавлена`);
+    updateSection({ subcategories: nextSubs }, t.msgSubAdded(label));
     setNewSubName("");
     setNewSubHref("");
     setShowAddSub(false);
@@ -280,11 +547,11 @@ export default function PageBuilder({
     const nextSubs = visibleSubCats.map((s) =>
       s.id === subId ? { ...s, isHidden: !s.isHidden } : s
     );
-    updateSection({ subcategories: nextSubs }, "Видимость подкатегории обновлена");
+    updateSection({ subcategories: nextSubs }, t.msgSubVis);
   }
 
   function deleteSubCategory(subId: string, label: string) {
-    if (!confirm(`Удалить подкатегорию «${label}»? Её блоки переместятся в первую оставшуюся подкатегорию.`)) {
+    if (!confirm(t.confirmDeleteSub(displaySubLabel(label, lang)))) {
       return;
     }
     const nextSubs = visibleSubCats.filter((s) => s.id !== subId);
@@ -294,44 +561,41 @@ export default function PageBuilder({
     );
     updateSection(
       { subcategories: nextSubs, blocks: nextBlocks },
-      `Подкатегория «${label}» удалена`
+      t.msgSubDeleted(displaySubLabel(label, lang))
     );
     if (activeSubCat === subId) setActiveSubCat("all");
   }
 
-  // --- Blocks CRUD ---
   function addBlock() {
     const targetSub =
-      activeSubCat !== "all"
-        ? activeSubCat
-        : visibleSubCats[0]?.id || "general";
+      activeSubCat !== "all" ? activeSubCat : visibleSubCats[0]?.id || "general";
     const id = `${activePage}-${Date.now()}`;
     const defaultItems: BlockSubItem[] =
       newBlockType === "faq"
-        ? [{ id: `q-${Date.now()}`, label: "Новый вопрос?", subtitle: "FAQ", content: "Введите ответ здесь.", href: "", isHidden: false }]
+        ? [{ id: `q-${Date.now()}`, label: t.newFaqQ, subtitle: "FAQ", content: t.newFaqA, href: "", isHidden: false }]
         : newBlockType === "categories"
-        ? [{ id: `c-${Date.now()}`, label: "Новая категория", subtitle: "CAT", content: "Описание категории.", href: `/${activePage}`, mediaUrl: "", isHidden: false }]
+        ? [{ id: `c-${Date.now()}`, label: t.newCatLabel, subtitle: "CAT", content: t.newCatDesc, href: `/${activePage}`, mediaUrl: "", isHidden: false }]
         : newBlockType === "menu"
-        ? [{ id: `m-${Date.now()}`, label: "Новый пункт", subtitle: "LINK", content: "", href: "/", isHidden: false }]
+        ? [{ id: `m-${Date.now()}`, label: t.newMenuLabel, subtitle: "LINK", content: "", href: "/", isHidden: false }]
         : newBlockType === "reviews"
-        ? [{ id: `r-${Date.now()}`, label: "ИМЯ КЛИЕНТА", subtitle: "5.0 ★ GOOGLE REVIEW", content: "Текст отзыва...", href: "", isHidden: false }]
+        ? [{ id: `r-${Date.now()}`, label: t.newReviewAuthor, subtitle: "5.0 ★ GOOGLE REVIEW", content: t.newReviewText, href: "", isHidden: false }]
         : [];
 
     const newBlock: BuilderBlock = {
       id,
       subcategory: targetSub,
       type: newBlockType,
-      label: `Новый блок (${newBlockType.toUpperCase()})`,
+      label: `${t.newBlockPrefix} (${newBlockType.toUpperCase()})`,
       badge: "",
-      title: newBlockType === "faq" ? "FAQ" : "НОВЫЙ ЗАГОЛОВОК",
-      content: "<p>Введите текст блока...</p>",
+      title: newBlockType === "faq" ? "FAQ" : t.newHeading,
+      content: t.newTextHtml,
       imageUrl: "",
       buttonText: "",
       buttonLink: "",
       isHidden: false,
       items: defaultItems,
     };
-    updateSection({ blocks: [...allBlocks, newBlock] }, "Блок добавлен");
+    updateSection({ blocks: [...allBlocks, newBlock] }, t.msgBlockAdded);
     setSelectedId(id);
   }
 
@@ -341,9 +605,9 @@ export default function PageBuilder({
   }
 
   function deleteBlock(id: string) {
-    if (!confirm("Удалить этот блок вместе со всеми его элементами?")) return;
+    if (!confirm(t.confirmDeleteBlock)) return;
     const nextBlocks = allBlocks.filter((b) => b.id !== id);
-    updateSection({ blocks: nextBlocks }, "Блок удалён");
+    updateSection({ blocks: nextBlocks }, t.msgBlockDeleted);
     if (selectedId === id) setSelectedId(null);
   }
 
@@ -364,28 +628,27 @@ export default function PageBuilder({
         updateBlock(
           blockId,
           { imageUrl: reader.result },
-          file.type.startsWith("video/") ? "Видео загружено" : "Изображение загружено"
+          file.type.startsWith("video/") ? t.msgVideoLoaded : t.msgImageLoaded
         );
       }
     };
     reader.readAsDataURL(file);
   }
 
-  // --- Sub-items CRUD ---
   function addSubItem(block: BuilderBlock) {
     const items = block.items || [];
     const newItem: BlockSubItem = {
       id: `item-${Date.now()}`,
       label:
         block.type === "faq"
-          ? "Новый вопрос?"
+          ? t.newFaqQ
           : block.type === "categories"
-          ? "НОВАЯ КАТЕГОРИЯ"
+          ? t.newCatLabel
           : block.type === "menu"
-          ? "НОВЫЙ ПУНКТ"
+          ? t.newMenuLabel
           : block.type === "reviews"
-          ? "ИМЯ КЛИЕНТА"
-          : "Новый элемент",
+          ? t.newReviewAuthor
+          : t.newItemLabel,
       subtitle:
         block.type === "reviews"
           ? "5.0 ★ GOOGLE REVIEW"
@@ -396,15 +659,15 @@ export default function PageBuilder({
           : "",
       content:
         block.type === "faq"
-          ? "Введите ответ на вопрос."
+          ? t.newFaqA
           : block.type === "reviews"
-          ? "Текст отзыва."
+          ? t.newReviewText
           : "",
       href: block.type === "categories" || block.type === "menu" ? "/" : "",
       mediaUrl: "",
       isHidden: false,
     };
-    updateBlock(block.id, { items: [...items, newItem] }, "Элемент добавлен");
+    updateBlock(block.id, { items: [...items, newItem] }, t.msgItemAdded);
   }
 
   function updateSubItem(
@@ -419,9 +682,9 @@ export default function PageBuilder({
   }
 
   function deleteSubItem(block: BuilderBlock, itemId: string) {
-    if (!confirm("Удалить этот элемент?")) return;
+    if (!confirm(t.confirmDeleteItem)) return;
     const nextItems = (block.items || []).filter((it) => it.id !== itemId);
-    updateBlock(block.id, { items: nextItems }, "Элемент удалён");
+    updateBlock(block.id, { items: nextItems }, t.msgItemDeleted);
   }
 
   function moveSubItem(block: BuilderBlock, index: number, dir: -1 | 1) {
@@ -442,13 +705,12 @@ export default function PageBuilder({
     reader.onload = () => {
       if (typeof reader.result === "string") {
         updateSubItem(block, itemId, { mediaUrl: reader.result });
-        notify(file.type.startsWith("video/") ? "Видео элемента обновлено" : "Фото элемента обновлено");
+        notify(file.type.startsWith("video/") ? t.msgItemVideoLoaded : t.msgItemImageLoaded);
       }
     };
     reader.readAsDataURL(file);
   }
 
-  // --- Export / Import / Reset / GitHub ---
   function downloadJson() {
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/json",
@@ -459,7 +721,7 @@ export default function PageBuilder({
     a.download = "siteBuilder.json";
     a.click();
     URL.revokeObjectURL(url);
-    notify("siteBuilder.json скачан");
+    notify(t.msgJsonDownloaded);
   }
 
   function handleImportJson(file: File | null) {
@@ -469,35 +731,33 @@ export default function PageBuilder({
       try {
         const parsed = JSON.parse(String(reader.result)) as SiteBuilderData;
         if (!parsed.home || !parsed.services) {
-          notify("Неверный формат JSON");
+          notify(t.msgJsonInvalid);
           return;
         }
-        persist(parsed, "JSON успешно импортирован");
+        persist(parsed, t.msgJsonImported);
         setSelectedId(null);
       } catch {
-        notify("Ошибка чтения JSON файла");
+        notify(t.msgJsonError);
       }
     };
     reader.readAsText(file);
   }
 
   function handleReset() {
-    if (!confirm("Сбросить все правки в конструкторе к базовому siteBuilder.json из репозитория?")) {
-      return;
-    }
+    if (!confirm(t.confirmReset)) return;
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {}
     setData(initialData as unknown as SiteBuilderData);
     setActiveSubCat("all");
     setSelectedId(null);
-    notify("Конструктор сброшен к базовым блокам");
+    notify(t.msgReset);
   }
 
   async function saveToGitHub() {
     const token = ghToken.trim();
     if (!token) {
-      notify("Укажите GitHub Token");
+      notify(t.msgNeedToken);
       return;
     }
     try {
@@ -530,61 +790,71 @@ export default function PageBuilder({
         const errText = await putRes.text();
         throw new Error(errText || `HTTP ${putRes.status}`);
       }
-      notify("Сохранено в GitHub! Сайт пересоберётся за ~1 мин.");
+      notify(t.msgGhSaved);
     } catch (err) {
-      notify(`Ошибка GitHub: ${err instanceof Error ? err.message : "не удалось сохранить"}`);
+      notify(t.msgGhError(err instanceof Error ? err.message : t.msgGhFallback));
     } finally {
       setSavingGh(false);
     }
   }
 
   function getSubLabel(subId: string): string {
-    return visibleSubCats.find((s) => s.id === subId)?.label || subId;
+    const found = visibleSubCats.find((s) => s.id === subId);
+    return found ? displaySubLabel(found.label, lang) : subId;
   }
+
+  function getSubItemBtnLabel(type: BlockType): string {
+    return t.subItemBtns[type as keyof typeof t.subItemBtns] || t.subItemBtns.default;
+  }
+
+  const blockTypeKeys = Object.keys(t.blockTypes) as BlockType[];
 
   return (
     <div className="space-y-4 font-mono">
-      {/* Главные вкладки категорий */}
+      {/* Main Category Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-carbon pb-3">
         <div className="flex flex-wrap gap-1.5">
-          {PAGE_TABS.map((t) => {
-            const count = data[t.id].blocks.length;
+          {PAGE_TABS.map((tabItem) => {
+            const count = data[tabItem.id].blocks.length;
             return (
               <button
-                key={t.id}
+                key={tabItem.id}
                 type="button"
                 onClick={() => {
-                  setActivePage(t.id);
+                  setActivePage(tabItem.id);
                   setActiveSubCat("all");
                   setSelectedId(null);
                 }}
                 className={`px-3 py-2 text-[11px] font-bold uppercase border border-carbon cursor-pointer transition-colors ${
-                  activePage === t.id
+                  activePage === tabItem.id
                     ? "bg-acid text-carbon shadow-[3px_3px_0px_#141414]"
                     : "bg-white hover:bg-acid/40"
                 }`}
               >
-                {t.label} <span className="opacity-60">({count})</span>
+                {tabItem.label} <span className="opacity-60">({count})</span>
               </button>
             );
           })}
         </div>
 
-        {/* Действия с JSON / GitHub */}
+        {/* Actions: Preview / GitHub / JSON / Import / Reset */}
         <div className="flex flex-wrap gap-1.5">
           <Link
             href="/builder-preview"
             target="_blank"
             className="inline-flex items-center gap-1 px-2.5 py-2 text-[11px] font-bold uppercase bg-acid border border-carbon hover:bg-carbon hover:text-acid"
           >
-            ↗ Превью
+            {t.preview}
           </Link>
           <button
             type="button"
             onClick={() => setShowGithub((v) => !v)}
             className="inline-flex items-center gap-1 px-2.5 py-2 text-[11px] font-bold uppercase bg-white border border-carbon hover:bg-acid cursor-pointer"
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></svg> GitHub
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>{" "}
+            GitHub
           </button>
           <button
             type="button"
@@ -598,7 +868,7 @@ export default function PageBuilder({
             onClick={() => importRef.current?.click()}
             className="inline-flex items-center gap-1 px-2.5 py-2 text-[11px] font-bold uppercase bg-white border border-carbon hover:bg-acid cursor-pointer"
           >
-            <Upload className="w-3.5 h-3.5" /> Импорт
+            <Upload className="w-3.5 h-3.5" /> {t.importBtn}
           </button>
           <input
             ref={importRef}
@@ -610,7 +880,7 @@ export default function PageBuilder({
           <button
             type="button"
             onClick={handleReset}
-            title="Сбросить к базовым блокам"
+            title={t.resetTitle}
             className="inline-flex items-center gap-1 px-2.5 py-2 text-[11px] font-bold uppercase bg-white border border-carbon hover:bg-red-600 hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -618,10 +888,12 @@ export default function PageBuilder({
         </div>
       </div>
 
-      {/* Панель GitHub */}
+      {/* GitHub Panel */}
       {showGithub && (
         <div className="border-2 border-carbon bg-concrete/30 p-3 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-bold uppercase">GitHub Token ({GITHUB_REPO}):</span>
+          <span className="font-bold uppercase">
+            {t.ghTokenLabel} ({GITHUB_REPO}):
+          </span>
           <input
             type="password"
             value={ghToken}
@@ -635,17 +907,17 @@ export default function PageBuilder({
             onClick={saveToGitHub}
             className="px-4 py-1.5 bg-carbon text-acid border border-carbon font-bold uppercase cursor-pointer disabled:opacity-50"
           >
-            {savingGh ? "Сохранение..." : "Сохранить в GitHub →"}
+            {savingGh ? t.savingGh : t.saveGh}
           </button>
         </div>
       )}
 
-      {/* Подкатегории и фильтрация */}
+      {/* Subcategories & Filters */}
       <div className="border border-carbon bg-concrete/25 p-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[10px] font-bold uppercase opacity-70 mr-1">
-              Подкатегории:
+              {t.subcategories}
             </span>
             <button
               type="button"
@@ -654,7 +926,7 @@ export default function PageBuilder({
                 activeSubCat === "all" ? "bg-carbon text-acid" : "bg-white hover:bg-acid/40"
               }`}
             >
-              Все ({allBlocks.length})
+              {t.all} ({allBlocks.length})
             </button>
 
             {visibleSubCats.map((sub) => {
@@ -674,12 +946,12 @@ export default function PageBuilder({
                       sub.isHidden ? "line-through" : ""
                     }`}
                   >
-                    {sub.label} ({subCount})
+                    {displaySubLabel(sub.label, lang)} ({subCount})
                   </button>
                   <button
                     type="button"
                     onClick={() => toggleSubCategoryHidden(sub.id)}
-                    title={sub.isHidden ? "Показать подкатегорию" : "Скрыть подкатегорию"}
+                    title={sub.isHidden ? t.showSubTitle : t.hideSubTitle}
                     className="px-1.5 py-1 border-l border-carbon/30 hover:bg-carbon hover:text-acid cursor-pointer"
                   >
                     {sub.isHidden ? <EyeOff className="w-3 h-3 text-red-600" /> : <Eye className="w-3 h-3" />}
@@ -688,7 +960,7 @@ export default function PageBuilder({
                     <button
                       type="button"
                       onClick={() => deleteSubCategory(sub.id, sub.label)}
-                      title="Удалить подкатегорию"
+                      title={t.deleteSubTitle}
                       className="px-1.5 py-1 border-l border-carbon/30 hover:bg-red-600 hover:text-white cursor-pointer"
                     >
                       ✕
@@ -703,7 +975,7 @@ export default function PageBuilder({
               onClick={() => setShowAddSub((v) => !v)}
               className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold uppercase border border-dashed border-carbon bg-white hover:bg-acid cursor-pointer"
             >
-              <FolderPlus className="w-3 h-3" /> Подкатегория
+              <FolderPlus className="w-3 h-3" /> {t.addSub}
             </button>
           </div>
 
@@ -714,7 +986,7 @@ export default function PageBuilder({
                 checked={showHidden}
                 onChange={(e) => setShowHidden(e.target.checked)}
               />
-              Скрытые ({totalHiddenBlocks})
+              {t.hiddenToggle} ({totalHiddenBlocks})
             </label>
 
             <div className="inline-flex items-center gap-1">
@@ -723,9 +995,9 @@ export default function PageBuilder({
                 onChange={(e) => setNewBlockType(e.target.value as BlockType)}
                 className="border border-carbon bg-white px-2 py-1.5 text-[10px] font-bold uppercase"
               >
-                {BLOCK_TYPE_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
+                {blockTypeKeys.map((typeKey) => (
+                  <option key={typeKey} value={typeKey}>
+                    {t.blockTypes[typeKey]}
                   </option>
                 ))}
               </select>
@@ -734,7 +1006,7 @@ export default function PageBuilder({
                 onClick={addBlock}
                 className="inline-flex items-center gap-1 px-3 py-1.5 text-[10px] font-bold uppercase bg-carbon text-acid border border-carbon cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" /> Блок
+                <Plus className="w-3.5 h-3.5" /> {t.addBlock}
               </button>
             </div>
           </div>
@@ -746,20 +1018,20 @@ export default function PageBuilder({
               required
               value={newSubName}
               onChange={(e) => setNewSubName(e.target.value)}
-              placeholder="Название подкатегории (напр. 06 Plasma Cutting)"
+              placeholder={t.newSubNamePlaceholder}
               className="flex-1 min-w-[200px] border border-carbon bg-white px-2.5 py-1.5"
             />
             <input
               value={newSubHref}
               onChange={(e) => setNewSubHref(e.target.value)}
-              placeholder={`Ссылка (напр. /${activePage}/plasma-cutting)`}
+              placeholder={t.newSubHrefPlaceholder(activePage)}
               className="flex-1 min-w-[180px] border border-carbon bg-white px-2.5 py-1.5"
             />
             <button
               type="submit"
               className="px-4 py-1.5 bg-acid border border-carbon font-bold uppercase cursor-pointer"
             >
-              Создать
+              {t.createBtn}
             </button>
           </form>
         )}
@@ -771,12 +1043,12 @@ export default function PageBuilder({
         </div>
       )}
 
-      {/* Конструктор (левая колонка) + Инспектор (правая колонка) */}
+      {/* Builder Canvas + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-4">
           {filteredBlocks.length === 0 ? (
             <div className="border-2 border-dashed border-carbon/40 bg-white p-10 text-center text-xs">
-              В этой подкатегории пока нет блоков. Выберите тип блока сверху и нажмите «+ Блок».
+              {t.emptyBlocks}
             </div>
           ) : (
             filteredBlocks.map((block, idx) => {
@@ -798,11 +1070,10 @@ export default function PageBuilder({
                       : "border-carbon/35 hover:border-carbon"
                   }`}
                 >
-                  {/* Шапка блока */}
                   <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-concrete/50 border-b border-carbon/20 text-[10px] uppercase">
                     <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                       <span className="font-bold">
-                        {idx + 1}. {block.label}
+                        {idx + 1}. {displayBlockLabel(block.label, lang)}
                       </span>
                       <span className="px-1.5 py-0.5 bg-white border border-carbon/30">
                         {block.type}
@@ -812,12 +1083,12 @@ export default function PageBuilder({
                       </span>
                       {block.isHidden && (
                         <span className="px-1.5 py-0.5 bg-red-600 text-white font-bold">
-                          СКРЫТО
+                          {t.hiddenBadge}
                         </span>
                       )}
                       {!block.isHidden && isSubHidden && (
                         <span className="px-1.5 py-0.5 bg-amber-500 text-carbon font-bold">
-                          ПОДКАТ. СКРЫТА
+                          {t.subHiddenBadge}
                         </span>
                       )}
                     </div>
@@ -828,10 +1099,10 @@ export default function PageBuilder({
                           updateBlock(
                             block.id,
                             { isHidden: !block.isHidden },
-                            block.isHidden ? "Блок показан" : "Блок скрыт"
+                            block.isHidden ? t.msgBlockShown : t.msgBlockHidden
                           )
                         }
-                        title={block.isHidden ? "Показать блок" : "Скрыть блок"}
+                        title={block.isHidden ? t.showBlockTitle : t.hideBlockTitle}
                         className="px-1.5 py-0.5 border border-carbon/40 bg-white hover:bg-acid cursor-pointer inline-flex items-center"
                       >
                         {block.isHidden ? (
@@ -844,7 +1115,7 @@ export default function PageBuilder({
                         type="button"
                         onClick={() => moveBlock(block.id, -1)}
                         className="px-1.5 py-0.5 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                        title="Вверх"
+                        title={t.moveUpTitle}
                       >
                         <ArrowUp className="w-3 h-3" />
                       </button>
@@ -852,7 +1123,7 @@ export default function PageBuilder({
                         type="button"
                         onClick={() => moveBlock(block.id, 1)}
                         className="px-1.5 py-0.5 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                        title="Вниз"
+                        title={t.moveDownTitle}
                       >
                         <ArrowDown className="w-3 h-3" />
                       </button>
@@ -860,14 +1131,13 @@ export default function PageBuilder({
                         type="button"
                         onClick={() => deleteBlock(block.id)}
                         className="px-1.5 py-0.5 border border-red-600 text-red-600 bg-white hover:bg-red-600 hover:text-white cursor-pointer"
-                        title="Удалить"
+                        title={t.deleteTitle}
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
                     </div>
                   </div>
 
-                  {/* Превью блока */}
                   <div className="p-4 space-y-3">
                     <div
                       className={
@@ -924,11 +1194,10 @@ export default function PageBuilder({
                       )}
                     </div>
 
-                    {/* Превью вложенных элементов (FAQ / Категории / Слайды / Отзывы / Галерея / Меню) */}
                     {items.length > 0 && (
                       <div className="border-t border-carbon/15 pt-3">
                         <div className="text-[10px] font-bold uppercase opacity-60 mb-2">
-                          Элементы блока ({items.length})
+                          {t.blockItems} ({items.length})
                         </div>
 
                         {block.type === "faq" && (
@@ -944,7 +1213,7 @@ export default function PageBuilder({
                                   <span>Q: {it.label}</span>
                                   {it.isHidden && (
                                     <span className="text-[9px] bg-red-600 text-white px-1">
-                                      СКРЫТО
+                                      {t.hiddenBadge}
                                     </span>
                                   )}
                                 </div>
@@ -1041,17 +1310,17 @@ export default function PageBuilder({
           )}
         </div>
 
-        {/* Инспектор редактирования выбранного блока и подэлементов */}
+        {/* Inspector */}
         <div className="lg:col-span-5 border-2 border-carbon bg-white p-4 shadow-[5px_5px_0px_#141414] lg:sticky lg:top-20 max-h-[85vh] overflow-y-auto">
           {!selectedBlock ? (
             <div className="text-xs text-carbon/70 py-8 text-center">
-              Кликните на любой блок слева, чтобы редактировать его текст, ссылки, фото/видео, подкатегорию, видимость и все вложенные элементы (FAQ, категории, слайды, отзывы, фото).
+              {t.selectBlockHint}
             </div>
           ) : (
             <div className="space-y-3 text-xs">
               <div className="flex items-center justify-between gap-2 border-b border-carbon pb-2">
                 <span className="font-bold uppercase bg-acid px-2 py-0.5 border border-carbon">
-                  Редактор блока
+                  {t.inspectorTitle}
                 </span>
                 <button
                   type="button"
@@ -1059,7 +1328,7 @@ export default function PageBuilder({
                     updateBlock(
                       selectedBlock.id,
                       { isHidden: !selectedBlock.isHidden },
-                      selectedBlock.isHidden ? "Блок показан" : "Блок скрыт"
+                      selectedBlock.isHidden ? t.msgBlockShown : t.msgBlockHidden
                     )
                   }
                   className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase border border-carbon cursor-pointer ${
@@ -1070,11 +1339,11 @@ export default function PageBuilder({
                 >
                   {selectedBlock.isHidden ? (
                     <>
-                      <EyeOff className="w-3 h-3" /> Скрыт
+                      <EyeOff className="w-3 h-3" /> {t.stateHidden}
                     </>
                   ) : (
                     <>
-                      <Eye className="w-3 h-3" /> Видим
+                      <Eye className="w-3 h-3" /> {t.stateVisible}
                     </>
                   )}
                 </button>
@@ -1083,7 +1352,7 @@ export default function PageBuilder({
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block font-bold uppercase mb-1 text-[10px]">
-                    Подкатегория
+                    {t.fieldSubcategory}
                   </label>
                   <select
                     value={selectedBlock.subcategory}
@@ -1094,14 +1363,14 @@ export default function PageBuilder({
                   >
                     {visibleSubCats.map((sub) => (
                       <option key={sub.id} value={sub.id}>
-                        {sub.label}
+                        {displaySubLabel(sub.label, lang)}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label className="block font-bold uppercase mb-1 text-[10px]">
-                    Тип блока
+                    {t.fieldBlockType}
                   </label>
                   <select
                     value={selectedBlock.type}
@@ -1112,9 +1381,9 @@ export default function PageBuilder({
                     }
                     className="w-full border border-carbon p-2 bg-concrete/20 text-[11px]"
                   >
-                    {BLOCK_TYPE_OPTIONS.map((opt) => (
-                      <option key={opt.id} value={opt.id}>
-                        {opt.label}
+                    {blockTypeKeys.map((typeKey) => (
+                      <option key={typeKey} value={typeKey}>
+                        {t.blockTypes[typeKey]}
                       </option>
                     ))}
                   </select>
@@ -1123,7 +1392,7 @@ export default function PageBuilder({
 
               <div>
                 <label className="block font-bold uppercase mb-1 text-[10px]">
-                  Название блока (в админке)
+                  {t.fieldBlockLabel}
                 </label>
                 <input
                   value={selectedBlock.label}
@@ -1136,21 +1405,21 @@ export default function PageBuilder({
 
               <div>
                 <label className="block font-bold uppercase mb-1 text-[10px]">
-                  Верхний бейдж / код
+                  {t.fieldBadge}
                 </label>
                 <input
                   value={selectedBlock.badge || ""}
                   onChange={(e) =>
                     updateBlock(selectedBlock.id, { badge: e.target.value })
                   }
-                  placeholder="Напр. SRV-01 или FAQ"
+                  placeholder={t.badgePlaceholder}
                   className="w-full border border-carbon p-2 bg-concrete/20"
                 />
               </div>
 
               <div>
                 <label className="block font-bold uppercase mb-1 text-[10px]">
-                  Заголовок
+                  {t.fieldHeading}
                 </label>
                 <input
                   value={selectedBlock.title}
@@ -1163,10 +1432,11 @@ export default function PageBuilder({
 
               <div>
                 <label className="block font-bold uppercase mb-1 text-[10px]">
-                  Текст (простой редактор)
+                  {t.fieldText}
                 </label>
                 <SimpleRichEditor
                   key={selectedBlock.id}
+                  lang={lang}
                   value={selectedBlock.content}
                   onChange={(html) =>
                     updateBlock(selectedBlock.id, { content: html })
@@ -1176,14 +1446,14 @@ export default function PageBuilder({
 
               <div>
                 <label className="block font-bold uppercase mb-1 text-[10px]">
-                  Фото или Видео (URL / .mp4 / файл)
+                  {t.fieldMedia}
                 </label>
                 <input
                   value={selectedBlock.imageUrl}
                   onChange={(e) =>
                     updateBlock(selectedBlock.id, { imageUrl: e.target.value })
                   }
-                  placeholder="/tmw/videos/011_welding.mp4 или /tmw/images/..."
+                  placeholder={t.mediaPlaceholder}
                   className="w-full border border-carbon p-2 bg-concrete/20 mb-1.5"
                 />
                 <div className="flex flex-wrap gap-1 mb-1.5">
@@ -1207,7 +1477,7 @@ export default function PageBuilder({
                       }
                       className="px-2 py-1 text-[10px] border border-red-600 text-red-600 bg-white hover:bg-red-600 hover:text-white cursor-pointer"
                     >
-                      Очистить
+                      {t.clearBtn}
                     </button>
                   )}
                 </div>
@@ -1227,7 +1497,7 @@ export default function PageBuilder({
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block font-bold uppercase mb-1 text-[10px]">
-                    Текст кнопки
+                    {t.fieldBtnText}
                   </label>
                   <input
                     value={selectedBlock.buttonText}
@@ -1242,7 +1512,7 @@ export default function PageBuilder({
                 </div>
                 <div>
                   <label className="block font-bold uppercase mb-1 text-[10px]">
-                    Ссылка кнопки
+                    {t.fieldBtnLink}
                   </label>
                   <input
                     value={selectedBlock.buttonLink}
@@ -1266,11 +1536,11 @@ export default function PageBuilder({
                 ))}
               </datalist>
 
-              {/* Редактор всех вложенных элементов блока */}
+              {/* Nested Items */}
               <div className="border-t-2 border-carbon pt-3 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold uppercase text-[11px]">
-                    Элементы / подпункты ({(selectedBlock.items || []).length})
+                    {t.subItemsHeader} ({(selectedBlock.items || []).length})
                   </span>
                   <button
                     type="button"
@@ -1283,7 +1553,7 @@ export default function PageBuilder({
 
                 {(selectedBlock.items || []).length === 0 ? (
                   <div className="text-[11px] opacity-60 border border-dashed border-carbon/30 p-3 text-center">
-                    Нет вложенных элементов. Нажмите кнопку выше, чтобы добавить вопрос FAQ, ссылку категории, фото или отзыв.
+                    {t.noSubItems}
                   </div>
                 ) : (
                   (selectedBlock.items || []).map((it, i) => (
@@ -1295,8 +1565,8 @@ export default function PageBuilder({
                     >
                       <div className="flex items-center justify-between gap-1 text-[10px] font-bold uppercase">
                         <span className="truncate">
-                          #{i + 1} {it.label || "Элемент"}
-                          {it.isHidden ? " (СКРЫТО)" : ""}
+                          #{i + 1} {it.label || t.itemFallback}
+                          {it.isHidden ? t.hiddenSuffix : ""}
                         </span>
                         <div className="flex gap-1 shrink-0">
                           <button
@@ -1307,7 +1577,7 @@ export default function PageBuilder({
                               })
                             }
                             className="p-1 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                            title={it.isHidden ? "Показать" : "Скрыть"}
+                            title={it.isHidden ? t.showItemTitle : t.hideItemTitle}
                           >
                             {it.isHidden ? (
                               <EyeOff className="w-3 h-3 text-red-600" />
@@ -1319,7 +1589,7 @@ export default function PageBuilder({
                             type="button"
                             onClick={() => moveSubItem(selectedBlock, i, -1)}
                             className="p-1 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                            title="Вверх"
+                            title={t.moveUpTitle}
                           >
                             <ArrowUp className="w-3 h-3" />
                           </button>
@@ -1327,7 +1597,7 @@ export default function PageBuilder({
                             type="button"
                             onClick={() => moveSubItem(selectedBlock, i, 1)}
                             className="p-1 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                            title="Вниз"
+                            title={t.moveDownTitle}
                           >
                             <ArrowDown className="w-3 h-3" />
                           </button>
@@ -1335,7 +1605,7 @@ export default function PageBuilder({
                             type="button"
                             onClick={() => deleteSubItem(selectedBlock, it.id)}
                             className="p-1 border border-red-600 text-red-600 bg-white hover:bg-red-600 hover:text-white cursor-pointer"
-                            title="Удалить"
+                            title={t.deleteTitle}
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -1351,8 +1621,8 @@ export default function PageBuilder({
                         }
                         placeholder={
                           selectedBlock.type === "faq"
-                            ? "Вопрос FAQ"
-                            : "Название / Заголовок"
+                            ? t.faqQPlaceholder
+                            : t.itemLabelPlaceholder
                         }
                         className="w-full border border-carbon/50 bg-white p-1.5 text-[11px] font-bold"
                       />
@@ -1365,7 +1635,7 @@ export default function PageBuilder({
                               subtitle: e.target.value,
                             })
                           }
-                          placeholder="Подзаголовок / Код / Роль"
+                          placeholder={t.itemSubtitlePlaceholder}
                           className="w-full border border-carbon/50 bg-white p-1.5 text-[10px]"
                         />
                         <input
@@ -1376,7 +1646,7 @@ export default function PageBuilder({
                             })
                           }
                           list="tmw-link-presets"
-                          placeholder="Ссылка (/services/...)"
+                          placeholder={t.itemHrefPlaceholder}
                           className="w-full border border-carbon/50 bg-white p-1.5 text-[10px]"
                         />
                       </div>
@@ -1391,8 +1661,8 @@ export default function PageBuilder({
                         }
                         placeholder={
                           selectedBlock.type === "faq"
-                            ? "Ответ на вопрос"
-                            : "Описание / Текст / Спецификация"
+                            ? t.faqAPlaceholder
+                            : t.itemContentPlaceholder
                         }
                         className="w-full border border-carbon/50 bg-white p-1.5 text-[11px] font-sans"
                       />
@@ -1405,7 +1675,7 @@ export default function PageBuilder({
                               mediaUrl: e.target.value,
                             })
                           }
-                          placeholder="URL фото/видео (необязательно)"
+                          placeholder={t.itemMediaPlaceholder}
                           className="w-full border border-carbon/50 bg-white p-1.5 text-[10px]"
                         />
                         <input

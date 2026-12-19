@@ -111,6 +111,7 @@ export function getGroupLabel(title: string, lang: AdminLang): string {
     "Заявки и клиенты": "groupLeads",
     "Контент и каталог": "groupCatalog",
     "Страницы и медиа": "groupPages",
+    "Страницы сайта": "groupPages",
     "Настройки": "groupSettings",
   };
   const key = map[title];

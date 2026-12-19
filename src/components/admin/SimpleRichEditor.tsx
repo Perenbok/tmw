@@ -2,13 +2,39 @@
 
 import { useEffect, useRef } from "react";
 
+const COPY = {
+  ru: {
+    boldTitle: "Жирный",
+    italicTitle: "Курсив",
+    headingTitle: "Заголовок",
+    listBtn: "• Список",
+    listTitle: "Список",
+    linkBtn: "Ссылка",
+    linkTitle: "Ссылка",
+    linkPrompt: "Введите URL ссылки (https://...):",
+  },
+  en: {
+    boldTitle: "Bold",
+    italicTitle: "Italic",
+    headingTitle: "Heading",
+    listBtn: "• List",
+    listTitle: "List",
+    linkBtn: "Link",
+    linkTitle: "Link",
+    linkPrompt: "Enter link URL (https://...):",
+  },
+};
+
 export function SimpleRichEditor({
   value,
   onChange,
+  lang = "ru",
 }: {
   value: string;
   onChange: (html: string) => void;
+  lang?: "ru" | "en";
 }) {
+  const t = COPY[lang];
   const editorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -30,7 +56,7 @@ export function SimpleRichEditor({
           type="button"
           onClick={() => exec("bold")}
           className="px-2 py-1 border border-carbon/30 bg-white hover:bg-acid font-bold cursor-pointer"
-          title="Жирный"
+          title={t.boldTitle}
         >
           B
         </button>
@@ -38,7 +64,7 @@ export function SimpleRichEditor({
           type="button"
           onClick={() => exec("italic")}
           className="px-2 py-1 border border-carbon/30 bg-white hover:bg-acid italic cursor-pointer"
-          title="Курсив"
+          title={t.italicTitle}
         >
           I
         </button>
@@ -46,7 +72,7 @@ export function SimpleRichEditor({
           type="button"
           onClick={() => exec("formatBlock", "H3")}
           className="px-2 py-1 border border-carbon/30 bg-white hover:bg-acid font-bold cursor-pointer"
-          title="Заголовок"
+          title={t.headingTitle}
         >
           H
         </button>
@@ -54,20 +80,20 @@ export function SimpleRichEditor({
           type="button"
           onClick={() => exec("insertUnorderedList")}
           className="px-2 py-1 border border-carbon/30 bg-white hover:bg-acid cursor-pointer"
-          title="Список"
+          title={t.listTitle}
         >
-          • Список
+          {t.listBtn}
         </button>
         <button
           type="button"
           onClick={() => {
-            const url = prompt("Введите URL ссылки (https://...):");
+            const url = prompt(t.linkPrompt);
             if (url) exec("createLink", url);
           }}
           className="px-2 py-1 border border-carbon/30 bg-white hover:bg-acid cursor-pointer"
-          title="Ссылка"
+          title={t.linkTitle}
         >
-          Ссылка
+          {t.linkBtn}
         </button>
       </div>
       <div

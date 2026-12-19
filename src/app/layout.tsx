@@ -21,15 +21,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tampa Mobile Welding LLC | Structural Steel, Fabrication & Plasma Cutting",
+  title: "Tampa Mobile Welding LLC | Structural Steel & Custom Metal Fabrication",
   description:
-    "Mobile welding and custom metal fabrication in Tampa Bay, FL. Structural steel, gates, railings, plasma cutting up to 1 inch, and same-day emergency repairs. Call (813) 755-7411.",
+    "Mobile welding and custom metal fabrication in Tampa Bay, FL. Structural steel, gates, railings, and same-day emergency repairs. Call (813) 755-7411.",
   keywords: [
     "Tampa Mobile Welding",
     "Mobile Welder Tampa FL",
     "Structural Steel Welding Tampa",
     "Custom Metal Fabrication Tampa Bay",
-    "Plasma Cutting Tampa",
     "Emergency Welding Service Tampa",
   ],
   icons: {

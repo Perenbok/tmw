@@ -76,7 +76,7 @@ export default function ReviewsPage() {
         </section>
       </main>
 
-      <SiteBuilderBlocks page="reviews" mode="custom" />
+      <SiteBuilderBlocks page="reviews" mode="changed" />
       <Footer onOpenQuote={() => setQuoteOpen(true)} />
 
       {quoteOpen && (

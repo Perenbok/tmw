@@ -112,7 +112,7 @@ export default function ServicesPage() {
         </section>
       </main>
 
-      <SiteBuilderBlocks page="services" mode="custom" />
+      <SiteBuilderBlocks page="services" mode="changed" />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

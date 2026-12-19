@@ -71,7 +71,7 @@ export default function OurWorkPage() {
         </section>
       </main>
 
-      <SiteBuilderBlocks page="our-work" mode="custom" />
+      <SiteBuilderBlocks page="our-work" mode="changed" />
       <Footer onOpenQuote={() => setQuoteOpen(true)} />
 
       {quoteOpen && (

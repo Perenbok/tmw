@@ -402,6 +402,38 @@ const COPY = {
   },
 };
 
+
+function compressImageToDataUrl(file: File, maxWidth = 960, quality = 0.72): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("read failed"));
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      if (!file.type.startsWith("image/") || file.type === "image/svg+xml" || file.type === "image/gif") {
+        resolve(result);
+        return;
+      }
+      const img = new Image();
+      img.onerror = () => resolve(result);
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(result);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function isVideoUrl(url?: string): boolean {
   if (!url) return false;
   return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url.trim()) || url.startsWith("data:video/");
@@ -508,7 +540,14 @@ export default function PageBuilder({
     setData(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {}
+    } catch {
+      notify(
+        lang === "en"
+          ? "Storage limit reached! Use /tmw/images/... URL or smaller photo."
+          : "Превышен лимит памяти браузера! Используйте URL (/tmw/images/...) или фото поменьше."
+      );
+      return;
+    }
     if (msg) notify(msg);
   }
 
@@ -622,17 +661,19 @@ export default function PageBuilder({
 
   function handleBlockMediaUpload(file: File | null, blockId: string) {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        updateBlock(
-          blockId,
-          { imageUrl: reader.result },
-          file.type.startsWith("video/") ? t.msgVideoLoaded : t.msgImageLoaded
-        );
-      }
-    };
-    reader.readAsDataURL(file);
+    if (file.type.startsWith("video/")) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          updateBlock(blockId, { imageUrl: reader.result }, t.msgVideoLoaded);
+        }
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+    compressImageToDataUrl(file)
+      .then((dataUrl) => updateBlock(blockId, { imageUrl: dataUrl }, t.msgImageLoaded))
+      .catch(() => notify(lang === "en" ? "Failed to load image" : "Ошибка загрузки фото"));
   }
 
   function addSubItem(block: BuilderBlock) {
@@ -701,14 +742,23 @@ export default function PageBuilder({
     itemId: string
   ) {
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        updateSubItem(block, itemId, { mediaUrl: reader.result });
-        notify(file.type.startsWith("video/") ? t.msgItemVideoLoaded : t.msgItemImageLoaded);
-      }
-    };
-    reader.readAsDataURL(file);
+    if (file.type.startsWith("video/")) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          updateSubItem(block, itemId, { mediaUrl: reader.result });
+          notify(t.msgItemVideoLoaded);
+        }
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+    compressImageToDataUrl(file)
+      .then((dataUrl) => {
+        updateSubItem(block, itemId, { mediaUrl: dataUrl });
+        notify(t.msgItemImageLoaded);
+      })
+      .catch(() => notify(lang === "en" ? "Failed to load image" : "Ошибка загрузки фото"));
   }
 
   function downloadJson() {

@@ -103,7 +103,7 @@ export default function Home() {
       </main>
 
       <GeoFaqSection />
-      <SiteBuilderBlocks page="home" mode="custom" excludeTypes={["faq"]} />
+      <SiteBuilderBlocks page="home" mode="changed" excludeTypes={["faq"]} />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

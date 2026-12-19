@@ -427,19 +427,54 @@ export default function SiteBuilderBlocks({
   excludeTypes,
 }: {
   page: PageKey;
-  mode?: "all" | "custom";
+  mode?: "all" | "custom" | "changed";
   onlyTypes?: BlockType[];
   excludeTypes?: BlockType[];
 }) {
   const { data } = useSiteBuilder();
-  const visible = getVisibleBlocks(data, page).filter((b) => {
-    if (mode === "custom" && DEFAULT_BLOCK_IDS[page].includes(b.id)) {
-      return false;
-    }
-    if (onlyTypes && !onlyTypes.includes(b.type)) return false;
-    if (excludeTypes && excludeTypes.includes(b.type)) return false;
-    return true;
-  });
+  const defaultBlockMap = new Map<string, BuilderBlock>(
+    DEFAULT_SITE_BUILDER[page].blocks.map((b) => [b.id, b])
+  );
+
+  const visible = getVisibleBlocks(data, page)
+    .filter((b) => {
+      if (onlyTypes && !onlyTypes.includes(b.type)) return false;
+      if (excludeTypes && excludeTypes.includes(b.type)) return false;
+      if (mode === "custom" && DEFAULT_BLOCK_IDS[page].includes(b.id)) {
+        return false;
+      }
+      return true;
+    })
+    .map((b): BuilderBlock | null => {
+      if (mode !== "changed") return b;
+      const def = defaultBlockMap.get(b.id);
+      if (!def) return b;
+      const defItemMap = new Map((def.items || []).map((it) => [it.id, it]));
+      const changedItems = (b.items || []).filter((it) => {
+        const di = defItemMap.get(it.id);
+        if (!di) return true;
+        return (
+          it.label !== di.label ||
+          (it.subtitle || "") !== (di.subtitle || "") ||
+          it.content !== di.content ||
+          (it.href || "") !== (di.href || "") ||
+          (it.mediaUrl || "") !== (di.mediaUrl || "")
+        );
+      });
+      const headerChanged =
+        b.title !== def.title ||
+        b.content !== def.content ||
+        (b.badge || "") !== (def.badge || "") ||
+        b.imageUrl !== def.imageUrl ||
+        b.buttonText !== def.buttonText ||
+        b.buttonLink !== def.buttonLink;
+      if (!headerChanged && changedItems.length === 0) return null;
+      if (!headerChanged && changedItems.length > 0) {
+        return { ...b, items: changedItems };
+      }
+      return b;
+    })
+    .filter((b): b is BuilderBlock => b !== null);
 
   if (visible.length === 0) return null;
 

@@ -201,7 +201,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <SiteBuilderBlocks page="contact" mode="custom" />
+      <SiteBuilderBlocks page="contact" mode="changed" />
       <Footer onOpenQuote={handleOpenQuote} />
 
       {quoteOpen && (

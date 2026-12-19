@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "TAMPA MOBILE WELDING",
-    "tagline": "STRUCTURAL • FABRICATION • PLASMA",
+    "tagline": "STRUCTURAL • FABRICATION",
     "logo": "/tmw/images/tmw-logo.jpeg",
     "phone": "(813) 755-7411",
     "phoneHref": "tel:+18137557411",
@@ -11,10 +11,26 @@
     "footerText": "DO IT RIGHT THE FIRST TIME • INDUSTRIAL • COMMERCIAL • TAMPA BAY, FL"
   },
   "menu": [
-    { "id": "nav-1", "label": "Services", "href": "/services" },
-    { "id": "nav-2", "label": "Our Work", "href": "/our-work" },
-    { "id": "nav-3", "label": "Reviews", "href": "/reviews" },
-    { "id": "nav-4", "label": "Contact", "href": "/contact" }
+    {
+      "id": "nav-1",
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "id": "nav-2",
+      "label": "Our Work",
+      "href": "/our-work"
+    },
+    {
+      "id": "nav-3",
+      "label": "Reviews",
+      "href": "/reviews"
+    },
+    {
+      "id": "nav-4",
+      "label": "Contact",
+      "href": "/contact"
+    }
   ],
   "heroSlides": [
     {
@@ -22,7 +38,11 @@
       "num": "01",
       "coords": "27.9506° N, 82.4572° W",
       "loc": "9430 LAZY LANE • TAMPA, FL 33614",
-      "lines": ["WELD.", "FABRICATE.", "DELIVER."],
+      "lines": [
+        "WELD.",
+        "FABRICATE.",
+        "DELIVER."
+      ],
       "subcopy": "THE MOST RELIABLE MOBILE WELDING AND FABRICATION SERVICE IN TAMPA BAY. UPFRONT PRICING & NO HIDDEN FEES.",
       "image": "/tmw/images/01_Welder_working_on_steel.jpg",
       "video": "/tmw/videos/011_welding.mp4",
@@ -33,7 +53,11 @@
       "num": "02",
       "coords": "28.0395° N, 82.5180° W",
       "loc": "TAMPA BAY COMMERCIAL & INDUSTRIAL",
-      "lines": ["STEEL.", "STRENGTH.", "PRECISION."],
+      "lines": [
+        "STEEL.",
+        "STRENGTH.",
+        "PRECISION."
+      ],
       "subcopy": "COMMERCIAL & INDUSTRIAL STRUCTURAL STEEL, CUSTOM GATES, RAILINGS, STAIRS & ARCHITECTURAL METAL.",
       "image": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
       "video": "/tmw/videos/02_steel.mp4",
@@ -44,11 +68,15 @@
       "num": "03",
       "coords": "27.9659° N, 82.8001° W",
       "loc": "SAME-DAY EMERGENCY DISPATCH",
-      "lines": ["CUT.", "REPAIR.", "RESTORE."],
-      "subcopy": "PRECISE PLASMA CUTTING UP TO 1 INCH THICKNESS & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
-      "image": "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
+      "lines": [
+        "CUT.",
+        "REPAIR.",
+        "RESTORE."
+      ],
+      "subcopy": "ON-SITE STEEL CUTTING & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
+      "image": "/tmw/images/emergency-work.webp",
       "video": "/tmw/videos/03_cut.mp4",
-      "phase": "PLASMA & EMERGENCY"
+      "phase": "REPAIR & EMERGENCY"
     }
   ],
   "services": [

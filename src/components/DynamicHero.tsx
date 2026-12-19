@@ -52,7 +52,7 @@ const SLIDES: SlideItem[] = [
     subcopy:
       "PRECISE THICKNESS & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
     video: "/tmw/videos/03_cut.mp4",
-    image: "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
+    image: "/tmw/images/emergency-work.webp",
     spec1: 'UP TO 1" ',
     spec2: "SAME-DAY SERVICE",
     spec3: "(813) 755-7411",

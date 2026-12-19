@@ -11,7 +11,7 @@ export default function LocalSeoSchema() {
     service_areas: "Tampa, Brandon, Clearwater, St. Petersburg, Wesley Chapel, Riverview",
     geo_lat: "27.9506",
     geo_lng: "-82.4572",
-    seo_description: "Mobile welding, structural steel, plasma cutting, and custom metal fabrication across Tampa Bay, FL.",
+    seo_description: "Mobile welding, structural steel, and custom metal fabrication across Tampa Bay, FL.",
   });
 
   useEffect(() => {

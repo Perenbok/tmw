@@ -2,13 +2,48 @@
   "home": {
     "label": "HOME",
     "subcategories": [
-      { "id": "hero", "label": "Hero / Слайды", "href": "/", "isHidden": false },
-      { "id": "features", "label": "Преимущества", "href": "/#advantages", "isHidden": false },
-      { "id": "categories", "label": "Категории и ссылки", "href": "/services", "isHidden": false },
-      { "id": "work", "label": "Our Work", "href": "/our-work", "isHidden": false },
-      { "id": "reviews", "label": "Отзывы", "href": "/reviews", "isHidden": false },
-      { "id": "faq", "label": "FAQ", "href": "/#faq", "isHidden": false },
-      { "id": "areas-cta", "label": "Зоны / CTA", "href": "/contact", "isHidden": false }
+      {
+        "id": "hero",
+        "label": "Hero / Слайды",
+        "href": "/",
+        "isHidden": false
+      },
+      {
+        "id": "features",
+        "label": "Преимущества",
+        "href": "/#advantages",
+        "isHidden": false
+      },
+      {
+        "id": "categories",
+        "label": "Категории и ссылки",
+        "href": "/services",
+        "isHidden": false
+      },
+      {
+        "id": "work",
+        "label": "Our Work",
+        "href": "/our-work",
+        "isHidden": false
+      },
+      {
+        "id": "reviews",
+        "label": "Отзывы",
+        "href": "/reviews",
+        "isHidden": false
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "href": "/#faq",
+        "isHidden": false
+      },
+      {
+        "id": "areas-cta",
+        "label": "Зоны / CTA",
+        "href": "/contact",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -45,8 +80,8 @@
           {
             "id": "slide-03",
             "label": "CUT. REPAIR. RESTORE.",
-            "subtitle": "03 • PLASMA & EMERGENCY • 27.9659° N, 82.8001° W",
-            "content": "PRECISE PLASMA CUTTING UP TO 1 INCH THICKNESS & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
+            "subtitle": "03 • REPAIR & EMERGENCY • 27.9659° N, 82.8001° W",
+            "content": "ON-SITE STEEL CUTTING & SAME-DAY EMERGENCY WELDING RESPONSE ACROSS TAMPA.",
             "href": "/services/onsite-welding",
             "mediaUrl": "/tmw/videos/03_cut.mp4",
             "isHidden": false
@@ -66,10 +101,38 @@
         "buttonLink": "tel:+18137557411",
         "isHidden": false,
         "items": [
-          { "id": "feat-1", "label": "20+ Years Experience", "subtitle": "01", "content": "Hands-on structural steel & custom fabrication experience.", "href": "", "isHidden": false },
-          { "id": "feat-2", "label": "Upfront Pricing", "subtitle": "02", "content": "Clear estimates with zero hidden fees.", "href": "/contact", "isHidden": false },
-          { "id": "feat-3", "label": "Self-Powered Rig", "subtitle": "03", "content": "On-site MIG, TIG, Stick & Plasma cutting anywhere.", "href": "/services/onsite-welding", "isHidden": false },
-          { "id": "feat-4", "label": "Same-Day Emergency", "subtitle": "04", "content": "Fast dispatch across Tampa Bay: (813) 755-7411.", "href": "tel:+18137557411", "isHidden": false }
+          {
+            "id": "feat-1",
+            "label": "20+ Years Experience",
+            "subtitle": "01",
+            "content": "Hands-on structural steel & custom fabrication experience.",
+            "href": "",
+            "isHidden": false
+          },
+          {
+            "id": "feat-2",
+            "label": "Upfront Pricing",
+            "subtitle": "02",
+            "content": "Clear estimates with zero hidden fees.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "feat-3",
+            "label": "Self-Powered Rig",
+            "subtitle": "03",
+            "content": "On-site MIG, TIG, Stick & Flux-Core welding anywhere.",
+            "href": "/services/onsite-welding",
+            "isHidden": false
+          },
+          {
+            "id": "feat-4",
+            "label": "Same-Day Emergency",
+            "subtitle": "04",
+            "content": "Fast dispatch across Tampa Bay: (813) 755-7411.",
+            "href": "tel:+18137557411",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -145,11 +208,51 @@
         "buttonLink": "/our-work",
         "isHidden": false,
         "items": [
-          { "id": "hw-01", "label": "STRUCTURAL STEEL", "subtitle": "01 • 3 PHOTOS", "content": "Commercial & industrial steel frames.", "href": "/our-work/structural-steel", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "hw-02", "label": "FABRICATION", "subtitle": "02 • 3 PHOTOS", "content": "Custom assemblies & plasma cutting.", "href": "/our-work/fabrication", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "hw-03", "label": "STRUCTURAL ERECTION", "subtitle": "03 • 3 PHOTOS", "content": "Column, girder & canopy erection.", "href": "/our-work/structural-erection", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "hw-04", "label": "MISC METAL FABRICATION & INSTALLATION", "subtitle": "04 • 3 PHOTOS", "content": "Gates, stairs, handrails & bollards.", "href": "/our-work/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/welder-working.webp", "isHidden": false },
-          { "id": "hw-05", "label": "ONSITE WELDING", "subtitle": "05 • 3 PHOTOS", "content": "Mobile rig dispatch & emergency repair.", "href": "/our-work/onsite-welding", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false }
+          {
+            "id": "hw-01",
+            "label": "STRUCTURAL STEEL",
+            "subtitle": "01 • 3 PHOTOS",
+            "content": "Commercial & industrial steel frames.",
+            "href": "/our-work/structural-steel",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "hw-02",
+            "label": "FABRICATION",
+            "subtitle": "02 • 3 PHOTOS",
+            "content": "Custom assemblies & precision fabrication.",
+            "href": "/our-work/fabrication",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "hw-03",
+            "label": "STRUCTURAL ERECTION",
+            "subtitle": "03 • 3 PHOTOS",
+            "content": "Column, girder & canopy erection.",
+            "href": "/our-work/structural-erection",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "hw-04",
+            "label": "MISC METAL FABRICATION & INSTALLATION",
+            "subtitle": "04 • 3 PHOTOS",
+            "content": "Gates, stairs, handrails & bollards.",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/welder-working.webp",
+            "isHidden": false
+          },
+          {
+            "id": "hw-05",
+            "label": "ONSITE WELDING",
+            "subtitle": "05 • 3 PHOTOS",
+            "content": "Mobile rig dispatch & emergency repair.",
+            "href": "/our-work/onsite-welding",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -165,10 +268,38 @@
         "buttonLink": "/reviews",
         "isHidden": false,
         "items": [
-          { "id": "hrev-1", "label": "CHUCK ABEL", "subtitle": "WHARTON-SMITH, INC. • 5.0 ★", "content": "Kostyantyn showed up on time with a fully equipped mobile rig and handled our structural steel modifications cleanly and to spec. Solid communication and fair pricing.", "href": "/reviews", "isHidden": false },
-          { "id": "hrev-2", "label": "MARIAN JAKUBIK", "subtitle": "COMMERCIAL CLIENT • TAMPA • 5.0 ★", "content": "Top-notch welding and fabrication quality. Over 20 years of real hands-on experience shows in every bead and fit-up. Will definitely call Tampa Mobile Welding again.", "href": "/reviews", "isHidden": false },
-          { "id": "hrev-3", "label": "VIRGINIA CZUBA", "subtitle": "PROPERTY OWNER • TAMPA BAY • 5.0 ★", "content": "Fast same-day service to repair our heavy steel gate. Upfront estimate, zero surprises, and the weld is stronger than the original factory build.", "href": "/reviews", "isHidden": false },
-          { "id": "hrev-4", "label": "BRITTANY MAWBY", "subtitle": "VERIFIED GOOGLE REVIEW • 5.0 ★", "content": "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement.", "href": "/reviews", "isHidden": false }
+          {
+            "id": "hrev-1",
+            "label": "CHUCK ABEL",
+            "subtitle": "WHARTON-SMITH, INC. • 5.0 ★",
+            "content": "Kostyantyn showed up on time with a fully equipped mobile rig and handled our structural steel modifications cleanly and to spec. Solid communication and fair pricing.",
+            "href": "/reviews",
+            "isHidden": false
+          },
+          {
+            "id": "hrev-2",
+            "label": "MARIAN JAKUBIK",
+            "subtitle": "COMMERCIAL CLIENT • TAMPA • 5.0 ★",
+            "content": "Top-notch welding and fabrication quality. Over 20 years of real hands-on experience shows in every bead and fit-up. Will definitely call Tampa Mobile Welding again.",
+            "href": "/reviews",
+            "isHidden": false
+          },
+          {
+            "id": "hrev-3",
+            "label": "VIRGINIA CZUBA",
+            "subtitle": "PROPERTY OWNER • TAMPA BAY • 5.0 ★",
+            "content": "Fast same-day service to repair our heavy steel gate. Upfront estimate, zero surprises, and the weld is stronger than the original factory build.",
+            "href": "/reviews",
+            "isHidden": false
+          },
+          {
+            "id": "hrev-4",
+            "label": "BRITTANY MAWBY",
+            "subtitle": "VERIFIED GOOGLE REVIEW • 5.0 ★",
+            "content": "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement.",
+            "href": "/reviews",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -204,7 +335,7 @@
             "id": "faq-3",
             "label": "What welding processes and materials do you handle?",
             "subtitle": "CAPABILITIES",
-            "content": "We perform MIG, TIG, Stick (SMAW), FCAW, and precision plasma cutting up to 1 inch thickness on structural steel, carbon steel, gates, stairs, and railings.",
+            "content": "We perform MIG, TIG, Stick (SMAW), and FCAW on structural steel, carbon steel, gates, stairs, and railings.",
             "href": "/services",
             "isHidden": false
           },
@@ -239,10 +370,38 @@
         "buttonLink": "/contact",
         "isHidden": false,
         "items": [
-          { "id": "area-1", "label": "Tampa, FL", "subtitle": "PRIMARY BASE", "content": "9430 Lazy Lane, Tampa, FL 33614", "href": "/contact", "isHidden": false },
-          { "id": "area-2", "label": "Brandon & Riverview", "subtitle": "HILLSBOROUGH", "content": "Commercial & residential dispatch.", "href": "/contact", "isHidden": false },
-          { "id": "area-3", "label": "Clearwater & St. Petersburg", "subtitle": "PINELLAS", "content": "Mobile welding & gates.", "href": "/contact", "isHidden": false },
-          { "id": "area-4", "label": "Wesley Chapel", "subtitle": "PASCO / NORTH", "content": "Structural & fabrication.", "href": "/contact", "isHidden": false }
+          {
+            "id": "area-1",
+            "label": "Tampa, FL",
+            "subtitle": "PRIMARY BASE",
+            "content": "9430 Lazy Lane, Tampa, FL 33614",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "area-2",
+            "label": "Brandon & Riverview",
+            "subtitle": "HILLSBOROUGH",
+            "content": "Commercial & residential dispatch.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "area-3",
+            "label": "Clearwater & St. Petersburg",
+            "subtitle": "PINELLAS",
+            "content": "Mobile welding & gates.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "area-4",
+            "label": "Wesley Chapel",
+            "subtitle": "PASCO / NORTH",
+            "content": "Structural & fabrication.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       }
     ]
@@ -250,12 +409,42 @@
   "services": {
     "label": "SERVICES",
     "subcategories": [
-      { "id": "overview", "label": "Обзор / FAQ", "href": "/services", "isHidden": false },
-      { "id": "structural-steel", "label": "01 Structural Steel", "href": "/services/structural-steel", "isHidden": false },
-      { "id": "fabrication", "label": "02 Fabrication", "href": "/services/fabrication", "isHidden": false },
-      { "id": "structural-erection", "label": "03 Structural Erection", "href": "/services/structural-erection", "isHidden": false },
-      { "id": "misc-metal-fabrication-installation", "label": "04 Misc Metal", "href": "/services/misc-metal-fabrication-installation", "isHidden": false },
-      { "id": "onsite-welding", "label": "05 Onsite Welding", "href": "/services/onsite-welding", "isHidden": false }
+      {
+        "id": "overview",
+        "label": "Обзор / FAQ",
+        "href": "/services",
+        "isHidden": false
+      },
+      {
+        "id": "structural-steel",
+        "label": "01 Structural Steel",
+        "href": "/services/structural-steel",
+        "isHidden": false
+      },
+      {
+        "id": "fabrication",
+        "label": "02 Fabrication",
+        "href": "/services/fabrication",
+        "isHidden": false
+      },
+      {
+        "id": "structural-erection",
+        "label": "03 Structural Erection",
+        "href": "/services/structural-erection",
+        "isHidden": false
+      },
+      {
+        "id": "misc-metal-fabrication-installation",
+        "label": "04 Misc Metal",
+        "href": "/services/misc-metal-fabrication-installation",
+        "isHidden": false
+      },
+      {
+        "id": "onsite-welding",
+        "label": "05 Onsite Welding",
+        "href": "/services/onsite-welding",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -271,11 +460,51 @@
         "buttonLink": "/contact",
         "isHidden": false,
         "items": [
-          { "id": "so-01", "label": "01 / Structural Steel", "subtitle": "SRV-01", "content": "Beams, columns, frames.", "href": "/services/structural-steel", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "so-02", "label": "02 / Fabrication", "subtitle": "SRV-02", "content": "Custom metalwork & plasma.", "href": "/services/fabrication", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "so-03", "label": "03 / Structural Erection", "subtitle": "SRV-03", "content": "Field erection & alignment.", "href": "/services/structural-erection", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "so-04", "label": "04 / Misc Metal Fabrication", "subtitle": "SRV-04", "content": "Gates, railings, stairs.", "href": "/services/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/welder-working.webp", "isHidden": false },
-          { "id": "so-05", "label": "05 / Onsite Welding", "subtitle": "SRV-05", "content": "Self-powered mobile rig.", "href": "/services/onsite-welding", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false }
+          {
+            "id": "so-01",
+            "label": "01 / Structural Steel",
+            "subtitle": "SRV-01",
+            "content": "Beams, columns, frames.",
+            "href": "/services/structural-steel",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "so-02",
+            "label": "02 / Fabrication",
+            "subtitle": "SRV-02",
+            "content": "Custom metalwork & steel frames.",
+            "href": "/services/fabrication",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "so-03",
+            "label": "03 / Structural Erection",
+            "subtitle": "SRV-03",
+            "content": "Field erection & alignment.",
+            "href": "/services/structural-erection",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "so-04",
+            "label": "04 / Misc Metal Fabrication",
+            "subtitle": "SRV-04",
+            "content": "Gates, railings, stairs.",
+            "href": "/services/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/welder-working.webp",
+            "isHidden": false
+          },
+          {
+            "id": "so-05",
+            "label": "05 / Onsite Welding",
+            "subtitle": "SRV-05",
+            "content": "Self-powered mobile rig.",
+            "href": "/services/onsite-welding",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -291,8 +520,22 @@
         "buttonLink": "/our-work/structural-steel",
         "isHidden": false,
         "items": [
-          { "id": "s1-i1", "label": "Wide-flange I-beams & columns", "subtitle": "SPEC", "content": "STICK / FCAW field welds.", "href": "/our-work/structural-steel", "isHidden": false },
-          { "id": "s1-i2", "label": "Load-bearing plate reinforcement", "subtitle": "SPEC", "content": "Commercial retrofits & structural steel support.", "href": "/contact", "isHidden": false }
+          {
+            "id": "s1-i1",
+            "label": "Wide-flange I-beams & columns",
+            "subtitle": "SPEC",
+            "content": "STICK / FCAW field welds.",
+            "href": "/our-work/structural-steel",
+            "isHidden": false
+          },
+          {
+            "id": "s1-i2",
+            "label": "Load-bearing plate reinforcement",
+            "subtitle": "SPEC",
+            "content": "Commercial retrofits & structural steel support.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -308,8 +551,22 @@
         "buttonLink": "/our-work/fabrication",
         "isHidden": false,
         "items": [
-          { "id": "s2-i1", "label": "Custom steel assemblies & frames", "subtitle": "SPEC", "content": "Carbon steel MIG / TIG fabrication.", "href": "/our-work/fabrication", "isHidden": false },
-          { "id": "s2-i2", "label": "Plasma cutting up to 1 inch", "subtitle": "SPEC", "content": "Plates, brackets & gussets cut to spec.", "href": "/contact", "isHidden": false }
+          {
+            "id": "s2-i1",
+            "label": "Custom steel assemblies & frames",
+            "subtitle": "SPEC",
+            "content": "Carbon steel MIG / TIG fabrication.",
+            "href": "/our-work/fabrication",
+            "isHidden": false
+          },
+          {
+            "id": "s2-i2",
+            "label": "Custom plate & bracket cutting",
+            "subtitle": "SPEC",
+            "content": "Plates, brackets & gussets cut to spec.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -325,8 +582,22 @@
         "buttonLink": "/our-work/structural-erection",
         "isHidden": false,
         "items": [
-          { "id": "s3-i1", "label": "Mezzanine & canopy installation", "subtitle": "SPEC", "content": "Plumb, align & moment weld.", "href": "/our-work/structural-erection", "isHidden": false },
-          { "id": "s3-i2", "label": "Base plates, gussets & bracing", "subtitle": "SPEC", "content": "Commercial jobsite erection.", "href": "/contact", "isHidden": false }
+          {
+            "id": "s3-i1",
+            "label": "Mezzanine & canopy installation",
+            "subtitle": "SPEC",
+            "content": "Plumb, align & moment weld.",
+            "href": "/our-work/structural-erection",
+            "isHidden": false
+          },
+          {
+            "id": "s3-i2",
+            "label": "Base plates, gussets & bracing",
+            "subtitle": "SPEC",
+            "content": "Commercial jobsite erection.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -342,8 +613,22 @@
         "buttonLink": "/our-work/misc-metal-fabrication-installation",
         "isHidden": false,
         "items": [
-          { "id": "s4-i1", "label": "Gates, stairs & handrails", "subtitle": "SPEC", "content": "Field measured & installed.", "href": "/our-work/misc-metal-fabrication-installation", "isHidden": false },
-          { "id": "s4-i2", "label": "Bollards, platforms & brackets", "subtitle": "SPEC", "content": "Fabrication & anchor install.", "href": "/contact", "isHidden": false }
+          {
+            "id": "s4-i1",
+            "label": "Gates, stairs & handrails",
+            "subtitle": "SPEC",
+            "content": "Field measured & installed.",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "isHidden": false
+          },
+          {
+            "id": "s4-i2",
+            "label": "Bollards, platforms & brackets",
+            "subtitle": "SPEC",
+            "content": "Fabrication & anchor install.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -359,8 +644,22 @@
         "buttonLink": "/our-work/onsite-welding",
         "isHidden": false,
         "items": [
-          { "id": "s5-i1", "label": "Self-contained mobile rig", "subtitle": "SPEC", "content": "Stick / MIG / Flux-Core on site.", "href": "/our-work/onsite-welding", "isHidden": false },
-          { "id": "s5-i2", "label": "Equipment & trailer repair", "subtitle": "SPEC", "content": "Same-day emergency dispatch.", "href": "/contact", "isHidden": false }
+          {
+            "id": "s5-i1",
+            "label": "Self-contained mobile rig",
+            "subtitle": "SPEC",
+            "content": "Stick / MIG / Flux-Core on site.",
+            "href": "/our-work/onsite-welding",
+            "isHidden": false
+          },
+          {
+            "id": "s5-i2",
+            "label": "Equipment & trailer repair",
+            "subtitle": "SPEC",
+            "content": "Same-day emergency dispatch.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -376,8 +675,22 @@
         "buttonLink": "/contact",
         "isHidden": false,
         "items": [
-          { "id": "sf-1", "label": "Do you handle both commercial and residential projects?", "subtitle": "SCOPE", "content": "Yes — from commercial structural steel and mezzanines to custom gates, railings, and repairs.", "href": "/services", "isHidden": false },
-          { "id": "sf-2", "label": "Can you fabricate custom parts off drawings or site measurements?", "subtitle": "CUSTOM", "content": "Yes, we take exact field measurements or build directly from blueprints and shop drawings.", "href": "/contact", "isHidden": false }
+          {
+            "id": "sf-1",
+            "label": "Do you handle both commercial and residential projects?",
+            "subtitle": "SCOPE",
+            "content": "Yes — from commercial structural steel and mezzanines to custom gates, railings, and repairs.",
+            "href": "/services",
+            "isHidden": false
+          },
+          {
+            "id": "sf-2",
+            "label": "Can you fabricate custom parts off drawings or site measurements?",
+            "subtitle": "CUSTOM",
+            "content": "Yes, we take exact field measurements or build directly from blueprints and shop drawings.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       }
     ]
@@ -385,12 +698,42 @@
   "our-work": {
     "label": "OUR WORK",
     "subcategories": [
-      { "id": "overview", "label": "Обзор / Ссылки", "href": "/our-work", "isHidden": false },
-      { "id": "structural-steel", "label": "01 Structural Steel", "href": "/our-work/structural-steel", "isHidden": false },
-      { "id": "fabrication", "label": "02 Fabrication", "href": "/our-work/fabrication", "isHidden": false },
-      { "id": "structural-erection", "label": "03 Structural Erection", "href": "/our-work/structural-erection", "isHidden": false },
-      { "id": "misc-metal-fabrication-installation", "label": "04 Misc Metal", "href": "/our-work/misc-metal-fabrication-installation", "isHidden": false },
-      { "id": "onsite-welding", "label": "05 Onsite Welding", "href": "/our-work/onsite-welding", "isHidden": false }
+      {
+        "id": "overview",
+        "label": "Обзор / Ссылки",
+        "href": "/our-work",
+        "isHidden": false
+      },
+      {
+        "id": "structural-steel",
+        "label": "01 Structural Steel",
+        "href": "/our-work/structural-steel",
+        "isHidden": false
+      },
+      {
+        "id": "fabrication",
+        "label": "02 Fabrication",
+        "href": "/our-work/fabrication",
+        "isHidden": false
+      },
+      {
+        "id": "structural-erection",
+        "label": "03 Structural Erection",
+        "href": "/our-work/structural-erection",
+        "isHidden": false
+      },
+      {
+        "id": "misc-metal-fabrication-installation",
+        "label": "04 Misc Metal",
+        "href": "/our-work/misc-metal-fabrication-installation",
+        "isHidden": false
+      },
+      {
+        "id": "onsite-welding",
+        "label": "05 Onsite Welding",
+        "href": "/our-work/onsite-welding",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -406,11 +749,51 @@
         "buttonLink": "/contact",
         "isHidden": false,
         "items": [
-          { "id": "wo-01", "label": "STRUCTURAL STEEL", "subtitle": "01 • 3 PHOTOS", "content": "COMMERCIAL & INDUSTRIAL BEAMS • COLUMNS • FRAMES", "href": "/our-work/structural-steel", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "wo-02", "label": "FABRICATION", "subtitle": "02 • 3 PHOTOS", "content": "CUSTOM METALWORK • FRAMES • ARCHITECTURAL STEEL", "href": "/our-work/fabrication", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "wo-03", "label": "STRUCTURAL ERECTION", "subtitle": "03 • 3 PHOTOS", "content": "FIELD ERECTION • BOLTED & WELDED CONNECTIONS", "href": "/our-work/structural-erection", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "wo-04", "label": "MISC METAL FABRICATION & INSTALLATION", "subtitle": "04 • 3 PHOTOS", "content": "GATES • RAILINGS • STAIRS • BOLLARDS", "href": "/our-work/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/welder-working.webp", "isHidden": false },
-          { "id": "wo-05", "label": "ONSITE WELDING", "subtitle": "05 • 3 PHOTOS", "content": "MOBILE RIG • FIELD REPAIRS & MODIFICATIONS", "href": "/our-work/onsite-welding", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false }
+          {
+            "id": "wo-01",
+            "label": "STRUCTURAL STEEL",
+            "subtitle": "01 • 3 PHOTOS",
+            "content": "COMMERCIAL & INDUSTRIAL BEAMS • COLUMNS • FRAMES",
+            "href": "/our-work/structural-steel",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "wo-02",
+            "label": "FABRICATION",
+            "subtitle": "02 • 3 PHOTOS",
+            "content": "CUSTOM METALWORK • FRAMES • ARCHITECTURAL STEEL",
+            "href": "/our-work/fabrication",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "wo-03",
+            "label": "STRUCTURAL ERECTION",
+            "subtitle": "03 • 3 PHOTOS",
+            "content": "FIELD ERECTION • BOLTED & WELDED CONNECTIONS",
+            "href": "/our-work/structural-erection",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "wo-04",
+            "label": "MISC METAL FABRICATION & INSTALLATION",
+            "subtitle": "04 • 3 PHOTOS",
+            "content": "GATES • RAILINGS • STAIRS • BOLLARDS",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/welder-working.webp",
+            "isHidden": false
+          },
+          {
+            "id": "wo-05",
+            "label": "ONSITE WELDING",
+            "subtitle": "05 • 3 PHOTOS",
+            "content": "MOBILE RIG • FIELD REPAIRS & MODIFICATIONS",
+            "href": "/our-work/onsite-welding",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -426,9 +809,33 @@
         "buttonLink": "/our-work/structural-steel",
         "isHidden": false,
         "items": [
-          { "id": "SS-01", "label": "WIDE-FLANGE STEEL FRAME & BEAM WELDING", "subtitle": "TAMPA, FL", "content": "STRUCTURAL STEEL • STICK / FCAW", "href": "/our-work/structural-steel", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "SS-02", "label": "LOAD-BEARING CONNECTION & PLATE REINFORCEMENT", "subtitle": "TAMPA BAY, FL", "content": "HEAVY STEEL • FIELD WELD", "href": "/our-work/structural-steel", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "SS-03", "label": "ON-SITE COMMERCIAL STEEL SUPPORT", "subtitle": "HILLSBOROUGH COUNTY, FL", "content": "MOBILE RIG • STRUCTURAL FIT-UP", "href": "/our-work/structural-steel", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false }
+          {
+            "id": "SS-01",
+            "label": "WIDE-FLANGE STEEL FRAME & BEAM WELDING",
+            "subtitle": "TAMPA, FL",
+            "content": "STRUCTURAL STEEL • STICK / FCAW",
+            "href": "/our-work/structural-steel",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "SS-02",
+            "label": "LOAD-BEARING CONNECTION & PLATE REINFORCEMENT",
+            "subtitle": "TAMPA BAY, FL",
+            "content": "HEAVY STEEL • FIELD WELD",
+            "href": "/our-work/structural-steel",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "SS-03",
+            "label": "ON-SITE COMMERCIAL STEEL SUPPORT",
+            "subtitle": "HILLSBOROUGH COUNTY, FL",
+            "content": "MOBILE RIG • STRUCTURAL FIT-UP",
+            "href": "/our-work/structural-steel",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -444,9 +851,33 @@
         "buttonLink": "/our-work/fabrication",
         "isHidden": false,
         "items": [
-          { "id": "FAB-01", "label": "CUSTOM STEEL ASSEMBLY & PRECISION FIT-UP", "subtitle": "TAMPA, FL", "content": "CARBON STEEL • MIG / TIG", "href": "/our-work/fabrication", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "FAB-02", "label": "CUSTOM PLATE & BRACKET FABRICATION", "subtitle": "TAMPA BAY, FL", "content": "PLASMA CUT & WELDED TO SPEC", "href": "/our-work/fabrication", "mediaUrl": "/tmw/images/03_Specialist_operating_plasma_cutt.jpg", "isHidden": false },
-          { "id": "FAB-03", "label": "HEAVY-DUTY FRAMES & ARCHITECTURAL METAL", "subtitle": "WESTSHORE, TAMPA", "content": "CUSTOM SHOP & FIELD BUILD", "href": "/our-work/fabrication", "mediaUrl": "/tmw/images/welder-working.webp", "isHidden": false }
+          {
+            "id": "FAB-01",
+            "label": "CUSTOM STEEL ASSEMBLY & PRECISION FIT-UP",
+            "subtitle": "TAMPA, FL",
+            "content": "CARBON STEEL • MIG / TIG",
+            "href": "/our-work/fabrication",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "FAB-02",
+            "label": "CUSTOM PLATE & BRACKET FABRICATION",
+            "subtitle": "TAMPA BAY, FL",
+            "content": "CUT & WELDED TO SPEC",
+            "href": "/our-work/fabrication",
+            "mediaUrl": "/tmw/images/emergency-work.webp",
+            "isHidden": false
+          },
+          {
+            "id": "FAB-03",
+            "label": "HEAVY-DUTY FRAMES & ARCHITECTURAL METAL",
+            "subtitle": "WESTSHORE, TAMPA",
+            "content": "CUSTOM SHOP & FIELD BUILD",
+            "href": "/our-work/fabrication",
+            "mediaUrl": "/tmw/images/welder-working.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -462,9 +893,33 @@
         "buttonLink": "/our-work/structural-erection",
         "isHidden": false,
         "items": [
-          { "id": "SE-01", "label": "COLUMN, GIRDER & CANOPY STEEL ERECTION", "subtitle": "TAMPA, FL", "content": "PLUMB, ALIGN & MOMENT WELD", "href": "/our-work/structural-erection", "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg", "isHidden": false },
-          { "id": "SE-02", "label": "MEZZANINE & INDUSTRIAL FRAME INSTALLATION", "subtitle": "BRANDON, FL", "content": "ON-SITE RIGGING & CONNECTION", "href": "/our-work/structural-erection", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false },
-          { "id": "SE-03", "label": "BASE PLATES, GUSSETS & BRACING", "subtitle": "TAMPA BAY, FL", "content": "COMMERCIAL JOBSITE ERECTION", "href": "/our-work/structural-erection", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false }
+          {
+            "id": "SE-01",
+            "label": "COLUMN, GIRDER & CANOPY STEEL ERECTION",
+            "subtitle": "TAMPA, FL",
+            "content": "PLUMB, ALIGN & MOMENT WELD",
+            "href": "/our-work/structural-erection",
+            "mediaUrl": "/tmw/images/02_Welder_working_on_steel_structure.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "SE-02",
+            "label": "MEZZANINE & INDUSTRIAL FRAME INSTALLATION",
+            "subtitle": "BRANDON, FL",
+            "content": "ON-SITE RIGGING & CONNECTION",
+            "href": "/our-work/structural-erection",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          },
+          {
+            "id": "SE-03",
+            "label": "BASE PLATES, GUSSETS & BRACING",
+            "subtitle": "TAMPA BAY, FL",
+            "content": "COMMERCIAL JOBSITE ERECTION",
+            "href": "/our-work/structural-erection",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -480,9 +935,33 @@
         "buttonLink": "/our-work/misc-metal-fabrication-installation",
         "isHidden": false,
         "items": [
-          { "id": "MM-01", "label": "CUSTOM STEEL STAIRS, HANDRAILS & GUARDRAILS", "subtitle": "TAMPA, FL", "content": "FIELD MEASURED & INSTALLED", "href": "/our-work/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/welder-working.webp", "isHidden": false },
-          { "id": "MM-02", "label": "COMMERCIAL SECURITY GATES & ACCESS FRAMES", "subtitle": "CLEARWATER, FL", "content": "HEAVY GAUGE STEEL • ON-SITE MOUNT", "href": "/our-work/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg", "isHidden": false },
-          { "id": "MM-03", "label": "BOLLARDS, PLATFORMS & CUSTOM BRACKETS", "subtitle": "TAMPA BAY, FL", "content": "FABRICATION & ANCHOR INSTALL", "href": "/our-work/misc-metal-fabrication-installation", "mediaUrl": "/tmw/images/emergency-work.webp", "isHidden": false }
+          {
+            "id": "MM-01",
+            "label": "CUSTOM STEEL STAIRS, HANDRAILS & GUARDRAILS",
+            "subtitle": "TAMPA, FL",
+            "content": "FIELD MEASURED & INSTALLED",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/welder-working.webp",
+            "isHidden": false
+          },
+          {
+            "id": "MM-02",
+            "label": "COMMERCIAL SECURITY GATES & ACCESS FRAMES",
+            "subtitle": "CLEARWATER, FL",
+            "content": "HEAVY GAUGE STEEL • ON-SITE MOUNT",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/01_Welder_working_on_steel.jpg",
+            "isHidden": false
+          },
+          {
+            "id": "MM-03",
+            "label": "BOLLARDS, PLATFORMS & CUSTOM BRACKETS",
+            "subtitle": "TAMPA BAY, FL",
+            "content": "FABRICATION & ANCHOR INSTALL",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "mediaUrl": "/tmw/images/emergency-work.webp",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -498,9 +977,33 @@
         "buttonLink": "/our-work/onsite-welding",
         "isHidden": false,
         "items": [
-          { "id": "OW-01", "label": "SELF-CONTAINED MOBILE WELDING RIG DISPATCH", "subtitle": "TAMPA BAY, FL", "content": "STICK / MIG / FLUX-CORE ON SITE", "href": "/our-work/onsite-welding", "mediaUrl": "/tmw/images/mobile-welding-trailer.webp", "isHidden": false },
-          { "id": "OW-02", "label": "EQUIPMENT, TRAILER & FRAME REPAIR", "subtitle": "RIVERVIEW / TAMPA", "content": "STRUCTURAL REINFORCEMENT", "href": "/our-work/onsite-welding", "mediaUrl": "/tmw/images/emergency-work.webp", "isHidden": false },
-          { "id": "OW-03", "label": "ON-SITE CUTTING & STEEL MODIFICATIONS", "subtitle": "TAMPA, FL", "content": "PLASMA CUT & FIELD WELD", "href": "/our-work/onsite-welding", "mediaUrl": "/tmw/images/03_Specialist_operating_plasma_cutt.jpg", "isHidden": false }
+          {
+            "id": "OW-01",
+            "label": "SELF-CONTAINED MOBILE WELDING RIG DISPATCH",
+            "subtitle": "TAMPA BAY, FL",
+            "content": "STICK / MIG / FLUX-CORE ON SITE",
+            "href": "/our-work/onsite-welding",
+            "mediaUrl": "/tmw/images/mobile-welding-trailer.webp",
+            "isHidden": false
+          },
+          {
+            "id": "OW-02",
+            "label": "EQUIPMENT, TRAILER & FRAME REPAIR",
+            "subtitle": "RIVERVIEW / TAMPA",
+            "content": "STRUCTURAL REINFORCEMENT",
+            "href": "/our-work/onsite-welding",
+            "mediaUrl": "/tmw/images/emergency-work.webp",
+            "isHidden": false
+          },
+          {
+            "id": "OW-03",
+            "label": "ON-SITE CUTTING & STEEL MODIFICATIONS",
+            "subtitle": "TAMPA, FL",
+            "content": "CUT & FIELD WELD",
+            "href": "/our-work/onsite-welding",
+            "mediaUrl": "/tmw/images/emergency-work.webp",
+            "isHidden": false
+          }
         ]
       }
     ]
@@ -508,9 +1011,24 @@
   "reviews": {
     "label": "REVIEWS",
     "subcategories": [
-      { "id": "summary", "label": "Заголовок / Рейтинг", "href": "/reviews", "isHidden": false },
-      { "id": "list", "label": "Список отзывов", "href": "/reviews#list", "isHidden": false },
-      { "id": "cta", "label": "CTA / Оставить отзыв", "href": "/contact", "isHidden": false }
+      {
+        "id": "summary",
+        "label": "Заголовок / Рейтинг",
+        "href": "/reviews",
+        "isHidden": false
+      },
+      {
+        "id": "list",
+        "label": "Список отзывов",
+        "href": "/reviews#list",
+        "isHidden": false
+      },
+      {
+        "id": "cta",
+        "label": "CTA / Оставить отзыв",
+        "href": "/contact",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -540,10 +1058,38 @@
         "buttonLink": "",
         "isHidden": false,
         "items": [
-          { "id": "rev-1", "label": "CHUCK ABEL", "subtitle": "WHARTON-SMITH, INC. • 5.0 ★", "content": "Kostyantyn showed up on time with a fully equipped mobile rig and handled our structural steel modifications cleanly and to spec. Solid communication and fair pricing.", "href": "", "isHidden": false },
-          { "id": "rev-2", "label": "MARIAN JAKUBIK", "subtitle": "COMMERCIAL CLIENT • TAMPA • 5.0 ★", "content": "Top-notch welding and fabrication quality. Over 20 years of real hands-on experience shows in every bead and fit-up. Will definitely call Tampa Mobile Welding again.", "href": "", "isHidden": false },
-          { "id": "rev-3", "label": "VIRGINIA CZUBA", "subtitle": "PROPERTY OWNER • TAMPA BAY • 5.0 ★", "content": "Fast same-day service to repair our heavy steel gate. Upfront estimate, zero surprises, and the weld is stronger than the original factory build.", "href": "", "isHidden": false },
-          { "id": "rev-4", "label": "BRITTANY MAWBY", "subtitle": "VERIFIED GOOGLE REVIEW • 5.0 ★", "content": "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement.", "href": "", "isHidden": false }
+          {
+            "id": "rev-1",
+            "label": "CHUCK ABEL",
+            "subtitle": "WHARTON-SMITH, INC. • 5.0 ★",
+            "content": "Kostyantyn showed up on time with a fully equipped mobile rig and handled our structural steel modifications cleanly and to spec. Solid communication and fair pricing.",
+            "href": "",
+            "isHidden": false
+          },
+          {
+            "id": "rev-2",
+            "label": "MARIAN JAKUBIK",
+            "subtitle": "COMMERCIAL CLIENT • TAMPA • 5.0 ★",
+            "content": "Top-notch welding and fabrication quality. Over 20 years of real hands-on experience shows in every bead and fit-up. Will definitely call Tampa Mobile Welding again.",
+            "href": "",
+            "isHidden": false
+          },
+          {
+            "id": "rev-3",
+            "label": "VIRGINIA CZUBA",
+            "subtitle": "PROPERTY OWNER • TAMPA BAY • 5.0 ★",
+            "content": "Fast same-day service to repair our heavy steel gate. Upfront estimate, zero surprises, and the weld is stronger than the original factory build.",
+            "href": "",
+            "isHidden": false
+          },
+          {
+            "id": "rev-4",
+            "label": "BRITTANY MAWBY",
+            "subtitle": "VERIFIED GOOGLE REVIEW • 5.0 ★",
+            "content": "Super reliable, professional, and detail-oriented. Saved us days of downtime with on-site plasma cutting and structural reinforcement.",
+            "href": "",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -565,10 +1111,30 @@
   "contact": {
     "label": "CONTACT",
     "subcategories": [
-      { "id": "info", "label": "Контакты и график", "href": "/contact", "isHidden": false },
-      { "id": "form", "label": "Форма заявки", "href": "/contact#quote", "isHidden": false },
-      { "id": "areas", "label": "Зоны выезда (GEO)", "href": "/contact#areas", "isHidden": false },
-      { "id": "faq", "label": "FAQ контакты", "href": "/contact#faq", "isHidden": false }
+      {
+        "id": "info",
+        "label": "Контакты и график",
+        "href": "/contact",
+        "isHidden": false
+      },
+      {
+        "id": "form",
+        "label": "Форма заявки",
+        "href": "/contact#quote",
+        "isHidden": false
+      },
+      {
+        "id": "areas",
+        "label": "Зоны выезда (GEO)",
+        "href": "/contact#areas",
+        "isHidden": false
+      },
+      {
+        "id": "faq",
+        "label": "FAQ контакты",
+        "href": "/contact#faq",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -584,9 +1150,30 @@
         "buttonLink": "tel:+18137557411",
         "isHidden": false,
         "items": [
-          { "id": "ci-1", "label": "PHONE / EMERGENCY DISPATCH", "subtitle": "DIRECT", "content": "(813) 755-7411", "href": "tel:+18137557411", "isHidden": false },
-          { "id": "ci-2", "label": "SHOP BASE ADDRESS", "subtitle": "GEO", "content": "9430 Lazy Lane, Tampa, FL 33614", "href": "https://maps.google.com/?q=9430+Lazy+Lane+Tampa+FL+33614", "isHidden": false },
-          { "id": "ci-3", "label": "OPERATING HOURS", "subtitle": "SCHEDULE", "content": "MON – SAT: 7:00 AM – 7:00 PM • SUN: CLOSED", "href": "", "isHidden": false }
+          {
+            "id": "ci-1",
+            "label": "PHONE / EMERGENCY DISPATCH",
+            "subtitle": "DIRECT",
+            "content": "(813) 755-7411",
+            "href": "tel:+18137557411",
+            "isHidden": false
+          },
+          {
+            "id": "ci-2",
+            "label": "SHOP BASE ADDRESS",
+            "subtitle": "GEO",
+            "content": "9430 Lazy Lane, Tampa, FL 33614",
+            "href": "https://maps.google.com/?q=9430+Lazy+Lane+Tampa+FL+33614",
+            "isHidden": false
+          },
+          {
+            "id": "ci-3",
+            "label": "OPERATING HOURS",
+            "subtitle": "SCHEDULE",
+            "content": "MON – SAT: 7:00 AM – 7:00 PM • SUN: CLOSED",
+            "href": "",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -616,12 +1203,54 @@
         "buttonLink": "",
         "isHidden": false,
         "items": [
-          { "id": "ca-1", "label": "Tampa", "subtitle": "27.9506° N, 82.4572° W", "content": "Primary base & emergency response.", "href": "/contact", "isHidden": false },
-          { "id": "ca-2", "label": "Brandon", "subtitle": "HILLSBOROUGH", "content": "Onsite welding & fabrication.", "href": "/contact", "isHidden": false },
-          { "id": "ca-3", "label": "Clearwater", "subtitle": "PINELLAS", "content": "Commercial & residential service.", "href": "/contact", "isHidden": false },
-          { "id": "ca-4", "label": "St. Petersburg", "subtitle": "PINELLAS", "content": "Gates, stairs & structural steel.", "href": "/contact", "isHidden": false },
-          { "id": "ca-5", "label": "Wesley Chapel", "subtitle": "PASCO", "content": "Mobile welding rig dispatch.", "href": "/contact", "isHidden": false },
-          { "id": "ca-6", "label": "Riverview", "subtitle": "HILLSBOROUGH", "content": "Repairs & custom fabrication.", "href": "/contact", "isHidden": false }
+          {
+            "id": "ca-1",
+            "label": "Tampa",
+            "subtitle": "27.9506° N, 82.4572° W",
+            "content": "Primary base & emergency response.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "ca-2",
+            "label": "Brandon",
+            "subtitle": "HILLSBOROUGH",
+            "content": "Onsite welding & fabrication.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "ca-3",
+            "label": "Clearwater",
+            "subtitle": "PINELLAS",
+            "content": "Commercial & residential service.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "ca-4",
+            "label": "St. Petersburg",
+            "subtitle": "PINELLAS",
+            "content": "Gates, stairs & structural steel.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "ca-5",
+            "label": "Wesley Chapel",
+            "subtitle": "PASCO",
+            "content": "Mobile welding rig dispatch.",
+            "href": "/contact",
+            "isHidden": false
+          },
+          {
+            "id": "ca-6",
+            "label": "Riverview",
+            "subtitle": "HILLSBOROUGH",
+            "content": "Repairs & custom fabrication.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -637,8 +1266,22 @@
         "buttonLink": "",
         "isHidden": false,
         "items": [
-          { "id": "cf-1", "label": "How fast can you arrive for an emergency repair?", "subtitle": "ETA", "content": "Same-day dispatch is available across Tampa Bay based on current crew schedule.", "href": "tel:+18137557411", "isHidden": false },
-          { "id": "cf-2", "label": "What should I include in a quote request?", "subtitle": "QUOTE", "content": "Photos of the area, material/thickness if known, address or city, and your target timeline.", "href": "/contact", "isHidden": false }
+          {
+            "id": "cf-1",
+            "label": "How fast can you arrive for an emergency repair?",
+            "subtitle": "ETA",
+            "content": "Same-day dispatch is available across Tampa Bay based on current crew schedule.",
+            "href": "tel:+18137557411",
+            "isHidden": false
+          },
+          {
+            "id": "cf-2",
+            "label": "What should I include in a quote request?",
+            "subtitle": "QUOTE",
+            "content": "Photos of the area, material/thickness if known, address or city, and your target timeline.",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       }
     ]
@@ -646,8 +1289,18 @@
   "global": {
     "label": "MENU & FOOTER",
     "subcategories": [
-      { "id": "header", "label": "Шапка и меню", "href": "/", "isHidden": false },
-      { "id": "footer", "label": "Подвал и ссылки", "href": "/#footer", "isHidden": false }
+      {
+        "id": "header",
+        "label": "Шапка и меню",
+        "href": "/",
+        "isHidden": false
+      },
+      {
+        "id": "footer",
+        "label": "Подвал и ссылки",
+        "href": "/#footer",
+        "isHidden": false
+      }
     ],
     "blocks": [
       {
@@ -657,22 +1310,92 @@
         "label": "Верхнее меню сайта и ссылки категорий",
         "badge": "HEADER NAVIGATION",
         "title": "TAMPA MOBILE WELDING",
-        "content": "<p>STRUCTURAL • FABRICATION • PLASMA</p>",
+        "content": "<p>STRUCTURAL • FABRICATION</p>",
         "imageUrl": "/tmw/images/tmw-logo.jpeg",
         "buttonText": "GET A QUOTE →",
         "buttonLink": "/contact",
         "isHidden": false,
         "items": [
-          { "id": "nav-home", "label": "HOME", "subtitle": "MAIN", "content": "Главная страница", "href": "/", "isHidden": false },
-          { "id": "nav-services", "label": "SERVICES", "subtitle": "DROPDOWN", "content": "Все услуги (01–05)", "href": "/services", "isHidden": false },
-          { "id": "nav-srv-1", "label": "↳ Structural Steel", "subtitle": "SUBLINK", "content": "Подкатегория 01", "href": "/services/structural-steel", "isHidden": false },
-          { "id": "nav-srv-2", "label": "↳ Fabrication", "subtitle": "SUBLINK", "content": "Подкатегория 02", "href": "/services/fabrication", "isHidden": false },
-          { "id": "nav-srv-3", "label": "↳ Structural Erection", "subtitle": "SUBLINK", "content": "Подкатегория 03", "href": "/services/structural-erection", "isHidden": false },
-          { "id": "nav-srv-4", "label": "↳ Misc Metal", "subtitle": "SUBLINK", "content": "Подкатегория 04", "href": "/services/misc-metal-fabrication-installation", "isHidden": false },
-          { "id": "nav-srv-5", "label": "↳ Onsite Welding", "subtitle": "SUBLINK", "content": "Подкатегория 05", "href": "/services/onsite-welding", "isHidden": false },
-          { "id": "nav-work", "label": "OUR WORK", "subtitle": "MAIN", "content": "Категории и галереи", "href": "/our-work", "isHidden": false },
-          { "id": "nav-reviews", "label": "REVIEWS", "subtitle": "MAIN", "content": "Отзывы клиентов", "href": "/reviews", "isHidden": false },
-          { "id": "nav-contact", "label": "CONTACT", "subtitle": "MAIN", "content": "Контакты и заявка", "href": "/contact", "isHidden": false }
+          {
+            "id": "nav-home",
+            "label": "HOME",
+            "subtitle": "MAIN",
+            "content": "Главная страница",
+            "href": "/",
+            "isHidden": false
+          },
+          {
+            "id": "nav-services",
+            "label": "SERVICES",
+            "subtitle": "DROPDOWN",
+            "content": "Все услуги (01–05)",
+            "href": "/services",
+            "isHidden": false
+          },
+          {
+            "id": "nav-srv-1",
+            "label": "↳ Structural Steel",
+            "subtitle": "SUBLINK",
+            "content": "Подкатегория 01",
+            "href": "/services/structural-steel",
+            "isHidden": false
+          },
+          {
+            "id": "nav-srv-2",
+            "label": "↳ Fabrication",
+            "subtitle": "SUBLINK",
+            "content": "Подкатегория 02",
+            "href": "/services/fabrication",
+            "isHidden": false
+          },
+          {
+            "id": "nav-srv-3",
+            "label": "↳ Structural Erection",
+            "subtitle": "SUBLINK",
+            "content": "Подкатегория 03",
+            "href": "/services/structural-erection",
+            "isHidden": false
+          },
+          {
+            "id": "nav-srv-4",
+            "label": "↳ Misc Metal",
+            "subtitle": "SUBLINK",
+            "content": "Подкатегория 04",
+            "href": "/services/misc-metal-fabrication-installation",
+            "isHidden": false
+          },
+          {
+            "id": "nav-srv-5",
+            "label": "↳ Onsite Welding",
+            "subtitle": "SUBLINK",
+            "content": "Подкатегория 05",
+            "href": "/services/onsite-welding",
+            "isHidden": false
+          },
+          {
+            "id": "nav-work",
+            "label": "OUR WORK",
+            "subtitle": "MAIN",
+            "content": "Категории и галереи",
+            "href": "/our-work",
+            "isHidden": false
+          },
+          {
+            "id": "nav-reviews",
+            "label": "REVIEWS",
+            "subtitle": "MAIN",
+            "content": "Отзывы клиентов",
+            "href": "/reviews",
+            "isHidden": false
+          },
+          {
+            "id": "nav-contact",
+            "label": "CONTACT",
+            "subtitle": "MAIN",
+            "content": "Контакты и заявка",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       },
       {
@@ -688,13 +1411,62 @@
         "buttonLink": "tel:+18137557411",
         "isHidden": false,
         "items": [
-          { "id": "ft-1", "label": "Structural Steel", "subtitle": "CATEGORY", "content": "Our Work Gallery", "href": "/our-work/structural-steel", "isHidden": false },
-          { "id": "ft-2", "label": "Fabrication", "subtitle": "CATEGORY", "content": "Our Work Gallery", "href": "/our-work/fabrication", "isHidden": false },
-          { "id": "ft-3", "label": "Structural Erection", "subtitle": "CATEGORY", "content": "Our Work Gallery", "href": "/our-work/structural-erection", "isHidden": false },
-          { "id": "ft-4", "label": "Misc Metal", "subtitle": "CATEGORY", "content": "Our Work Gallery", "href": "/our-work/misc-metal-fabrication-installation", "isHidden": false },
-          { "id": "ft-5", "label": "Onsite Welding", "subtitle": "CATEGORY", "content": "Our Work Gallery", "href": "/our-work/onsite-welding", "isHidden": false },
-          { "id": "ft-6", "label": "Reviews", "subtitle": "PAGE", "content": "Verified Google Reviews", "href": "/reviews", "isHidden": false },
-          { "id": "ft-7", "label": "Contact / Quote", "subtitle": "PAGE", "content": "Free estimate form", "href": "/contact", "isHidden": false }
+          {
+            "id": "ft-1",
+            "label": "Structural Steel",
+            "subtitle": "CATEGORY",
+            "content": "Our Work Gallery",
+            "href": "/our-work/structural-steel",
+            "isHidden": false
+          },
+          {
+            "id": "ft-2",
+            "label": "Fabrication",
+            "subtitle": "CATEGORY",
+            "content": "Our Work Gallery",
+            "href": "/our-work/fabrication",
+            "isHidden": false
+          },
+          {
+            "id": "ft-3",
+            "label": "Structural Erection",
+            "subtitle": "CATEGORY",
+            "content": "Our Work Gallery",
+            "href": "/our-work/structural-erection",
+            "isHidden": false
+          },
+          {
+            "id": "ft-4",
+            "label": "Misc Metal",
+            "subtitle": "CATEGORY",
+            "content": "Our Work Gallery",
+            "href": "/our-work/misc-metal-fabrication-installation",
+            "isHidden": false
+          },
+          {
+            "id": "ft-5",
+            "label": "Onsite Welding",
+            "subtitle": "CATEGORY",
+            "content": "Our Work Gallery",
+            "href": "/our-work/onsite-welding",
+            "isHidden": false
+          },
+          {
+            "id": "ft-6",
+            "label": "Reviews",
+            "subtitle": "PAGE",
+            "content": "Verified Google Reviews",
+            "href": "/reviews",
+            "isHidden": false
+          },
+          {
+            "id": "ft-7",
+            "label": "Contact / Quote",
+            "subtitle": "PAGE",
+            "content": "Free estimate form",
+            "href": "/contact",
+            "isHidden": false
+          }
         ]
       }
     ]

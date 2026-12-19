@@ -47,10 +47,10 @@
       },
       {
         "id": "FAB-02",
-        "src": "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
+        "src": "/tmw/images/emergency-work.webp",
         "title": "CUSTOM PLATE & BRACKET FABRICATION",
         "location": "TAMPA BAY, FL",
-        "spec": "PLASMA CUT & WELDED TO SPEC"
+        "spec": "CUT & WELDED TO SPEC"
       },
       {
         "id": "FAB-03",
@@ -147,10 +147,10 @@
       },
       {
         "id": "OW-03",
-        "src": "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
+        "src": "/tmw/images/emergency-work.webp",
         "title": "ON-SITE CUTTING & STEEL MODIFICATIONS",
         "location": "TAMPA, FL",
-        "spec": "PLASMA CUT & FIELD WELD"
+        "spec": "CUT & FIELD WELD"
       }
     ]
   }

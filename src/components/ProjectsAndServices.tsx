@@ -38,7 +38,7 @@ const PROJECTS = [
     title: "HEAVY EQUIPMENT & TRAILER FRAME OVERHAUL",
     location: "BRANDON / TAMPA BAY",
     spec: "1\" PLATE  CUT • MIG",
-    image: "/tmw/images/03_Specialist_operating_plasma_cutt.jpg",
+    image: "/tmw/images/emergency-work.webp",
   },
 ];
 

@@ -25,6 +25,17 @@ const PAGE_TABS: { id: PageKey; label: string }[] = [
   { id: "contact", label: "CONTACT" },
 ];
 
+const SITE_VIDEOS = [
+  { label: "011 Welding", url: "/tmw/videos/011_welding.mp4" },
+  { label: "02 Steel", url: "/tmw/videos/02_steel.mp4" },
+  { label: "03 Cut", url: "/tmw/videos/03_cut.mp4" },
+];
+
+function isVideoUrl(url?: string): boolean {
+  if (!url) return false;
+  return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url.trim()) || url.startsWith("data:video/");
+}
+
 export default function PageBuilder({
   initialPage = "home",
 }: {
@@ -74,7 +85,12 @@ export default function PageBuilder({
   function addBlock() {
     const newBlock: BuilderBlock = {
       id: `${activePage}-${Date.now()}`,
-      type: activePage === "services" ? "service" : activePage === "reviews" ? "review" : "text",
+      type:
+        activePage === "services"
+          ? "service"
+          : activePage === "reviews"
+          ? "review"
+          : "text",
       label: "Новый блок",
       title: "НОВЫЙ ЗАГОЛОВОК",
       content: "<p>Введите текст блока...</p>",
@@ -102,13 +118,13 @@ export default function PageBuilder({
     persist({ ...pages, [activePage]: copy });
   }
 
-  function handleImageUpload(file: File | null, blockId: string) {
+  function handleMediaUpload(file: File | null, blockId: string) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
         updateBlock(blockId, { imageUrl: reader.result });
-        setStatusMsg("Изображение обновлено");
+        setStatusMsg(file.type.startsWith("video/") ? "Видео обновлено" : "Изображение обновлено");
       }
     };
     reader.readAsDataURL(file);
@@ -129,7 +145,7 @@ export default function PageBuilder({
 
   return (
     <div className="space-y-4 font-mono">
-      {/* Вкладки как на сайте */}
+      {/* Вкладки по категориям сайта */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-carbon pb-3">
         <div className="flex flex-wrap gap-2">
           {PAGE_TABS.map((t) => (
@@ -175,9 +191,8 @@ export default function PageBuilder({
         </div>
       )}
 
-      {/* Холст конструктора + панель редактирования */}
+      {/* Конструктор */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Левая часть: визуальный предпросмотр страницы */}
         <div className="lg:col-span-7 space-y-4">
           {blocks.length === 0 ? (
             <div className="border-2 border-dashed border-carbon/40 bg-white p-10 text-center text-xs">
@@ -200,15 +215,11 @@ export default function PageBuilder({
                     <span className="font-bold">
                       {idx + 1}. {block.label} ({block.type})
                     </span>
-                    <div
-                      className="flex gap-1"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
                         onClick={() => moveBlock(idx, -1)}
                         className="px-1.5 py-0.5 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                        title="Вверх"
                       >
                         ↑
                       </button>
@@ -216,7 +227,6 @@ export default function PageBuilder({
                         type="button"
                         onClick={() => moveBlock(idx, 1)}
                         className="px-1.5 py-0.5 border border-carbon/40 bg-white hover:bg-acid cursor-pointer"
-                        title="Вниз"
                       >
                         ↓
                       </button>
@@ -224,15 +234,17 @@ export default function PageBuilder({
                         type="button"
                         onClick={() => deleteBlock(block.id)}
                         className="px-1.5 py-0.5 border border-red-600 text-red-600 bg-white hover:bg-red-600 hover:text-white cursor-pointer"
-                        title="Удалить"
                       >
                         ✕
                       </button>
                     </div>
                   </div>
 
-                  {/* Превью контента блока */}
-                  <div className={`p-5 ${block.imageUrl ? "grid grid-cols-1 sm:grid-cols-2 gap-4 items-center" : ""}`}>
+                  <div
+                    className={`p-5 ${
+                      block.imageUrl ? "grid grid-cols-1 sm:grid-cols-2 gap-4 items-center" : ""
+                    }`}
+                  >
                     <div className="space-y-3">
                       <h3 className="font-display text-2xl sm:text-3xl uppercase leading-none">
                         {block.title}
@@ -249,11 +261,22 @@ export default function PageBuilder({
                     </div>
                     {block.imageUrl && (
                       <div className="h-44 bg-carbon border border-carbon overflow-hidden">
-                        <img
-                          src={block.imageUrl}
-                          alt={block.title}
-                          className="w-full h-full object-cover"
-                        />
+                        {isVideoUrl(block.imageUrl) ? (
+                          <video
+                            src={block.imageUrl}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <img
+                            src={block.imageUrl}
+                            alt={block.title}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
                       </div>
                     )}
                   </div>
@@ -263,11 +286,11 @@ export default function PageBuilder({
           )}
         </div>
 
-        {/* Правая часть: инспектор выбранного блока */}
+        {/* Редактор выбранного блока */}
         <div className="lg:col-span-5 border-2 border-carbon bg-white p-5 shadow-[5px_5px_0px_#141414] lg:sticky lg:top-20">
           {!selectedBlock ? (
             <div className="text-xs text-carbon/70 py-6 text-center">
-              Кликните на любой блок слева, чтобы отредактировать его текст, изображение или кнопку.
+              Кликните на любой блок слева, чтобы отредактировать текст, фото/видео или кнопку.
             </div>
           ) : (
             <div className="space-y-3 text-xs">
@@ -302,17 +325,33 @@ export default function PageBuilder({
               </div>
 
               <div>
-                <label className="block font-bold uppercase mb-1">Изображение (URL или файл)</label>
+                <label className="block font-bold uppercase mb-1">
+                  Фото или Видео (URL / .mp4 / файл)
+                </label>
                 <input
                   value={selectedBlock.imageUrl}
                   onChange={(e) => updateBlock(selectedBlock.id, { imageUrl: e.target.value })}
-                  placeholder="/images/structural-beam.jpg"
+                  placeholder="/tmw/videos/011_welding.mp4 или /tmw/images/..."
                   className="w-full border border-carbon p-2 bg-concrete/20 mb-2"
                 />
+                <div className="flex flex-wrap gap-1 mb-2">
+                  {SITE_VIDEOS.map((v) => (
+                    <button
+                      key={v.url}
+                      type="button"
+                      onClick={() => updateBlock(selectedBlock.id, { imageUrl: v.url })}
+                      className="px-2 py-1 text-[10px] border border-carbon bg-concrete/30 hover:bg-acid cursor-pointer"
+                    >
+                      ▶ {v.label}
+                    </button>
+                  ))}
+                </div>
                 <input
                   type="file"
-                  accept="image/*"
-                  onChange={(e) => handleImageUpload(e.target.files?.[0] || null, selectedBlock.id)}
+                  accept="image/*,video/*"
+                  onChange={(e) =>
+                    handleMediaUpload(e.target.files?.[0] || null, selectedBlock.id)
+                  }
                   className="w-full border border-carbon p-1.5 bg-concrete/20"
                 />
               </div>
@@ -322,7 +361,9 @@ export default function PageBuilder({
                   <label className="block font-bold uppercase mb-1">Текст кнопки</label>
                   <input
                     value={selectedBlock.buttonText}
-                    onChange={(e) => updateBlock(selectedBlock.id, { buttonText: e.target.value })}
+                    onChange={(e) =>
+                      updateBlock(selectedBlock.id, { buttonText: e.target.value })
+                    }
                     placeholder="GET A QUOTE →"
                     className="w-full border border-carbon p-2 bg-concrete/20"
                   />
@@ -331,7 +372,9 @@ export default function PageBuilder({
                   <label className="block font-bold uppercase mb-1">Ссылка кнопки</label>
                   <input
                     value={selectedBlock.buttonLink}
-                    onChange={(e) => updateBlock(selectedBlock.id, { buttonLink: e.target.value })}
+                    onChange={(e) =>
+                      updateBlock(selectedBlock.id, { buttonLink: e.target.value })
+                    }
                     placeholder="/contact"
                     className="w-full border border-carbon p-2 bg-concrete/20"
                   />

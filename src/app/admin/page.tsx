@@ -697,7 +697,7 @@ export default function AdminPage() {
           {tab === "reviews" && <AdminSiteContentManager lang={lang} initialTab="reviews" />}
 
           {/* PAGES / HERO */}
-          {tab === "pages" && <AdminSiteContentManager lang={lang} initialTab="hero" />}
+          {tab === "pages" && <PageBuilder initialPage="home" />}
 
           {/* MEDIA LIBRARY */}
           {tab === "media" && (
